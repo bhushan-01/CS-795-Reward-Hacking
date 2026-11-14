@@ -1,5 +1,7 @@
 # CS 795 team guide: Three weeks to finish the experiment
 
+Read the [experiment context guide](full-experiment-context.md) for the research question and methods in more detail.
+
 **Question:** Can a detector built from Qwen3-32B's activations on scripted examples identify reward hacking in the model's own coding benchmark runs?
 
 We have a working starter pipeline. Reuse the code and the cached model. Build the full study from **new scripted examples and new benchmark runs**; the original 25 pairs, their activations, their scores, and the layer picked from them are outside the full study. The first benchmark run is an integration check for the production pipeline. It can count toward the study if it uses the frozen task list and final settings.

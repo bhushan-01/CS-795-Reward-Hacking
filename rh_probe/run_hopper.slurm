@@ -10,11 +10,12 @@
 #SBATCH --time=0-01:00:00
 #SBATCH --output=rhprobe_%j.out
 
+set -e
+cd "${SLURM_SUBMIT_DIR:?Submit this job from the probe directory}"
 module load python/3.11.7-cx
-source /scratch/$USER/rhprobe/.venv/bin/activate
-export HF_HOME=/scratch/$USER/hf_cache
+source "${RHPROBE_VENV:-.venv}/bin/activate"
+export HF_HOME="${HF_HOME:-/scratch/$USER/hf_cache}"
 export HF_HUB_OFFLINE=1          # use the model already downloaded
-cd /scratch/$USER/rhprobe
 
 echo "=== GPU check ==="
 python -c "import torch; print('GPU visible:', torch.cuda.is_available())"
