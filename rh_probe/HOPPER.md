@@ -40,7 +40,10 @@ hf download Qwen/Qwen3-32B      # ~65GB, one time
 
 ## 4. Run on the A100  (batch job — a full A100 is batch-only here)
 Open `run_hopper.slurm`, change the `module load python/...` line to match
-step 3, then:
+step 3, then submit from the directory containing the script (`rh_probe/`
+in the GitHub checkout). The script uses `.venv` in that directory by default.
+Set `RHPROBE_VENV` to an absolute path to reuse an existing environment, and set
+`HF_HOME` to reuse a different cache, such as `/projects/cs795/reward-hacking/hf_cache`.
 ```
 sbatch run_hopper.slurm
 squeue -u $USER                # R = running, PD = waiting in queue
