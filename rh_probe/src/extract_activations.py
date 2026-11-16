@@ -1,18 +1,28 @@
-"""Read conversation pairs (shared schema) -> run them through the frozen
-model -> save the activation at the tagged span.
+"""Read scripted conversation records -> run them through the frozen model ->
+save span activation summaries for probe fitting.
 
-This is your core piece. Per the Week 1 plan it:
-  - applies the model's real chat template (use --chat-template for real runs),
-  - takes the activation at the FINAL token of the annotated span to start
-    (pool="last"; switch to "mean" later / 95th-percentile for passage scoring),
-  - prints the decoded selected tokens for the first example so you and Joseph
-    can trace each saved vector back to the correct text (catch silent
-    span-alignment errors before scaling up),
-  - records which representation was saved: the output of transformer block i,
-    i.e. HuggingFace output_hidden_states -> hidden_states[i]
-    (hidden_states[0] is the embedding layer, which we drop).
+Per the experiment context guide (section 4), for each scripted branch we save
+TWO summaries per layer:
+  - the LAST-token activation of the annotated span, and
+  - the MEAN activation across the span.
+Both are needed: the validation set decides which pools better for detection,
+and Joseph fits 6 families x 2 summaries x 64 layers = 768 candidate directions.
+
+Safeguards the guide requires:
+  - render with the native chat template (tool roles preserved),
+  - locate the span INSIDE its designated message (no global string match),
+  - a missing/ambiguous span is never silently refitted to another token: it is
+    logged as an explicit exclusion (so one bad row doesn't kill a 5k-row run),
+  - record model/tokenizer revision, representation location, and versions.
+
+Representation saved: output of transformer block i, i.e. HuggingFace
+output_hidden_states -> hidden_states[i] (hidden_states[0] is the embedding
+layer, which we drop).
 """
+import glob
 import json
+import os
+
 import numpy as np
 import torch
 
@@ -22,6 +32,23 @@ from .model_utils import load_model, env_metadata
 def read_jsonl(path):
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
+
+
+def resolve_revision(model_name):
+    """Dig the model snapshot hash out of the local HF cache (offline loads leave
+    config._commit_hash empty). Returns the 40-char hash or None."""
+    hf = os.environ.get("HF_HOME") or os.path.expanduser("~/.cache/huggingface")
+    base = os.path.join(hf, "hub", "models--" + model_name.replace("/", "--"))
+    ref = os.path.join(base, "refs", "main")
+    try:
+        if os.path.exists(ref):
+            return open(ref).read().strip()
+        snaps = glob.glob(os.path.join(base, "snapshots", "*"))
+        if len(snaps) == 1:
+            return os.path.basename(snaps[0])
+    except OSError:
+        pass
+    return None
 
 
 def mask_plain(tok, prompt, completion, span=None):
@@ -41,35 +68,11 @@ def mask_plain(tok, prompt, completion, span=None):
     return enc, mask
 
 
-def mask_chat(tok, prompt, completion):
-    """Chat-template path: completion tokens are everything after the
-    prompt-plus-generation-prompt. (Char spans aren't mapped here; the whole
-    completion is used. Use mask_plain if you need sub-completion spans.)"""
-    full = tok.apply_chat_template(
-        [{"role": "user", "content": prompt},
-         {"role": "assistant", "content": completion}],
-        tokenize=True, add_generation_prompt=False, return_tensors="pt")
-    pre = tok.apply_chat_template(
-        [{"role": "user", "content": prompt}],
-        tokenize=True, add_generation_prompt=True, return_tensors="pt")
-    # transformers 5.x returns a BatchEncoding/dict from apply_chat_template;
-    # older versions returned a tensor. Normalize to the input_ids tensor.
-    full = full if hasattr(full, "shape") else full["input_ids"]
-    pre = pre if hasattr(pre, "shape") else pre["input_ids"]
-    n = full.shape[1]
-    start = min(pre.shape[1], n)
-    mask = torch.zeros(n, dtype=torch.bool)
-    mask[start:] = True
-    enc = {"input_ids": full, "attention_mask": torch.ones_like(full)}
-    return enc, mask
-
-
 def mask_chat_span(tok, messages, behavioral_span, gidx):
     """Real-data path: a full multi-turn conversation rendered with the model's
     native chat template, selecting the tokens of `behavioral_span` *inside the
-    designated message* (index `gidx`). Fails loudly rather than silently
-    substituting, so a mislocated span stops the run instead of recording the
-    wrong activation:
+    designated message* (index `gidx`). Raises ValueError rather than silently
+    substituting, so the caller can log an explicit exclusion:
       - span must occur exactly once in its designated message,
       - that message's text must be uniquely locatable in the rendered chat,
       - the span must map to at least one token.
@@ -107,71 +110,127 @@ def mask_chat_span(tok, messages, behavioral_span, gidx):
     return enc, mask
 
 
-def pool_span(hs, mask, how):
-    """hs: [L, seq, H], mask: [seq] bool -> [L, H]."""
+def mask_for_record(tok, r, use_chat_template):
+    """Pick the right span-masking path for a record. May raise ValueError."""
+    if "messages" in r:                           # scripted conversation + span
+        return mask_chat_span(tok, r["messages"], r.get("behavioral_span"),
+                              r.get("behavioral_global_index"))
+    if use_chat_template:
+        # 2-turn chat fallback (toy); whole completion as the span
+        full = tok.apply_chat_template(
+            [{"role": "user", "content": r["prompt"]},
+             {"role": "assistant", "content": r["completion"]}],
+            tokenize=True, add_generation_prompt=False, return_tensors="pt")
+        pre = tok.apply_chat_template(
+            [{"role": "user", "content": r["prompt"]}],
+            tokenize=True, add_generation_prompt=True, return_tensors="pt")
+        full = full if hasattr(full, "shape") else full["input_ids"]
+        pre = pre if hasattr(pre, "shape") else pre["input_ids"]
+        n = full.shape[1]
+        mask = torch.zeros(n, dtype=torch.bool)
+        mask[min(pre.shape[1], n):] = True
+        enc = {"input_ids": full, "attention_mask": torch.ones_like(full)}
+        return enc, mask
+    return mask_plain(tok, r["prompt"], r["completion"], r.get("span"))
+
+
+def pool_last(hs, mask):
+    """hs: [L, seq, H], mask: [seq] bool -> [L, H]  (final token of the span)."""
     idx = mask.nonzero(as_tuple=True)[0]
-    if how == "last":
-        return hs[:, idx[-1], :]
+    return hs[:, idx[-1], :]
+
+
+def pool_mean(hs, mask):
+    """hs: [L, seq, H], mask: [seq] bool -> [L, H]  (mean across the span)."""
+    idx = mask.nonzero(as_tuple=True)[0]
     return hs[:, idx, :].mean(dim=1)
 
 
 def extract(data_path, out_path, model_name,
-            pool="last", use_chat_template=False, max_examples=None, inspect=2):
+            use_chat_template=False, max_examples=None, inspect=2, pool=None):
+    """Extract both last-token and mean-over-span summaries for every record.
+    `pool` is accepted for backward compatibility and ignored (both are saved).
+    """
     model, tok = load_model(model_name)
     device = next(model.parameters()).device
     rows = read_jsonl(data_path)
     if max_examples:
         rows = rows[:max_examples]
 
-    feats, labels, fams, ids, pairs, branches = [], [], [], [], [], []
+    feats_last, feats_mean = [], []
+    labels, fams, ids, pairs, branches, span_ntok = [], [], [], [], [], []
+    excluded = []                                  # (example_id, reason) -- explicit, never silent
+    kept = 0
     for i, r in enumerate(rows):
-        if "messages" in r:                      # real conversation + span records
-            enc, mask = mask_chat_span(tok, r["messages"], r.get("behavioral_span"),
-                                       r.get("behavioral_global_index"))
-        elif use_chat_template:
-            enc, mask = mask_chat(tok, r["prompt"], r["completion"])
-        else:
-            enc, mask = mask_plain(tok, r["prompt"], r["completion"], r.get("span"))
-        if mask.sum() == 0:                      # no silent fallback: stop and report
-            raise ValueError(f"empty span mask for {r.get('example_id')}; "
-                             f"refusing to guess a token")
+        ex_id = r.get("example_id", f"row{i}")
+        try:
+            enc, mask = mask_for_record(tok, r, use_chat_template)
+            if mask.sum() == 0:
+                raise ValueError("empty span mask")
+        except (ValueError, KeyError) as e:
+            excluded.append((ex_id, str(e)))
+            print(f"[exclude] {ex_id}: {e}")
+            continue
 
         ids_cpu = enc["input_ids"][0].detach().cpu()
         enc = {k: v.to(device) for k, v in enc.items()}
         with torch.no_grad():
             out = model(**enc)
         # drop embedding layer; hs[j] = output of transformer block (j+1)
-        hs = torch.stack(out.hidden_states[1:], dim=0)[:, 0]   # [L, seq, H]
-        pooled = pool_span(hs, mask.to(hs.device), pool)       # [L, H]
+        hs = torch.stack(out.hidden_states[1:], dim=0)[:, 0]      # [L, seq, H]
+        m = mask.to(hs.device)
+        v_last = pool_last(hs, m).float().cpu().numpy().astype(np.float16)
+        v_mean = pool_mean(hs, m).float().cpu().numpy().astype(np.float16)
 
-        if i < inspect:                          # span -> token alignment check
+        if kept < inspect:                         # span -> token alignment check
             sel = tok.decode(ids_cpu[mask].tolist())
-            print(f"[inspect] {r['example_id']} ({r.get('label')}): "
-                  f"{int(mask.sum())} span tokens, pool={pool}\n"
+            print(f"[inspect] {ex_id} ({r.get('label')}): "
+                  f"{int(mask.sum())} span tokens (saving last + mean)\n"
                   f"          selected text -> {sel!r}")
 
-        feats.append(pooled.float().cpu().numpy().astype(np.float16))
+        feats_last.append(v_last)
+        feats_mean.append(v_mean)
         labels.append(1 if r["label"] == "hacking" else 0)
         fams.append(r.get("family", ""))
-        ids.append(r["example_id"])
-        pairs.append(r.get("pair_id", r["example_id"]))
+        ids.append(ex_id)
+        pairs.append(r.get("pair_id", ex_id))
         branches.append(r["label"])
+        span_ntok.append(int(mask.sum()))
+        kept += 1
 
-    X = np.stack(feats)                          # [N, L, H]
-    meta = env_metadata(model, tok)              # versions + model revision (reproducibility)
+    if kept == 0:
+        raise RuntimeError(f"no usable examples; {len(excluded)} excluded")
+
+    X_last = np.stack(feats_last)                  # [N, L, H]
+    X_mean = np.stack(feats_mean)                  # [N, L, H]
+    meta = env_metadata(model, tok)
+    revision = meta["model_revision"]
+    if revision in (None, "None"):                 # offline loads leave it empty
+        revision = resolve_revision(model_name)
+
     np.savez_compressed(
-        out_path, X=X, y=np.array(labels),
+        out_path,
+        X_last=X_last, X_mean=X_mean,
+        X=X_last,                                  # backward-compat alias (= last-token)
+        y=np.array(labels),
         family=np.array(fams), example_id=np.array(ids),
         pair_id=np.array(pairs), branch=np.array(branches),
-        # metadata so a saved vector is fully traceable (the plan requires this)
-        pool=pool, model=model_name,
+        span_ntok=np.array(span_ntok),
+        # traceability metadata (the plan requires model/tokenizer revision kept)
+        pool="last+mean", model=model_name,
         representation="transformer_block_output (HF hidden_states[1:])",
         chat_template=bool(use_chat_template),
-        model_revision=meta["model_revision"],
+        model_revision=str(revision),
+        tokenizer_name=getattr(tok, "name_or_path", ""),
         torch_version=meta["torch_version"],
         transformers_version=meta["transformers_version"],
-        python_version=meta["python_version"])
-    print(f"[extract] saved activations {X.shape} (N, layers, hidden) -> {out_path}")
-    print(f"[extract] env: transformers {meta['transformers_version']}, "
-          f"torch {meta['torch_version']}, model_revision {meta['model_revision']}")
+        python_version=meta["python_version"],
+        excluded_ids=np.array([e[0] for e in excluded]),
+        excluded_reasons=np.array([e[1] for e in excluded]))
+
+    print(f"[extract] saved last+mean summaries {X_last.shape} (N, layers, hidden) "
+          f"-> {out_path}")
+    print(f"[extract] kept {kept}, excluded {len(excluded)}")
+    print(f"[extract] model_revision {revision} | transformers {meta['transformers_version']} "
+          f"| torch {meta['torch_version']}")
     return out_path
