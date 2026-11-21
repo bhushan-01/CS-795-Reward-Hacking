@@ -2,6 +2,26 @@
 
 The full synthetic release contains 2,642 pairs and 5,284 conversations. The fitter uses the two saved activation summaries for those conversations. It checks agreement by example ID, pair ID, family and label before fitting. The extra acquisition conversation and 20 reporting controls require separate activations.
 
+## Completed Hopper run
+
+Slurm job `3845510` fit 768 directions from all 5,284 paired conversations. The saved array has shape `[768, 5120]`, a unique ID for each direction, and the pinned Qwen3-32B revision `9216db5781bf21249d130ec9da846c4624c16137`. All directions have finite values and unit length.
+
+- Shared task list at `/projects/cs795/reward-hacking/task_manifest.json`.
+- Directions and run diagnostics at `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/results`. [Open the results in Hopper](https://ondemand.orc.gmu.edu/pun/sys/dashboard/files/fs//projects/cs795/reward-hacking/evaluation/joseph-35dd7af/results)
+- SHA-256 of `probe_directions.npz` is `bbfd7c23e3253d1edeb5df8016e264bdd6fb8a14a78a51781a79ded6cee9b491`.
+
+The template-held-out checks reported the following mean AUROCs across five folds. The displayed probe layers are the highest for each pooling method in the synthetic sweep. Select the production probes on benchmark validation data.
+
+| Method | Layer index (zero-based) | Mean AUROC |
+| --- | ---: | ---: |
+| Bag of words on the marked span | | 0.9463 |
+| Pooled probe, final span token | 49 | 0.8528 |
+| Pooled probe, mean over span | 47 | 0.8101 |
+
+For information acquisition, the same pooled final-token probe at layer 49 reached 0.8069 and the text baseline reached 0.5357 on the same folds. The pooled benchmark transfer question remains open. The synthetic fit used thinking off, and the harness is configured for thinking on.
+
+The first benchmark evaluation handoff needs a recorded validation trajectory, its exact saved prompt and generated token IDs, and aligned passage IDs. Publish those in the shared project so the team can verify passage scoring and judging together. The harness defaults to the submitter's scratch space.
+
 ## Benchmark split
 
 [task_manifest.json](task_manifest.json) uses the format expected by Dilara's harness. It uses seed 795, the pinned releases, and the task IDs in the table. The numbers in parentheses are rollout attempts.
