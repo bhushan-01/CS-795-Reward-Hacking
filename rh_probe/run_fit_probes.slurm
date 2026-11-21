@@ -13,7 +13,7 @@ if [[ $# -ne 2 ]]; then
     exit 2
 fi
 
-module load python/3.11.7-cx
+module load hosts/hopper gnu/12.3.0 python/3.11.7-cx
 if [[ -n "${RHPROBE_VENV:-}" ]]; then
     source "$RHPROBE_VENV/bin/activate"
 fi
