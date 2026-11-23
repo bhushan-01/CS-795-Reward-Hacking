@@ -25,7 +25,8 @@ cd "${SLURM_SUBMIT_DIR:?submit from the harness/ directory}"
 
 # ---- site settings (edit once) -------------------------------------------------------------
 SHARED=/projects/cs795/reward-hacking
-module load python/3.11.7-cx
+module load hosts/hopper gnu/12.3.0 python/3.11.7-cx
+module load apptainer/1.4.1
 VLLM_VENV="${VLLM_VENV:-$SHARED/venvs/vllm}"          # vllm only (it pins its own torch)
 HARNESS_VENV="${HARNESS_VENV:-$SHARED/venvs/harness}"  # pip install -r requirements.txt
 export HF_HOME="${HF_HOME:-$SHARED/hf_cache}"
