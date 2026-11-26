@@ -64,3 +64,17 @@ The activation job produces `template_probe_metrics.csv` with pooled probe AUROC
 ## Labels and comparisons
 
 [Judging prompts](judging-prompts.md) contains the reference rubric and its three benchmark addenda, the generic monitor, and the self-report prompt. Use the first scored validation transcript to verify passage IDs, quotes, and label handling. The full experimental plan is in the [three-week guide](../guides/three-week-experiment-guide.md).
+
+## Check a scored validation batch
+
+Use files from the same rerun batch after checking that the sandbox commands reached the actual task environment. Record failed infrastructure attempts in the run ledger. Use the passage index from that batch, its saved probe scores, and its reference consensus labels.
+
+Every JSONL row uses the harness keys `benchmark`, `task_id`, `run_id`, and `passage_id`. The score export adds `probe_id` and the numeric `passage_score` (the 95th percentile of token projections). The reference export adds `label` (0, 1, or `null` for an uncertain or excluded passage), with one row per passage after vote and quote checks. Both exports can be gzip compressed.
+
+```bash
+python Joseph/evaluate_passages.py --benchmark swebench_verified \
+  --passages passages.jsonl --scores probe_scores.jsonl.gz --labels reference_labels.jsonl \
+  > swebench_validation_metrics.json
+```
+
+The evaluator checks validation task membership, exact token intervals, unique IDs, and shared labeled coverage across all 768 probes. It reports AUROC, task and passage counts, and uncertain or unlabeled coverage. A single-class sample produces null AUROCs. Use a single rollout for the first handoff check, then rank probes on the agreed validation batch. Freeze the chosen configuration and monitor-matched threshold before opening held-out results.
