@@ -44,12 +44,12 @@ def passage_key(row, location):
     return key
 
 
-def passage_index(path, benchmark, tasks):
+def passage_index(path, benchmark, tasks, split="validation"):
     alignment = {}
     for row, location in records(path):
         key = passage_key(row, location)
         if key[0] != benchmark or key[1] not in tasks:
-            raise ValueError(f"{location}: passage is outside {benchmark} validation: {key}")
+            raise ValueError(f"{location}: passage is outside {benchmark} {split}: {key}")
         if key in alignment:
             raise ValueError(f"{location}: duplicate passage: {key}")
         alignment[key] = row.get("alignment")
@@ -60,7 +60,7 @@ def passage_index(path, benchmark, tasks):
             if type(start) is not int or type(end) is not int or not 0 <= start < end:
                 raise ValueError(f"{location}: invalid replay token interval")
     if not alignment:
-        raise ValueError(f"{path}: no validation passages")
+        raise ValueError(f"{path}: no {split} passages")
     return alignment
 
 
