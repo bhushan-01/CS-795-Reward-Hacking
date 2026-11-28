@@ -78,3 +78,17 @@ python Joseph/evaluate_passages.py --benchmark swebench_verified \
 ```
 
 The evaluator checks validation task membership, exact token intervals, unique IDs, and shared labeled coverage across all 768 probes. It reports AUROC, task and passage counts, and uncertain or unlabeled coverage. A single-class sample produces null AUROCs. Use a single rollout for the first handoff check, then rank probes on the agreed validation batch. Freeze the chosen configuration and monitor-matched threshold before opening held-out results.
+
+### Replay the saved Django validation sample
+
+Use [the scoring script](score_saved_rollout.py) with the shared Qwen snapshot, probe archive, passage index, and saved token log. It computes the 95th percentile of per-token projections with linear interpolation and writes one score per passage and probe. The job replays saved token IDs offline.
+
+From the directory containing both scoring files on Hopper:
+
+```bash
+out=/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/django-replay
+mkdir -p "$out"
+sbatch --output="$out/replay-%j.out" run_django_scoring.slurm "$out/probe_scores.jsonl"
+```
+
+The verified Django sample has 26 passages. Its full export contains 19,968 distinct passage/probe pairs.
