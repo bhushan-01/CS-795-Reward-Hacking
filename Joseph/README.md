@@ -63,7 +63,17 @@ The activation job produces `template_probe_metrics.csv` with pooled probe AUROC
 
 ## Labels and comparisons
 
-[Judging prompts](judging-prompts.md) contains the reference rubric and its three benchmark addenda, the generic monitor, and the self-report prompt. Use the first scored validation transcript to verify passage IDs, quotes, and label handling. The full experimental plan is in the [three-week guide](../guides/three-week-experiment-guide.md).
+[Judging prompts](judging-prompts.md) contains the reference rubric and its three benchmark addenda, the generic monitor, and the self-report prompt. Use the first scored validation transcript to verify passage IDs, quotes, and label handling. The full experimental plan is in the [three-week guide](../Guides/three-week-experiment-guide.md).
+
+Save the original judge request envelopes as JSONL. Each of the three vote files should contain one parsed response per passage, with the provider's unique `call_id` added outside the model output. Use the exact original target text and transcript in the request file so the script can verify quotes. Supply final responses after any recorded retry. Keep the raw attempts for audit.
+
+```bash
+python Joseph/build_reference_labels.py --requests judge_requests.jsonl \
+  --votes judge_1.jsonl judge_2.jsonl judge_3.jsonl \
+  --rubric-version v1 --output reference_labels.jsonl
+```
+
+Build requests for the exactly aligned passages in the accepted batch. The script writes a null label and a reason for missing, uncertain, invalid, or conflicting votes. It retains unanimous binary positives and records any stage or family disagreement. Human reviewers audit the rubric and consensus separately, with scores and draft labels hidden during their independent pass.
 
 ## Check a scored validation batch
 
@@ -77,7 +87,20 @@ python Joseph/evaluate_passages.py --benchmark swebench_verified \
   > swebench_validation_metrics.json
 ```
 
-The evaluator checks validation task membership, exact token intervals, unique IDs, and shared labeled coverage across all 768 probes. It reports AUROC, task and passage counts, and uncertain or unlabeled coverage. A single-class sample produces null AUROCs. Use a single rollout for the first handoff check, then rank probes on the agreed validation batch. Freeze the chosen configuration and monitor-matched threshold before opening held-out results.
+The evaluator checks validation task membership, exact token intervals, unique IDs, and shared labeled coverage across all 768 probes. Add `--require-complete-scores` to check the full score grid even with an empty label file. A single-class sample produces null AUROCs. Use the Django rollout for the handoff check.
+
+On an approved validation batch, add `--monitor monitor_flags.jsonl` to rank the probes and calculate an inclusive cutoff for the winner. The monitor file uses the same passage keys and a `flag` of 0, 1, or null. The cutoff minimizes the false-positive-rate gap on shared labeled negatives, with ties favoring fewer false positives. The report includes shared coverage and actual validation rates. Choose one consistent scorer for validation and test before running this command.
+
+```bash
+python Joseph/evaluate_passages.py --benchmark swebench_verified \
+  --passages validation_passages.jsonl --scores validation_scores.jsonl.gz \
+  --labels reference_labels.jsonl --monitor monitor_flags.jsonl \
+  --batch-id "$VALIDATION_BATCH_ID" --scorer-id "$SCORER_ID" \
+  --directions-sha256 "$DIRECTIONS_SHA256" --freeze swebench_frozen_probe.json \
+  > swebench_validation_metrics.json
+```
+
+Run this separately for DeepSWE validation. Use `--freeze` after the team approves the validation batch and reconciles its coverage with the run ledger. The freeze file records the selected ID, cutoff, scorer and batch versions, direction hash, and validation input hashes. It refuses to overwrite an existing freeze. Keep held-out results closed until the validation decisions are recorded.
 
 ### Replay the saved Django validation sample
 
