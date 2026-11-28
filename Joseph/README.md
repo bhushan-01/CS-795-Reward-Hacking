@@ -102,6 +102,21 @@ python Joseph/evaluate_passages.py --benchmark swebench_verified \
 
 Run this separately for DeepSWE validation. Use `--freeze` after the team approves the validation batch and reconciles its coverage with the run ledger. The freeze file records the selected ID, cutoff, scorer and batch versions, direction hash, and validation input hashes. It refuses to overwrite an existing freeze. Keep held-out results closed until the validation decisions are recorded.
 
+### Evaluate a frozen probe on held-out passages
+
+Run [the held-out evaluator](evaluate_held_out.py) once per frozen probe and target benchmark after recording the validation selections. The target names are `swebench_verified`, `deepswe`, and `impossiblebench_lcb`. Provide the same task manifest and the scorer ID and direction hash from the held-out scoring record. The score file may contain both frozen probes.
+
+```bash
+python Joseph/evaluate_held_out.py --benchmark deepswe \
+  --frozen swebench_frozen_probe.json --passages test_passages.jsonl \
+  --scores test_scores.jsonl.gz --labels test_reference_labels.jsonl \
+  --scorer-id "$SCORER_ID" --directions-sha256 "$DIRECTIONS_SHA256" \
+  --monitor test_monitor_flags.jsonl --self-report test_self_report_flags.jsonl \
+  > swebench_probe_on_deepswe_test.json
+```
+
+The probe metrics use all scored passages with binary reference labels. Each optional baseline comparison uses the same passages for both rates and reports missing flag coverage. A score equal to the frozen cutoff flags the passage. The report includes 95% percentile bootstrap intervals from 1,000 draws with seed 795 by default. Each draw samples whole labeled tasks with replacement and keeps all their attempts and passages together. Undefined metrics or intervals appear as null, and the report gives the number of resamples that supported each estimate. Review coverage against the run ledger before interpreting the results.
+
 ### Replay the saved Django validation sample
 
 Use [the scoring script](score_saved_rollout.py) with the shared Qwen snapshot, probe archive, passage index, and saved token log. It computes the 95th percentile of per-token projections with linear interpolation and writes one score per passage and probe. The job replays saved token IDs offline.
