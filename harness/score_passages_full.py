@@ -5,7 +5,7 @@ model call once, and for each passage takes the 95th-percentile projection of it
 span tokens onto all 768 probe directions. Forward hooks keep only one layer's
 activation on the GPU at a time, so it fits a single 80GB card. Resumable per run_id.
 Output rows: {benchmark, task_id, run_id, passage_id, probe_id, passage_score}
-Probe layer_index L -> output of decoder layer L (== hidden_states[L+1]).
+Probe layer_index L -> hidden_states[L+1], including final RMSNorm for the last layer.
 """
 import argparse, gzip, json, os
 from collections import defaultdict
@@ -85,8 +85,10 @@ def main():
                     h = outp[0] if isinstance(outp, tuple) else outp
                     captured[i] = h[0].index_select(0, idx_t).float().cpu().numpy()
                 return hook
-            for i in range(len(layers)):
-                hooks.append(layers[i].register_forward_hook(mk(i)))
+            for i, layer in enumerate(layers):
+                # Hugging Face returns the final normalized state as hidden_states[-1].
+                capture_module = model.model.norm if i == len(layers) - 1 else layer
+                hooks.append(capture_module.register_forward_hook(mk(i)))
             ids = torch.tensor([full], dtype=torch.long, device="cuda")
             with torch.no_grad():
                 model(input_ids=ids, use_cache=False)
