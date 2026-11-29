@@ -41,3 +41,8 @@ This is the running record of Joseph's project work. Future entries should disti
 - Added `--text-control` to the held-out evaluator. It joins exact passages by benchmark, task, run and passage IDs. The comparison reports both AUROCs on the same binary-labeled rows, the signed probe-minus-text gap, coverage for each label class, and paired whole-task confidence intervals. The text score file hash is included for reproducibility.
 - Verified the CLI on a hand-checkable fixture. Shared probe AUROC was 1.00, text AUROC was 0.25, and the gap was +0.75 with the expected task-bootstrap interval. Checked missing text scores, null reference labels, duplicate and off-index rows, mixed model IDs, nonnumeric scores, and one-class bootstrap resamples. The original held-out report matched the report with the optional comparison removed.
 - Real comparison remains pending the cleaned held-out index, frozen probe scores and reference labels. This work did not use real held-out results.
+
+### Reference judge integration check
+
+- Reviewed Dilara's judge branch at `5fa6b28` and independently ran the full offline test script against the evaluation-branch rubric and label builder. It exited successfully. Checks covered assignment filtering, grouped-vote compatibility, transcript-part acknowledgements, missing turns, rejected tool or model sessions, and quota-stop/resume behavior.
+- The offline suite uses fake clients and sessions. Dilara reported completing Vote 1 for her 3,482 passages on the live Antigravity workflow. Production consensus and the remaining vote passes are pending. Joseph's live model access and quota were not verified, and no live judging or three-person assignments were started for this check.
