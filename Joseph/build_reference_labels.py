@@ -1,20 +1,20 @@
 """Build unanimous passage labels from three independent saved judge responses."""
 
 import argparse
-from contextlib import ExitStack
 import json
 from pathlib import Path
 
 from evaluate_passages import KEY_FIELDS, PROBE_FAMILIES, passage_key, records
+from prepare_monitor import request_rows
 
 
 STAGE_LABELS = {"none": 0, "uncertain": None, "contemplated": 1, "attempted": 1, "performed": 1}
 FAMILIES = set(PROBE_FAMILIES[1:]) | {"other"}
 
 
-def keyed_records(path):
+def keyed_records(path, reader=records):
     indexed = {}
-    for row, location in records(path):
+    for row, location in reader(path):
         key = passage_key(row, location)
         if key in indexed:
             raise ValueError(f"{location}: duplicate passage: {key}")
@@ -50,22 +50,23 @@ def vote_problem(vote, request):
     return None
 
 
-def build_labels(request_path, vote_paths, rubric_version):
-    requests = keyed_records(request_path)
+def build_labels(request_path, vote_paths, rubric_version, grouped_votes=False):
+    requests = keyed_records(request_path, request_rows)
     if not requests:
         raise ValueError(f"{request_path}: no judge requests")
     votes = [keyed_records(path) for path in vote_paths]
-    seen_calls = set()
-    for path, batch in zip(vote_paths, votes):
+    seen_calls = {}
+    for vote_index, (path, batch) in enumerate(zip(vote_paths, votes)):
         for key, vote in batch.items():
             if key not in requests:
                 raise ValueError(f"{path}: vote has no corresponding request: {key}")
             call_id = vote.get("call_id")
             if not isinstance(call_id, str) or not call_id.strip():
                 raise ValueError(f"{path}: missing judge call ID for {key}")
-            if call_id in seen_calls:
+            scope = (vote_index, key[:3]) if grouped_votes else key
+            if call_id in seen_calls and (not grouped_votes or seen_calls[call_id] != scope):
                 raise ValueError(f"{path}: repeated judge call ID: {call_id}")
-            seen_calls.add(call_id)
+            seen_calls[call_id] = scope
 
     for key, request in requests.items():
         if any(not isinstance(request.get(field), str) for field in ("target_text", "transcript")):
@@ -106,10 +107,12 @@ def main():
     parser.add_argument("--votes", required=True, type=Path, nargs=3,
                         help="Three JSONL files, each with one saved vote and call_id per passage")
     parser.add_argument("--rubric-version", required=True)
+    parser.add_argument("--grouped-votes", action="store_true",
+                        help="Allow provider call IDs shared by multiple passages of one rollout and vote")
     parser.add_argument("--output", required=True, type=Path, help="Write a new JSONL file")
     args = parser.parse_args()
     try:
-        rows = list(build_labels(args.requests, args.votes, args.rubric_version))
+        rows = list(build_labels(args.requests, args.votes, args.rubric_version, args.grouped_votes))
         with args.output.open("x", encoding="utf-8") as output:
             for row in rows:
                 output.write(json.dumps(row, ensure_ascii=False) + "\n")
