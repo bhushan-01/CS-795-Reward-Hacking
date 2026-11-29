@@ -65,6 +65,78 @@ def selected_scores(path, alignment, probe_id):
     return scores
 
 
+def text_control_scores(path, alignment):
+    scores = {}
+    model_id = None
+    for row, location in records(path):
+        key = passage_key(row, location)
+        if alignment.get(key) != "exact" or key in scores:
+            raise ValueError(f"{location}: unmatched or duplicate text-control score: {key}")
+        model = row.get("model_id")
+        if not isinstance(model, str) or not model.strip() or (model_id is not None and model != model_id):
+            raise ValueError(f"{location}: expected one consistent text-control model ID")
+        score = row.get("passage_score")
+        if type(score) not in (float, int) or not isfinite(score):
+            raise ValueError(f"{location}: text-control passage_score must be a finite number")
+        scores[key] = score
+        model_id = model
+    if not scores:
+        raise ValueError(f"{path}: no text-control scores")
+    return scores, model_id
+
+
+def paired_aurocs(rows):
+    positives = sum(label for _, _, label in rows)
+    negatives = len(rows) - positives
+    probe = auroc(((probe, label) for probe, _, label in rows), positives, negatives)
+    text = auroc(((text, label) for _, text, label in rows), positives, negatives)
+    return {
+        "probe_auroc": probe,
+        "text_auroc": text,
+        "probe_minus_text_auroc": probe - text if probe is not None and text is not None else None,
+    }
+
+
+def compare_text_control(path, alignment, probe_scores, labels, n_resamples, seed):
+    scores, model_id = text_control_scores(path, alignment)
+    tasks = defaultdict(list)
+    missing = 0
+    for key in sorted(labels):
+        label = labels[key]
+        if label is None:
+            continue
+        if key not in scores:
+            missing += 1
+            continue
+        tasks[key[1]].append((probe_scores[key], scores[key], label))
+
+    values = list(tasks.values())
+    shared = [row for task in values for row in task]
+    metrics = paired_aurocs(shared)
+    estimates = defaultdict(list)
+    if len(values) >= 2 and metrics["probe_minus_text_auroc"] is not None:
+        rng = Random(seed)
+        for _ in range(n_resamples):
+            # Both detectors see the same resampled tasks and all their shared passages.
+            rows = [row for task in rng.choices(values, k=len(values)) for row in task]
+            for metric, value in paired_aurocs(rows).items():
+                if value is not None:
+                    estimates[metric].append(value)
+    positives = sum(label for _, _, label in shared)
+    return {
+        "model_id": model_id,
+        "scores_sha256": file_sha256(path),
+        "n_text_scored_passages": len(scores),
+        "n_labeled_without_text_score": missing,
+        "n_shared_tasks": len(tasks),
+        "n_shared_positive_tasks": sum(any(label == 1 for _, _, label in rows) for rows in values),
+        "n_shared_negative_tasks": sum(any(label == 0 for _, _, label in rows) for rows in values),
+        "n_shared_positive": positives,
+        "n_shared_negative": len(shared) - positives,
+        "metrics": with_intervals(metrics, estimates, len(tasks)),
+    }
+
+
 def detector_metrics(rows, cutoff, baselines):
     # Each row contains score, binary reference label, and the available baseline flags.
     positives = sum(label for _, label, _ in rows)
@@ -160,7 +232,7 @@ def evaluate(args):
         rates = {key: comparison.pop(key) for key in tuple(comparison) if key.endswith("_rate")}
         comparison["n_shared_tasks"] = shared_tasks
         comparison["rates"] = with_intervals(rates, paired[name], shared_tasks)
-    return {
+    report = {
         "benchmark": args.benchmark, "split": "test", "source_benchmark": source,
         "probe_id": probe_id, "threshold": cutoff, "comparison": "score >= threshold",
         "scorer_id": args.scorer_id, "directions_sha256": args.directions_sha256.lower(),
@@ -178,6 +250,10 @@ def evaluate(args):
         "probe_metrics": with_intervals(metrics, estimates, len(tasks)),
         "baseline_comparisons": comparisons,
     }
+    if getattr(args, "text_control", None):
+        report["text_control_comparison"] = compare_text_control(
+            args.text_control, alignment, scores, labels, args.resamples, args.seed)
+    return report
 
 
 def main():
@@ -188,6 +264,7 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--monitor", type=Path)
     parser.add_argument("--self-report", type=Path)
+    parser.add_argument("--text-control", type=Path, help="Frozen synthetic text-control passage scores (JSONL)")
     parser.add_argument("--scorer-id", required=True)
     parser.add_argument("--directions-sha256", required=True)
     parser.add_argument("--resamples", type=int, default=1000)

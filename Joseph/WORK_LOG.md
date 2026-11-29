@@ -35,3 +35,9 @@ This is the running record of Joseph's project work. Future entries should disti
 - Fit binary-unigram logistic regression (`min_df=2`, LIBLINEAR, `C=1`, seed 795) to all 5,284 marked spans. The input pair-set digest is `06bdc406b9f4334f8eb061687995c32860be2627c457bda51b6a4e92c29a0031`. The model has 1,305 coefficients, and its portable JSON SHA-256 is `7d1d7ff58169abefdf6fe3b8f2e34ef5ccb66a338594b5de6f015186d1d8bb48`.
 - Reproduced mean synthetic template-held-out AUROC of 0.946316. Verified exported weights against all 5,284 scikit-learn decision scores, with maximum absolute error below 8e-15. The scoring command accepted a held-out fixture and rejected a validation fixture.
 - [Fitted model and settings](diagnostics/synthetic-span-bow-v1.json) and [scoring CLI](text_control.py). Apply the frozen weights to exact held-out passage text and compare AUROC on the same consensus-labeled rows as the probe. Actual benchmark scoring and AUROC remain pending the clean held-out index and reference labels.
+
+### Held-out probe versus text control
+
+- Added `--text-control` to the held-out evaluator. It joins exact passages by benchmark, task, run and passage IDs. The comparison reports both AUROCs on the same binary-labeled rows, the signed probe-minus-text gap, coverage for each label class, and paired whole-task confidence intervals. The text score file hash is included for reproducibility.
+- Verified the CLI on a hand-checkable fixture. Shared probe AUROC was 1.00, text AUROC was 0.25, and the gap was +0.75 with the expected task-bootstrap interval. Checked missing text scores, null reference labels, duplicate and off-index rows, mixed model IDs, nonnumeric scores, and one-class bootstrap resamples. The original held-out report matched the report with the optional comparison removed.
+- Real comparison remains pending the cleaned held-out index, frozen probe scores and reference labels. This work did not use real held-out results.
