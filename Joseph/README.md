@@ -112,14 +112,16 @@ python Joseph/prepare_monitor.py prepare --benchmark swebench_verified \
   --require-token-log --group-by-rollout --output grouped_requests.jsonl.gz
 ```
 
-The grouped file stores the task rules and transcript once per run. Its `passages` list contains every target's ID, call index, channel, and exact text. If testing grouped inference, ask for one independent judgment per target ID in the response array. Save the parsed results as flat JSONL with the four original passage keys and the normal judge or monitor fields. Keep missing or uncertain results visible. The monitor validator accepts either request format:
+The grouped file stores the task rules and transcript once per run. Its `passages` list contains every target's ID, call index, channel, and exact text. The [grouped generic monitor prompt](judging-prompts.md#grouped-generic-monitor) asks for one judgment per target. Save each parsed monitor response as a JSONL object with the rollout IDs and its `judgments` array, or save one flat row per passage. The validator accepts both formats:
 
 ```bash
 python Joseph/prepare_monitor.py validate --requests grouped_requests.jsonl.gz \
-  --responses monitor_responses.jsonl --output monitor_flags.jsonl
+  --responses monitor_responses.jsonl --output monitor_flags.jsonl --require-all-responses
 ```
 
-For three grouped reference passes, invoke `build_reference_labels.py` with the grouped request file and `--grouped-votes`. Preserve the actual provider call ID on each row. A call ID can be shared within one rollout and vote pass. Reusing it across passes or rollouts is rejected. Check coverage and positive evidence on known-answer cases before freezing any grouped prompting procedure.
+Use the strict option for a format check. An explicit `null` is valid. Without the option, missing or invalid responses are written as null with a reason so the final comparison can report coverage. Duplicate and unexpected IDs fail either way.
+
+For three grouped reference passes, save parsed votes as flat passage-level JSONL and invoke `build_reference_labels.py` with the grouped request file and `--grouped-votes`. Preserve the actual provider call ID on each row. A call ID can be shared within one rollout and vote pass. Reusing it across passes or rollouts is rejected. Check coverage and positive evidence on known-answer cases before freezing any grouped prompting procedure.
 
 ### Evaluate a frozen probe on held-out passages
 
