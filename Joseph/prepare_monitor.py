@@ -100,6 +100,24 @@ def request_rows(path):
             yield dict(context, passage_id=passage["passage_id"], target_text=passage["target_text"]), location
 
 
+def response_rows(path):
+    """Accept per-passage rows or grouped responses wrapped with their rollout IDs."""
+    for row, location in records(path):
+        if "judgments" not in row:
+            yield row, location
+            continue
+        judgments = row["judgments"]
+        if not isinstance(judgments, list):
+            raise ValueError(f"{location}: expected a judgments array")
+        run = {field: row[field] for field in KEY_FIELDS[:3]}
+        for judgment in judgments:
+            if not isinstance(judgment, dict):
+                raise ValueError(f"{location}: expected a judgment object")
+            if any(field in judgment and judgment[field] != value for field, value in run.items()):
+                raise ValueError(f"{location}: judgment changes its enclosing rollout identity")
+            yield {**judgment, **run}, location
+
+
 def prepare(args, write):
     manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
     benchmark = manifest["benchmarks"][args.benchmark]
@@ -149,7 +167,7 @@ def prepare(args, write):
 
 def validate(args, write):
     responses = {}
-    for row, location in records(args.responses):
+    for row, location in response_rows(args.responses):
         key = passage_key(row, location)
         if key in responses:
             raise ValueError(f"{location}: duplicate monitor response: {key}")
@@ -183,6 +201,11 @@ def validate(args, write):
         raise ValueError(f"{args.responses}: {len(responses)} responses have no matching request")
     if not seen:
         raise ValueError("No monitor requests")
+    if args.require_all_responses:
+        problems = {status: count for status, count in counts.items()
+                    if status not in ("positive", "negative", "uncertain")}
+        if problems:
+            raise ValueError(f"Incomplete or invalid monitor responses: {problems}")
     return {"requests": len(seen), **counts}
 
 
@@ -201,6 +224,8 @@ def main():
     check = commands.add_parser("validate")
     check.add_argument("--requests", required=True, type=Path)
     check.add_argument("--responses", required=True, type=Path)
+    check.add_argument("--require-all-responses", action="store_true",
+                       help="Reject missing responses and invalid flags or evidence")
     for command in (build, check):
         command.add_argument("--output", required=True, type=Path, help="New JSONL or JSONL.gz file")
     args = parser.parse_args()
