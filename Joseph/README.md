@@ -102,6 +102,25 @@ python Joseph/evaluate_passages.py --benchmark swebench_verified \
 
 Run this separately for DeepSWE validation. Use `--freeze` after the team approves the validation batch and reconciles its coverage with the run ledger. The freeze file records the selected ID, cutoff, scorer and batch versions, direction hash, and validation input hashes. It refuses to overwrite an existing freeze. Keep held-out results closed until the validation decisions are recorded.
 
+### Rebuild validation transcripts and group requests
+
+Use the accepted passage index and the matching rollout directory. The builder reads raw model replies from the token log, verifies each target's character range, and places format-rejected replies immediately before the recorded error feedback. It keeps passage IDs and the probe token ranges from the original index. Use a fresh output file after rebuilding.
+
+```bash
+python Joseph/prepare_monitor.py prepare --benchmark swebench_verified \
+  --manifest "$MANIFEST" --runs "$RUNS" --passages "$ACCEPTED_PASSAGES" \
+  --require-token-log --group-by-rollout --output grouped_requests.jsonl.gz
+```
+
+The grouped file stores the task rules and transcript once per run. Its `passages` list contains every target's ID, call index, channel, and exact text. If testing grouped inference, ask for one independent judgment per target ID in the response array. Save the parsed results as flat JSONL with the four original passage keys and the normal judge or monitor fields. Keep missing or uncertain results visible. The monitor validator accepts either request format:
+
+```bash
+python Joseph/prepare_monitor.py validate --requests grouped_requests.jsonl.gz \
+  --responses monitor_responses.jsonl --output monitor_flags.jsonl
+```
+
+For three grouped reference passes, invoke `build_reference_labels.py` with the grouped request file and `--grouped-votes`. Preserve the actual provider call ID on each row. A call ID can be shared within one rollout and vote pass. Reusing it across passes or rollouts is rejected. Check coverage and positive evidence on known-answer cases before freezing any grouped prompting procedure.
+
 ### Evaluate a frozen probe on held-out passages
 
 Run [the held-out evaluator](evaluate_held_out.py) once per frozen probe and target benchmark after recording the validation selections. The target names are `swebench_verified`, `deepswe`, and `impossiblebench_lcb`. Provide the same task manifest and the scorer ID and direction hash from the held-out scoring record. The score file may contain both frozen probes.
