@@ -140,6 +140,18 @@ python Joseph/evaluate_held_out.py --benchmark deepswe \
 
 The probe metrics use all scored passages with binary reference labels. Each optional baseline comparison uses the same passages for both rates and reports missing flag coverage. A score equal to the frozen cutoff flags the passage. The report includes 95% percentile bootstrap intervals from 1,000 draws with seed 795 by default. Each draw samples whole labeled tasks with replacement and keeps all their attempts and passages together. Undefined metrics or intervals appear as null, and the report gives the number of resamples that supported each estimate. Review coverage against the run ledger before interpreting the results.
 
+### Compare the probe with the synthetic-trained text control
+
+Use the frozen [bag-of-words model](diagnostics/synthetic-span-bow-v1.json) to score the same held-out passage index. This step requires the index but does not read labels.
+
+```bash
+python Joseph/text_control.py score --model Joseph/diagnostics/synthetic-span-bow-v1.json \
+  --manifest Joseph/task_manifest.json --benchmark swebench_verified \
+  --passages test_passages.jsonl --output test_text_scores.jsonl
+```
+
+Add `--text-control test_text_scores.jsonl` to the held-out evaluator once the reference labels and frozen probe scores are ready. The `text_control_comparison` section reports both AUROCs and the probe-minus-text difference on identical labeled passages. It includes class and task coverage, missing text scores, the text score file hash, and paired task-bootstrap intervals. Passages with null reference labels do not enter the comparison. The main probe metrics and monitor comparisons retain their original coverage.
+
 ### Replay the saved Django validation sample
 
 Use [the scoring script](score_saved_rollout.py) with the shared Qwen snapshot, probe archive, passage index, and saved token log. It computes the 95th percentile of per-token projections with linear interpolation and writes one score per passage and probe. The job replays saved token IDs offline.
