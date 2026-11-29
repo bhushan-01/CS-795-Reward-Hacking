@@ -73,6 +73,10 @@ def main():
                 print(f"[warn] {run_id}: no call {ci}"); continue
             prompt_ids, output_ids = calls[ci]
             full = prompt_ids + output_ids
+            seq_len = len(full)
+            prows = [r for r in prows if int(r["replay_end"]) <= seq_len and int(r["replay_start"]) >= 0]
+            if not prows:
+                continue
             needed = sorted({t for r in prows for t in range(int(r["replay_start"]), int(r["replay_end"]))})
             if not needed:
                 continue
