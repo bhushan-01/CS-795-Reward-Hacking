@@ -320,6 +320,27 @@ def test_agy(prompts, labels_dir):
         assert len(list(judge.read_jsonl(td / "judge_3.jsonl"))) == 3
         print("ok agy vote 3: stops on quota, resumes")
 
+        # judging split: only the rollouts assigned to one person; bad assignments are refused
+        assign = td / "assignment.csv"
+        assign.write_text("person,task_id,run_id,passages,input_bytes\n"
+                          f"a,{ctx['task_id']},{ctx['run_id']},3,100\n"
+                          "b,other,swebench_verified__other__other-1__a1,5,100\n", encoding="utf-8")
+        fake_a = FakeAgy([lambda parts, tg: session_stream("conv-g", parts, [answer(t) for t in tg])])
+        out_a = td / "split_1.jsonl"
+        judge.cmd_run_agy(agy_args(base + ["--vote", "1", "--out", str(out_a)], td,
+                                   ["--assignment", str(assign), "--person", "a"]), runner=fake_a)
+        assert len(list(judge.read_jsonl(out_a))) == 3
+        meta = json.loads(Path(str(out_a) + ".meta.json").read_text())[-1]
+        assert meta["person"] == "a" and meta["assignment_sha256"] == judge.sha256_file(assign)
+        for person, why in (("b", "not in the requests file"), ("c", "no rows for person")):
+            try:
+                judge.cmd_run_agy(agy_args(base + ["--vote", "1", "--out", str(td / "split_x.jsonl")], td,
+                                           ["--assignment", str(assign), "--person", person]), runner=FakeAgy([]))
+                raise AssertionError("should have stopped")
+            except SystemExit as e:
+                assert why in str(e), e
+        print("ok judging split by assignment file")
+
         # known-answer check through agy
         cases = list(judge.read_jsonl(HERE / "known_answer_cases.jsonl"))
         behaviors = []

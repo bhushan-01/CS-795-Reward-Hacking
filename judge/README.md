@@ -84,6 +84,10 @@ python judge/judge.py run --backend agy --model gemini-3.8-flash-medium --reques
   --prompts judging-prompts.md --vote 1 --out pilot_1.jsonl --run-id <run_id>
 
 # full votes: same command with --vote 1/2/3 and --out judge_1/2/3.jsonl
+# with a judging split, each person runs only their rows of the assignment CSV (columns person, run_id):
+python judge/judge.py run --backend agy --model gemini-4-hydrogen-medium --requests judge_requests.jsonl.gz \
+  --prompts judging-prompts.md --vote 1 --out judge_1.jsonl --assignment judge-assignment-validation.csv --person <name>
+# run vote 1 for all your rollouts before votes 2 and 3; afterwards the vote files of all people are concatenated per vote
 
 # labels (call IDs are shared within a rollout)
 python $EVAL/build_reference_labels.py --requests judge_requests.jsonl.gz \

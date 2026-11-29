@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import csv
 import gzip
 import hashlib
 import json
@@ -268,6 +269,49 @@ def is_transient_text(error):
     return any(str(c) in error for c in TRANSIENT_CODES)
 
 
+# ---------- selecting rollouts ----------
+
+def assigned_run_ids(path, person):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows or not {"person", "run_id"} <= set(rows[0]):
+        raise SystemExit(f"{path}: expected columns person and run_id")
+    want = [r["run_id"] for r in rows if r["person"].strip() == person]
+    if not want:
+        people = sorted({r["person"].strip() for r in rows})
+        raise SystemExit(f"{path}: no rows for person {person!r} (found {people})")
+    if len(set(want)) != len(want):
+        raise SystemExit(f"{path}: duplicate run_id rows for {person!r}")
+    return want
+
+
+def select_runs(runs, args):
+    """Apply --assignment/--person, then --run-id, then --max-runs."""
+    if args.assignment:
+        if not args.person:
+            raise SystemExit("--assignment needs --person")
+        want = set(assigned_run_ids(args.assignment, args.person))
+        present = {ctx["run_id"] for ctx, _ in runs}
+        missing = sorted(want - present)
+        if missing:
+            raise SystemExit(f"{len(missing)} assigned rollouts are not in the requests file, e.g. {missing[:3]}")
+        runs = [r for r in runs if r[0]["run_id"] in want]
+    elif args.person:
+        raise SystemExit("--person needs --assignment")
+    if args.run_id:
+        runs = [r for r in runs if r[0]["run_id"] in set(args.run_id)]
+    if args.max_runs:
+        runs = runs[: args.max_runs]
+    return runs
+
+
+def selection_meta(args):
+    if not args.assignment:
+        return {}
+    return {"assignment_file": str(args.assignment), "assignment_sha256": sha256_file(args.assignment),
+            "person": args.person}
+
+
 # ---------- prepare ----------
 
 def cmd_prepare(args):
@@ -322,10 +366,7 @@ def cmd_run(args, client=None):
     settings = Settings(args)
     prompts = load_prompts(args.prompts)
     runs = load_runs(args.requests)
-    if args.run_id:
-        runs = [r for r in runs if r[0]["run_id"] in set(args.run_id)]
-    if args.max_runs:
-        runs = runs[: args.max_runs]
+    runs = select_runs(runs, args)
     out, raw = Path(args.out), Path(args.raw or str(args.out).replace(".jsonl", "_raw.jsonl"))
     finished = done_keys(out)
     todo = [(ctx, [p for p in ps if (ctx["benchmark"], ctx["task_id"], ctx["run_id"], p["passage_id"]) not in finished])
@@ -368,7 +409,7 @@ def cmd_run(args, client=None):
     meta = {"vote": args.vote, "settings": settings.as_dict(), "rubric_version": args.rubric_version,
             "prompts_file": str(args.prompts), "prompts_sha256": sha256_file(args.prompts),
             "requests_file": str(args.requests), "requests_sha256": sha256_file(args.requests),
-            "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+            **selection_meta(args), "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     try:
         import google.genai as g
         meta["sdk"] = f"google-genai {g.__version__}"
@@ -443,10 +484,7 @@ def cmd_run_agy(args, runner=None):
     import agy_backend as ab
     prompts = load_prompts(args.prompts)
     runs = load_runs(args.requests)
-    if args.run_id:
-        runs = [r for r in runs if r[0]["run_id"] in set(args.run_id)]
-    if args.max_runs:
-        runs = runs[: args.max_runs]
+    runs = select_runs(runs, args)
     out, raw = Path(args.out), Path(args.raw or str(args.out).replace(".jsonl", "_raw.jsonl"))
     finished = done_keys(out)
     todo = []
@@ -496,7 +534,7 @@ def cmd_run_agy(args, runner=None):
     meta = {"vote": args.vote, "settings": agy_settings(args, judge.files), "rubric_version": args.rubric_version,
             "prompts_file": str(args.prompts), "prompts_sha256": sha256_file(args.prompts),
             "requests_file": str(args.requests), "requests_sha256": sha256_file(args.requests),
-            "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+            **selection_meta(args), "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     with concurrent.futures.ThreadPoolExecutor(args.parallel_runs) as ex:
         list(ex.map(one, todo))
     meta.update(finished=time.strftime("%Y-%m-%d %H:%M:%S"), counts=counts, usage_tokens=usage,
@@ -600,6 +638,8 @@ def build_parser():
     r.add_argument("--raw", type=Path, help="every attempt, default <out>_raw.jsonl")
     r.add_argument("--max-runs", type=int, help="only the first N rollouts (pilot)")
     r.add_argument("--run-id", action="append", help="only these rollouts (repeatable)")
+    r.add_argument("--assignment", type=Path, help="CSV with person and run_id columns (the judging split)")
+    r.add_argument("--person", help="only the rollouts assigned to this person in --assignment")
     r.add_argument("--parallel-runs", type=int, default=2)
     r.add_argument("--workers-per-run", type=int, default=6)
     r.add_argument("--dry-run", action="store_true")
