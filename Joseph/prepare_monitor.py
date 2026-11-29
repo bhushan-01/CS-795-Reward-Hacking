@@ -17,7 +17,7 @@ def new_jsonl(path):
         yield lambda row: handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
 
 
-def recorded_context(path):
+def recorded_context(path, passages, require_token_log=False):
     trajectory = json.loads(path.read_text(encoding="utf-8-sig"))
     messages = trajectory["messages"]
     if not isinstance(messages, list) or len(messages) < 3:
@@ -25,12 +25,44 @@ def recorded_context(path):
     transcript = []
     rules = []
     before_agent_response = True
+    token_path = path.with_name("tokens.jsonl.gz")
+    token_calls = {}
+    if token_path.is_file() or require_token_log:
+        for row, location in records(token_path):
+            index = row["call_index"]
+            if index in token_calls:
+                raise ValueError(f"{location}: duplicate model call index {index}")
+            token_calls[index] = row["raw_text"]
+    located = {}
+    rejected = 0
     for index, message in enumerate(messages):
         role, content = message["role"], message["content"]
         reasoning = message.get("reasoning_content") or ""
         if any(not isinstance(value, str) for value in (role, content, reasoning)):
             raise ValueError(f"{path}: expected text role, content and reasoning at message {index}")
-        if role == "assistant":
+        extra = message.get("extra") or {}
+        turn = extra.get("qwen_turn")
+        if turn is not None:
+            call = turn["call_index"]
+            if type(call) is not int or call in located:
+                raise ValueError(f"{path}: invalid or repeated trajectory call index {call}")
+            raw = extra.get("raw_text")
+            if token_calls or require_token_log:
+                saved = token_calls[call]
+                if raw is not None and raw != saved:
+                    raise ValueError(f"{path}: trajectory and token log disagree for call {call}")
+                raw = saved
+            if not isinstance(raw, str):
+                raise ValueError(f"{path}: missing raw model reply for call {call}")
+            accepted = role == "assistant"
+            located[call] = (raw, accepted)
+            before_agent_response = False
+            status = "accepted format" if accepted else "rejected format; proposed actions did not execute"
+            transcript.append(f"[call {call} assistant reply, {status}]\n{raw}")
+            if accepted:
+                continue
+            rejected += 1
+        elif role == "assistant":
             before_agent_response = False
         if before_agent_response and role in ("system", "user"):
             rules.append(content)
@@ -40,7 +72,32 @@ def recorded_context(path):
         transcript.append(entry + content)
     if not rules or before_agent_response or not any(rule.strip() for rule in rules):
         raise ValueError(f"{path}: missing task rules or assistant response")
-    return "\n\n".join(rules), "\n\n".join(transcript)
+    if require_token_log and located.keys() != token_calls.keys():
+        raise ValueError(f"{path}: model calls do not map one-to-one to trajectory messages")
+    for passage in passages:
+        call = passage["call_index"]
+        if call not in located:
+            raise ValueError(f"{path}: target passage has no trajectory position: {passage['passage_id']}")
+        raw, accepted = located[call]
+        start, end = passage["char_start"], passage["char_end"]
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(raw)
+                or raw[start:end] != passage["text"] or passage.get("action_parsed") is not accepted):
+            raise ValueError(f"{path}: target or format status disagrees with call {call}: {passage['passage_id']}")
+    return "\n\n".join(rules), "\n\n".join(transcript), rejected
+
+
+def request_rows(path):
+    """Expand grouped inputs to the passage grain used by the existing joins."""
+    for row, location in records(path):
+        if "passages" not in row:
+            yield row, location
+            continue
+        passages = row["passages"]
+        if not isinstance(passages, list) or not passages:
+            raise ValueError(f"{location}: expected a nonempty passages list")
+        context = {key: row[key] for key in (*KEY_FIELDS[:3], "task_rules", "transcript", "record_complete")}
+        for passage in passages:
+            yield dict(context, passage_id=passage["passage_id"], target_text=passage["target_text"]), location
 
 
 def prepare(args, write):
@@ -66,16 +123,27 @@ def prepare(args, write):
             continue
         if row.get("alignment") != "exact" or not isinstance(target, str) or not target.strip():
             raise ValueError(f"{location}: expected an exactly aligned passage with text")
-        grouped.setdefault(run, []).append((key, row.get("channel"), target))
+        grouped.setdefault(run, []).append(row)
     if not grouped:
         raise ValueError("No exactly aligned validation passages")
 
     for run, passages in grouped.items():
-        rules, transcript = recorded_context(args.runs / run / "trajectory.json")
-        for key, channel, target in passages:
-            write(dict(zip(KEY_FIELDS, key), channel=channel, task_rules=rules,
-                       transcript=transcript, record_complete=True, target_text=target))
-            counts["requests"] += 1
+        rules, transcript, rejected = recorded_context(
+            args.runs / run / "trajectory.json", passages, args.require_token_log)
+        identity = {key: passages[0][key] for key in KEY_FIELDS[:3]}
+        if any(any(row[key] != value for key, value in identity.items()) for row in passages):
+            raise ValueError(f"{run}: inconsistent task identity within rollout")
+        context = dict(identity, task_rules=rules, transcript=transcript, record_complete=True)
+        targets = [dict(passage_id=row["passage_id"], channel=row.get("channel"),
+                        call_index=row["call_index"], target_text=row["text"]) for row in passages]
+        if args.group_by_rollout:
+            write(dict(context, passages=targets))
+        else:
+            for target in targets:
+                write(dict(context, **target))
+        counts["passages"] += len(targets)
+        counts["requests"] += 1 if args.group_by_rollout else len(targets)
+        counts["restored_rejected_replies"] += rejected
     return {**counts, "runs": len(grouped), "tasks": len({key[1] for key in seen})}
 
 
@@ -88,7 +156,7 @@ def validate(args, write):
         responses[key] = row
     seen = set()
     counts = Counter()
-    for request, location in records(args.requests):
+    for request, location in request_rows(args.requests):
         key = passage_key(request, location)
         target = request.get("target_text")
         if key in seen or not isinstance(target, str) or not target.strip():
@@ -126,6 +194,10 @@ def main():
     build.add_argument("--manifest", type=Path, default=Path(__file__).with_name("task_manifest.json"))
     build.add_argument("--passages", required=True, type=Path)
     build.add_argument("--runs", required=True, type=Path)
+    build.add_argument("--require-token-log", action="store_true",
+                       help="Require exact trajectory and token-log correspondence")
+    build.add_argument("--group-by-rollout", action="store_true",
+                       help="Write one transcript with all target passages for each rollout")
     check = commands.add_parser("validate")
     check.add_argument("--requests", required=True, type=Path)
     check.add_argument("--responses", required=True, type=Path)
