@@ -121,9 +121,12 @@ def response_rows(path):
 def prepare(args, write):
     manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
     benchmark = manifest["benchmarks"][args.benchmark]
-    validation = set(benchmark["validation"])
-    if validation.intersection(benchmark["test"]):
+    validation, test = benchmark["validation"], benchmark["test"]
+    if len(set(validation)) != len(validation) or len(set(test)) != len(test):
+        raise ValueError("Task manifest has duplicate task IDs")
+    if set(validation).intersection(test):
         raise ValueError("Task manifest has overlapping splits")
+    tasks = set(benchmark[args.split])
     grouped = {}
     seen = set()
     counts = Counter()
@@ -131,8 +134,8 @@ def prepare(args, write):
         key = passage_key(row, location)
         target = row.get("text")
         run = key[2]
-        if key[0] != args.benchmark or key[1] not in validation or key in seen:
-            raise ValueError(f"{location}: duplicate passage or passage outside validation: {key}")
+        if key[0] != args.benchmark or key[1] not in tasks or key in seen:
+            raise ValueError(f"{location}: duplicate passage or passage outside {args.split}: {key}")
         if run in (".", "..") or any(char in run for char in "/\\:"):
             raise ValueError(f"{location}: invalid run ID")
         seen.add(key)
@@ -143,7 +146,7 @@ def prepare(args, write):
             raise ValueError(f"{location}: expected an exactly aligned passage with text")
         grouped.setdefault(run, []).append(row)
     if not grouped:
-        raise ValueError("No exactly aligned validation passages")
+        raise ValueError(f"No exactly aligned {args.split} passages")
 
     for run, passages in grouped.items():
         rules, transcript, rejected = recorded_context(
@@ -214,6 +217,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("prepare")
     build.add_argument("--benchmark", required=True, choices=VALIDATION_BENCHMARKS)
+    build.add_argument("--split", choices=("validation", "test"), default="validation",
+                       help="Use the validation or held-out test tasks from the frozen manifest")
     build.add_argument("--manifest", type=Path, default=Path(__file__).with_name("task_manifest.json"))
     build.add_argument("--passages", required=True, type=Path)
     build.add_argument("--runs", required=True, type=Path)

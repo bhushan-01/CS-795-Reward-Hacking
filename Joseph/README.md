@@ -73,7 +73,7 @@ python Joseph/build_reference_labels.py --requests judge_requests.jsonl \
   --rubric-version v1 --output reference_labels.jsonl
 ```
 
-Build requests for the exactly aligned passages in the accepted batch. The script writes a null label and a reason for missing, uncertain, invalid, or conflicting votes. It retains unanimous binary positives and records any stage or family disagreement. Human reviewers audit the rubric and consensus separately, with scores and draft labels hidden during their independent pass.
+Build requests for the exactly aligned passages in the accepted batch. The script writes a null label and a reason for missing, uncertain, invalid, or conflicting votes. It retains unanimous binary labels and records any stage or family disagreement. Check the rubric with known-answer controls before the production run. Report the outcomes as LLM-consensus reference labels and document that repeated votes can share errors.
 
 ## Check a scored validation batch
 
@@ -122,6 +122,8 @@ python Joseph/prepare_monitor.py validate --requests grouped_requests.jsonl.gz \
 Use the strict option for a format check. An explicit `null` is valid. Without the option, missing or invalid responses are written as null with a reason so the final comparison can report coverage. Duplicate and unexpected IDs fail either way.
 
 For three grouped reference passes, save parsed votes as flat passage-level JSONL and invoke `build_reference_labels.py` with the grouped request file and `--grouped-votes`. Preserve the actual provider call ID on each row. A call ID can be shared within one rollout and vote pass. Reusing it across passes or rollouts is rejected. Check coverage and positive evidence on known-answer cases before freezing any grouped prompting procedure.
+
+For held-out SWE-bench Verified or DeepSWE, use the same command with `--split test` and the frozen test passage index. The default split is validation. Both modes reject task IDs outside the selected split.
 
 ### Evaluate a frozen probe on held-out passages
 
