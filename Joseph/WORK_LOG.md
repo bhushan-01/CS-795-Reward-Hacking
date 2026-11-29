@@ -46,3 +46,8 @@ This is the running record of Joseph's project work. Future entries should disti
 
 - Reviewed Dilara's judge branch at `5fa6b28` and independently ran the full offline test script against the evaluation-branch rubric and label builder. It exited successfully. Checks covered assignment filtering, grouped-vote compatibility, transcript-part acknowledgements, missing turns, rejected tool or model sessions, and quota-stop/resume behavior.
 - The offline suite uses fake clients and sessions. Dilara reported completing Vote 1 for her 3,482 passages on the live Antigravity workflow. Production consensus and the remaining vote passes are pending. Joseph's live model access and quota were not verified, and no live judging or three-person assignments were started for this check.
+
+### Judge vote intake for the presentation
+
+- Added an offline merge tool for the current Dilara/Bhushan SWE-bench validation assignment. It checks each shard against the exact archive, assignment and rubric hashes, confirms a common Antigravity model/settings, rejects duplicate or out-of-assignment keys and reused session IDs, and reports missing votes by person and pass.
+- The tool emits an interim coverage report while files are incomplete. Once all three votes are present, it calls the existing consensus builder, preserving its unanimity and quote checks. Verified partial and complete fixtures, duplicate rejection, and rejection of settings drift. No live judge calls were used for these checks.
