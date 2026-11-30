@@ -26,6 +26,7 @@
 |---|---|---|---|
 | DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
 | SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
+| DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
 | Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 100-task sample | Match all vote keys to the assignment and request archive. Verify metadata, session independence across votes, and evidence quotes. |
 
 ## Handoffs
@@ -38,11 +39,13 @@
 | DeepSWE validation scores, job `4215702` | Bhushan | Joseph | Completed | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
+| DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 
 ## Done recently
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Staged DeepSWE test judging for 57 tasks, 171 rollouts and 8,883 exact passages. Created group-writable test vote folders. | Both judges can run their assigned priority rollouts and upload votes with metadata and raw logs. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | Nov 30 | Restored project-group read access to the SWE-bench test rubric and verified the validation SHA-256. | Both judges can download the identical rubric v1. | [Rubric access and DeepSWE intake](#november-30-rubric-access-and-deepswe-intake) |
 | Nov 30 | Verified and staged 328 SWE-bench test rollouts, covering 17,877 exact passages, with a 100-task priority assignment. | Dilara and Bhushan can judge their assigned rollouts using the same request and rubric files. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
 | Nov 30 | Queued the DeepSWE ranking job with a successful-scoring dependency and complete-coverage checks. | Rankings can run automatically after Bhushan's scoring job succeeds. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
@@ -53,6 +56,14 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 DeepSWE test judge handoff
+
+- Hopper bundle: `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/deepswe_test/judge-handoff-20261130`. Passage indexing job `4216577` and request preparation job `4216634` completed. Restored 157 rejected replies from token logs. Independently checked that all 8,883 unique passage keys match the exact index and that every target appears in its transcript. The bundle covers all three attempts for all 57 manifest tasks.
+- `judge_requests.jsonl.gz` SHA-256 `11861136101f92149db8fe7332e5fdfa5f58d9faa095f1030171fe8791f9ebd4`. `judge-assignment-deepswe-test.csv` SHA-256 `96c34fe1beeb45c15fb4155938ab2fff2b9b93cff5a075ee973246e90cdcfd3e`. Group-readable `judging-prompts.md` matches validation rubric v1, SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`.
+- Priority flag `priority_100=1` selects the first 33 tasks (99 rollouts) in the frozen test manifest. Balanced separately by passage count within each tier, about 60/40, with all attempts of each task assigned together. Priority: Dilara 60 rollouts / 3,080 passages, Bhushan 39 / 2,032. Remaining: Dilara 42 / 2,231, Bhushan 30 / 1,540. Verified that each of the 171 rollouts appears exactly once in the assignment.
+- Created and verified project-group write access for `evaluation/judge_votes/{swebench_test,deepswe_test}/{dilara,bhushan}/` under the shared project root. Store each vote JSONL, its raw log and its metadata in the matching owner's folder. DeepSWE test votes are pending.
+- Bhushan's DeepSWE validation scorer log confirmed 6,010,368 rows (7,826 × 768) from job `4215702`, scorer commit `09bd41f` per handoff. DeepSWE still needs validation monitor flags for the matched cutoff. SWE-bench test scoring job `4215765` was still running.
 
 ### November 30 rubric access and DeepSWE intake
 
