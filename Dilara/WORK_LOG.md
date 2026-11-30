@@ -4,13 +4,13 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 14:00, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 14:20, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| SWE-bench test, assignment `dilara`, `priority_100=1` (60 rollouts, 3,538 passages), vote 1 | Running since Nov 30 13:54. 289 of 3,538 passages saved at 13:57, no discarded sessions. Votes 2 and 3 start automatically after vote 1. If the Antigravity quota runs out, the run stops cleanly and resumes after the reset time given in the quota error, so a pass can arrive up to about 5 hours later. | Vote 1 complete with 3,538 saved and 0 missing, then uploaded for intake. All three priority votes are expected the same day unless a quota pause intervenes. | [SWE-bench test priority judging](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test, assignment `dilara`, `priority_100=1` (60 rollouts, 3,538 passages), vote 1 | Paused on request at Nov 30 14:07 with 1,172 of 3,538 passages saved (started 13:54). Restarting the same command continues from the saved rows; the rollout in progress at the pause is redone. Votes 2 and 3 follow vote 1. If the Antigravity quota runs out, the run stops cleanly and resumes after the reset time given in the quota error, so a pass can arrive up to about 5 hours later. | Vote 1 complete with 3,538 saved and 0 missing, then uploaded for intake. All three priority votes are expected the same day unless a quota pause intervenes. | [SWE-bench test priority judging](#november-30-swe-bench-test-priority-judging) |
 
 ## Ready next
 
@@ -23,7 +23,6 @@
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
 | Hopper destination for SWE-bench test votes. Proposed: `evaluation/judge_votes/swebench_test/dilara/` | Joseph | Upload of each priority pass for intake while the later passes run | Joseph confirms the folder or names another one. |
-| Hash of the `judging-prompts.md` in the test handoff folder. The file did not arrive with the download, so the run uses the rubric v1 file used for validation (SHA-256 `51e5c951…`). | Dilara (check on Hopper) | Confirms the test votes use the supplied rubric | `sha256sum` of the handoff copy equals `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`. If it differs, stop and rerun with the supplied file. |
 | DeepSWE test judge bundle (request archive and assignment CSV) | Joseph | DeepSWE test judging, an estimated 8,000 passages (171 rollouts, scaled from validation) | Archive passage count matches the index; assignment covers every run once. |
 | ImpossibleBench judge bundle | Joseph, after the full rollout batch | ImpossibleBench judging with the `impossiblebench_lcb` addendum already in rubric v1 | Same checks as above. |
 
@@ -34,7 +33,7 @@
 | SWE-bench validation votes, assignment `dilara` (half A), votes 1–3 | Dilara | Joseph | Verified | SWE-bench validation consensus and the frozen probe | Joseph's intake: same 3,482 passages in all votes, no missing votes, evidence checks passed. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [half A](#november-29-swe-bench-validation-half-a) |
 | SWE-bench validation votes, assignment `bhushan` (half B), votes 1–3 | Dilara | Joseph | Verified | Merging both halves; SWE-bench probe freeze | Hopper line counts 3 × 3,482 after upload; Joseph's consensus audit lists the interrupted vote 2 segment as a documented metadata limitation. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [half B](#november-30-swe-bench-validation-half-b) |
 | DeepSWE validation votes, assignments `Dilara` and `DeepSWE-B`, votes 1–3 | Dilara | Joseph | Verified | DeepSWE validation consensus | Hopper line counts 3 × 3,962 and 3 × 3,864 after upload; listed as verified in Joseph's log. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [DeepSWE](#november-29-deepswe-validation) |
-| SWE-bench test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified (archive and assignment); rubric hash to confirm | Priority judging, then the rest | Locally: 328 rollouts, 17,877 passages, all records complete; `dilara` has 197 rollouts (60 priority); archive SHA-256 matches the prep log. | [Test bundle check](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified | Priority judging, then the rest | Locally: 328 rollouts, 17,877 passages, all records complete; `dilara` has 197 rollouts (60 priority); archive SHA-256 matches the prep log. On Hopper, the handoff `judging-prompts.md` has SHA-256 `51e5c951…`, identical to the rubric file used for the run. | [Test bundle check](#november-30-swe-bench-test-priority-judging) |
 | SWE-bench test priority votes 1–3, assignment `dilara` | Dilara | Joseph | In progress | Held-out consensus on the 100-task sample (with Bhushan's 40 priority rollouts) | Each pass: 3,538 saved, 0 missing, run IDs equal the 60 priority rows; upload vote JSONL, `.meta.json` and raw log. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
 | SWE-bench test remaining votes, assignment `dilara` | Dilara | Joseph | Planned | Full SWE-bench test metrics | Same checks over 197 rollouts and 10,721 passages. | [Ready next](#ready-next) |
 | DeepSWE test judge bundle | Joseph | Dilara and Bhushan | Planned | DeepSWE test judging | See Waiting on. | [Waiting on](#waiting-on) |
@@ -61,12 +60,18 @@ The dated history below records the state at each work block. Use the tables abo
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
 
+### November 30, priority judging paused and rubric confirmed
+
+- Paused the priority run at 14:07 on request: vote 1 had 1,172 of 3,538 passages saved; votes 2 and 3 not started. No judge processes left running.
+- Checked the handoff rubric on Hopper: `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`, the same file the run uses. The file is readable now; the earlier download skipped it because of its permissions.
+- Remaining: the Hopper folder for test votes.
+
 ### November 30, SWE-bench test priority judging
 
 - Inputs: request archive `judge_requests.jsonl.gz` SHA-256 `657d53424e3afc5e3731b4c67374bb2fa87bed034a1c84075b5870c69cf80be7`; assignment `judge-assignment-swebench-test.csv` SHA-256 `72cff66f7a970222fae4608100a8eb1a0b8df708ac6c4c24be6dee912914932f`.
 - Checked: 328 records, 328 tasks, 17,877 passages, all `record_complete`; four runs excluded upstream (one missing trajectory, three duplicate passage keys, 496 rows). Assignment `dilara`: 197 rollouts, 10,721 passages; 60 priority rollouts, 3,538 passages; every assigned run is in the archive.
 - Started votes 1–3 on the 60 priority rollouts with one `--run-id` per priority row plus `--assignment ... --person dilara`. A first attempt selected nothing because the run-ID list had Windows line endings; no sessions ran. After the fix, vote 1 selected 60 rollouts and 3,538 passages.
-- Remaining: confirm the handoff rubric hash and the Hopper destination; upload each pass when it completes.
+- Remaining at this point: confirm the handoff rubric hash and the Hopper destination; upload each pass when it completes.
 
 ### November 30, SWE-bench validation half B
 
