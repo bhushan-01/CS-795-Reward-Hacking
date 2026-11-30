@@ -40,7 +40,7 @@
 | SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
-| SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Decided | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
+| SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Verified Hopper resume lists | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 
 ## Done recently
 
@@ -58,6 +58,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 Hopper resume lists and test intake check
+
+- Staged group-readable `dilara-eligible-swebench-priority.txt` (59 unique IDs; SHA-256 `c2fe6579f863cce876b31ff93d356a6536f6c3e8e5a13a19674f0fc51b28e9a3`), `dilara-eligible-swebench-test.txt` (196 unique IDs; SHA-256 `eab769ab1ea52af850732b53c6ac4fa4ee2e3279a3933da7ceeffab239b19127`), and `judging-exclusions-20261130.json` in the existing SWE-bench test handoff folder. Pass each line of the relevant list as a separate `--run-id` flag while keeping the original assignment and output files. Verified 187 excluded passage rows and unchanged assignment and request archive hashes (`72cff66f…` and `657d5342…`). The original archive can still be used to validate saved vote provenance.
+- Checked both SWE-bench and DeepSWE test vote upload directories. No vote files were present. SWE-bench scoring job `4215765` was running with 261 entries in its scorer completion ledger at approximately 16:53 ET. The log contained GPU memory warnings and the export was still growing. Final coverage remains pending. DeepSWE test scoring job `4216677` was also running.
+- Found the verified one-task ImpossibleBench retry in scratch and no completed full-batch outputs in the shared project locations checked. The full judging handoff still depends on saved batch outputs.
 
 ### November 30 oversized SWE-bench test rollout decision
 
