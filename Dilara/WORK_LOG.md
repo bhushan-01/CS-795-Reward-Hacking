@@ -4,13 +4,13 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 14:25, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 15:25, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| SWE-bench test, assignment `dilara`, `priority_100=1` (60 rollouts, 3,538 passages), vote 1 | Started 13:54, paused on request 14:07 at 1,172 of 3,538, resumed 14:13 from the saved rows; 1,728 of 3,538 at 14:20. Votes 2 and 3 follow vote 1. Each finished pass goes to `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/dilara/`. If the Antigravity quota runs out, the run stops cleanly and resumes after the reset time given in the quota error, so a pass can arrive up to about 5 hours later. | Vote 1 complete with 3,538 saved and 0 missing, then uploaded for intake. All three priority votes are expected the same day unless a quota pause intervenes. | [SWE-bench test priority judging](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test, assignment `dilara`, `priority_100=1` (60 rollouts, 3,538 passages), vote 1 | Stopped on quota at 15:05 with 3,277 saved. One priority rollout, `swebench_verified__django__django-12774__a1` (187 passages), has a 71.7M-character transcript (next largest in the archive: 0.8M); its two attempts used about 1.26B tokens, saved nothing and exhausted both judging accounts (one until about Dec 6, 12:40). It is held out of the run pending Joseph's decision. The other 59 priority rollouts (3,351 passages) have 3,277 vote-1 rows; 74 remain, then votes 2 and 3. Resumes when quota is available (next about 18:55). Each finished pass goes to `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/dilara/`. If the Antigravity quota runs out, the run stops cleanly and resumes after the reset time given in the quota error, so a pass can arrive up to about 5 hours later. | Vote 1 complete with 3,538 saved and 0 missing, then uploaded for intake. All three priority votes are expected the same day unless a quota pause intervenes. | [SWE-bench test priority judging](#november-30-swe-bench-test-priority-judging) |
 
 ## Ready next
 
@@ -23,6 +23,8 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
+| Decision on `swebench_verified__django__django-12774__a1`: exclude the run (as with the four earlier exclusions) or supply a shortened record. Its 71.7M-character transcript cannot be judged in one session. | Joseph | The last of the 60 priority rollouts in assignment `dilara`, and a complete 100-task priority set | The run is listed in the bundle's exclusions, or a new archive hash is published. |
+| Judging quota: one account is at its weekly limit until about Dec 6, 12:40; the other has a 5-hour reset at about 18:55 and an unchecked weekly balance | Dilara | About 6,800 SWE-bench and 9,200 DeepSWE priority judgments | Weekly percentage read from the account's usage page. |
 | ImpossibleBench judge bundle | Joseph, after the full rollout batch | ImpossibleBench judging with the `impossiblebench_lcb` addendum already in rubric v1 | Same checks as above. |
 
 ## Handoffs
@@ -60,6 +62,12 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, oversized SWE-bench test rollout
+
+- The priority run stopped on quota at 14:28 and again at 15:05 (after an account switch). Checked the raw session log: `swebench_verified__django__django-12774__a1` used 798.5M and 463.3M tokens in its two attempts and saved no judgments; every other session used under 2.1M, median 0.07M. Its record is 71.7M characters, against 0.8M for the next largest SWE-bench test record. No other record in the four judge archives exceeds 1M characters (DeepSWE test maximum 0.56M).
+- The second stop was a weekly limit (reset in about 141.6 hours). Removed the run from the local priority ID list (original kept); no code changed. Asked Joseph whether to exclude the run or shorten its record.
+- Also checked: the DeepSWE test bundle downloaded with archive `11861136…`, assignment `96c34fe1…` and rubric `51e5c951…`, matching Joseph's log; `dilara` priority 60 rollouts / 3,080 passages.
 
 ### November 30, test upload folders and DeepSWE test bundle
 
