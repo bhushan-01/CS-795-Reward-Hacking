@@ -10,7 +10,7 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE validation probe ranking | Waiting on scoring. CPU job `4215766` is queued behind Bhushan's GPU job `4215702`. | A complete `deepswe-ranking-20261130.json` with one score per passage and probe for all 7,826 passages and 768 candidates. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| DeepSWE validation probe ranking | Scoring job `4215702` and ranking job `4215766` completed. The ranking puts `all:last:L32` first. | Confirm matching validation monitor flags and freeze the DeepSWE cutoff. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify the first complete set of three votes for the priority 100 tasks and join the frozen probe scores to the clean passage index. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
 
 ## Ready next
@@ -24,7 +24,6 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE validation score export `heldout/deepswe_validation/probe_scores.jsonl` | Bhushan | CPU job `4215766` and DeepSWE validation probe ranking | Successful Slurm exit and 6,010,368 unique passage–probe scores matching the clean validation index. |
 | DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
 | SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
 | Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 100-task sample | Match all vote keys to the assignment and request archive. Verify metadata, session independence across votes, and evidence quotes. |
@@ -35,8 +34,8 @@
 |---|---|---|---|---|---|---|
 | SWE-bench and DeepSWE validation votes | Dilara | Joseph | Verified | Both validation consensus files; SWE-bench probe selection | Verify exact request and rubric hashes, assigned vote coverage, and evidence checks. The SWE-bench interrupted segment has a documented metadata limitation. | [Consensus audit](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 | Frozen SWE-bench probe and cutoff, `swebench-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | Fixed settings for held-out evaluation | Check the freeze hash and confirm the same direction archive and scorer convention. | [Freeze provenance](#november-30-full-validation-consensus-and-swe-bench-freeze) |
-| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Available for verification | Priority judging for 100 tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
-| DeepSWE validation scores, job `4215702` | Bhushan | Joseph | In progress at last check | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
+| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Group read verified for rubric | Priority judging for 100 tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| DeepSWE validation scores, job `4215702` | Bhushan | Joseph | Completed | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
 
@@ -44,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Restored project-group read access to the SWE-bench test rubric and verified the validation SHA-256. | Both judges can download the identical rubric v1. | [Rubric access and DeepSWE intake](#november-30-rubric-access-and-deepswe-intake) |
 | Nov 30 | Verified and staged 328 SWE-bench test rollouts, covering 17,877 exact passages, with a 100-task priority assignment. | Dilara and Bhushan can judge their assigned rollouts using the same request and rubric files. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
 | Nov 30 | Queued the DeepSWE ranking job with a successful-scoring dependency and complete-coverage checks. | Rankings can run automatically after Bhushan's scoring job succeeds. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
 | Nov 30 | Completed the validation concentration and interrupted-vote audit. | The team can report the robustness check with the original frozen cutoff. | [Sensitivity audit](#november-30-validation-positive-concentration-and-vote-2-sensitivity) |
@@ -53,6 +53,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 rubric access and DeepSWE intake
+
+- Restored group read on `swebench_test/judge-handoff-20261130/judging-prompts.md` in the shared Hopper intake. Verified effective read for `proj-cs795`, no access for other users, and SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`, matching validation rubric v1.
+- Confirmed DeepSWE validation jobs `4215702` and `4215766` completed. The saved ranking puts `all:last:L32` first with validation AUROC 0.8543. Monitor flags and the matched cutoff are still needed for the freeze.
+- Started DeepSWE test passage indexing from saved rollouts in CPU job `4216577`. The test manifest has 57 tasks. Coverage and the judge request bundle are pending verification.
 
 ### November 30 dashboard work-log update
 
