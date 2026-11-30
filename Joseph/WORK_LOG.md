@@ -10,14 +10,14 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE validation probe ranking | Scoring job `4215702` and ranking job `4215766` completed. The ranking puts `all:last:L32` first. | Confirm matching validation monitor flags and freeze the DeepSWE cutoff. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| DeepSWE validation probe ranking | Scoring job `4215702` and ranking job `4215766` completed. The ranking puts `all:last:L32` first. | The selected probe is recorded on Hopper. GPT-6 Luna Low validation monitor is running. Next: verify all 7,826 response keys and freeze the cutoff. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify all three votes on the 99 eligible priority tasks and join their frozen probe scores. The oversized Django run is excluded from judge-based results. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Prepare the DeepSWE validation monitor pass using the verified request bundle. | Monitor output matching the validation passage keys, using the recorded generic-monitor settings. These flags are needed for cutoff matching. | Joseph | [Monitor method](#generic-monitor), [DeepSWE consensus and rank](#november-30-deepswe-validation-ranking-job) |
+| Validate the DeepSWE monitor outputs and freeze the cutoff. | Monitor output matching the validation passage keys, using the recorded generic-monitor settings. These flags are needed for cutoff matching. | Joseph | [Monitor method](#generic-monitor), [DeepSWE consensus and rank](#november-30-deepswe-validation-ranking-job) |
 | Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. The full batch was pending submission at the last check. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 
 ## Waiting on
@@ -58,6 +58,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 DeepSWE monitor launch and probe selection
+
+- Verified the DeepSWE validation rank input consists of 56 tasks, 168 rollouts and 7,826 exact passages. There are 39 positives, 7,747 negatives and 40 uncertain labels. `all:last:L32` ranked first of 768 probes with AUROC 0.854332. Recorded the selected probe in `deepswe-selected-probe-20261130.json` in the shared DeepSWE validation intake, with the cutoff field pending. Ranking SHA-256 `147e08ddf60f4f58cec99dc35478d79ca48000c07c3dc111b1f22ecd1549a097`.
+- Matched the grouped validation archive to Hopper SHA-256 `afba5a3209cacddf9bb671630cde7199dafb455b060ea1ab09833c020099962d`. Planned 176 requests covering all 7,826 distinct targets using the same full-transcript grouped generic-monitor prompt and maximum 84 target passages per request as SWE-bench. Started the GPT-6 Luna Low Codex run at about 17:04 ET with fresh read-only sessions, tool-activity rejection, structured outputs, quote validation and the same quota gate. Verified initial responses. Bulk inputs and outputs are in project storage. The remaining dependency is full monitor coverage and cutoff matching.
+- Verified the exact index, validation consensus, 768-probe scores and direction archive are available on Hopper. Direction archive SHA-256 matches SWE-bench. DeepSWE test scoring job `4216677` completed at the Slurm check. Held-out scores were not used to choose the probe.
 
 ### November 30 Hopper resume lists and test intake check
 
