@@ -11,7 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE validation probe ranking | Scoring job `4215702` and ranking job `4215766` completed. The ranking puts `all:last:L32` first. | Confirm matching validation monitor flags and freeze the DeepSWE cutoff. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
-| SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify the first complete set of three votes for the priority 100 tasks and join the frozen probe scores to the clean passage index. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify all three votes on the 99 eligible priority tasks and join their frozen probe scores. The oversized Django run is excluded from judge-based results. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
 
 ## Ready next
 
@@ -27,7 +27,7 @@
 | DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
 | SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
 | DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
-| Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 100-task sample | Match all vote keys to the assignment and request archive. Verify metadata, session independence across votes, and evidence quotes. |
+| Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 99 eligible priority tasks | Match vote keys to the assignment and request archive after applying the documented judging exclusion. Verify metadata, session independence across votes, and evidence quotes. |
 
 ## Handoffs
 
@@ -35,16 +35,18 @@
 |---|---|---|---|---|---|---|
 | SWE-bench and DeepSWE validation votes | Dilara | Joseph | Verified | Both validation consensus files; SWE-bench probe selection | Verify exact request and rubric hashes, assigned vote coverage, and evidence checks. The SWE-bench interrupted segment has a documented metadata limitation. | [Consensus audit](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 | Frozen SWE-bench probe and cutoff, `swebench-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | Fixed settings for held-out evaluation | Check the freeze hash and confirm the same direction archive and scorer convention. | [Freeze provenance](#november-30-full-validation-consensus-and-swe-bench-freeze) |
-| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Group read verified for rubric | Priority judging for 100 tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Group read verified for rubric | Priority judging for 99 eligible tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE validation scores, job `4215702` | Bhushan | Joseph | Completed | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
+| SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Decided | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 
 ## Done recently
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Defined the SWE-bench test judging exclusion for the oversized Django rollout. | Dilara can resume votes 2 and 3 without retrying the quota-exhausting rollout or invalidating completed votes. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 | Nov 30 | Staged DeepSWE test judging for 57 tasks, 171 rollouts and 8,883 exact passages. Created group-writable test vote folders. | Both judges can run their assigned priority rollouts and upload votes with metadata and raw logs. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | Nov 30 | Restored project-group read access to the SWE-bench test rubric and verified the validation SHA-256. | Both judges can download the identical rubric v1. | [Rubric access and DeepSWE intake](#november-30-rubric-access-and-deepswe-intake) |
 | Nov 30 | Verified and staged 328 SWE-bench test rollouts, covering 17,877 exact passages, with a 100-task priority assignment. | Dilara and Bhushan can judge their assigned rollouts using the same request and rubric files. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
@@ -56,6 +58,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 oversized SWE-bench test rollout decision
+
+- Exclude `swebench_verified__django__django-12774__a1` and its 187 passages from the SWE-bench test reference labels and all comparisons that use those labels. Dilara verified that its 71.7-million-character transcript exhausted quota twice and yielded zero votes. The next largest transcript was about 0.8 million characters. This is a judge-input feasibility exclusion. Retain the original rollout, index and score data. Record the exclusion in coverage. Keep the original request archive, assignment CSV, rubric, frozen probe and cutoff. Keep the fixed priority order, without a replacement task.
+- Continue with the same vote files. Keep the original `--assignment` and `--person` and pass the eligible run IDs via repeated `--run-id` flags. On Dilara's remaining SWE-bench passes, keep the same filter excluding this ID even when moving beyond priority. Verified that `judge.py` applies `--run-id` after its assignment check. Bhushan's portion requires no change.
+- Expected eligible priority coverage per vote: Dilara 59 rollouts / 3,351 passages, Bhushan 40 / 2,366, total 99 / 5,717. Expected full judge cohort before disagreement or missing votes: 327 rollouts / 17,690 passages. Dilara reports vote 1 complete on all 59 eligible priority rollouts and vote 2 paused at 3,027. Audit the manually interrupted segments from raw logs, preserve sight of missing metadata and verify all three votes on intake. Source: [Dilara's work log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/be29775/Dilara/WORK_LOG.md#november-30-oversized-swe-bench-test-rollout).
+- The [team status site](https://claude.ai/artifact/EJnTymaX644MgzkEfPuQk5) was refreshed from GitHub at 14:20 ET and predates the quota issue. DeepSWE test judging can proceed from the verified bundle. The DeepSWE validation cutoff still needs monitor flags. The ImpossibleBench judging bundle depends on saved full-batch rollouts. Hopper requested a fresh sign-in, so later job states and uploads were not verified in this block.
 
 ### November 30 DeepSWE test judge handoff
 
