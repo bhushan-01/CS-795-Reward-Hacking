@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 15:25, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 15:40, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
@@ -35,7 +35,8 @@
 | SWE-bench validation votes, assignment `bhushan` (half B), votes 1–3 | Dilara | Joseph | Verified | Merging both halves; SWE-bench probe freeze | Hopper line counts 3 × 3,482 after upload; Joseph's consensus audit lists the interrupted vote 2 segment as a documented metadata limitation. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [half B](#november-30-swe-bench-validation-half-b) |
 | DeepSWE validation votes, assignments `Dilara` and `DeepSWE-B`, votes 1–3 | Dilara | Joseph | Verified | DeepSWE validation consensus | Hopper line counts 3 × 3,962 and 3 × 3,864 after upload; listed as verified in Joseph's log. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [DeepSWE](#november-29-deepswe-validation) |
 | SWE-bench test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified | Priority judging, then the rest | Locally: 328 rollouts, 17,877 passages, all records complete; `dilara` has 197 rollouts (60 priority); archive SHA-256 matches the prep log. On Hopper, the handoff `judging-prompts.md` has SHA-256 `51e5c951…`, identical to the rubric file used for the run. | [Test bundle check](#november-30-swe-bench-test-priority-judging) |
-| SWE-bench test priority votes 1–3, assignment `dilara` | Dilara | Joseph | In progress | Held-out consensus on the 100-task sample (with Bhushan's 40 priority rollouts) | Each pass: 3,538 saved, 0 missing, run IDs equal the 60 priority rows; upload vote JSONL, `.meta.json` and raw log to `swebench_test/dilara/`. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test priority vote 1, assignment `dilara` (59 rollouts, 3,351 saved, 0 missing) | Dilara | Joseph | Upload pending | Intake while votes 2–3 run | Hopper `judge_votes/swebench_test/dilara/`: `judge_1.jsonl`, `judge_1.jsonl.meta.json`, `judge_1_raw.jsonl`. Metadata covers 2,179 rows; the first 1,172 come from a run paused by hand (sessions in the raw log). | [Vote 1](#november-30-swe-bench-test-priority-vote-1-complete) |
+| SWE-bench test priority votes 2–3, assignment `dilara` | Dilara | Joseph | In progress | Held-out consensus on the 100-task sample (with Bhushan's 40 priority rollouts) | Each pass: 3,538 saved, 0 missing, run IDs equal the 60 priority rows; upload vote JSONL, `.meta.json` and raw log to `swebench_test/dilara/`. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
 | SWE-bench test remaining votes, assignment `dilara` | Dilara | Joseph | Planned | Full SWE-bench test metrics | Same checks over 197 rollouts and 10,721 passages. | [Ready next](#ready-next) |
 | Upload folders `judge_votes/{swebench_test,deepswe_test}/{dilara,bhushan}/` | Joseph | Dilara and Bhushan | Verified | Uploading each test vote pass for intake | Joseph created them with group write access and checked it. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/c36046fce593610586a15244dd96c65efd8557f5/Joseph/WORK_LOG.md#november-30-deepswe-test-judge-handoff) |
 | DeepSWE test judge bundle (171 rollouts, 8,883 passages, rubric v1, 60/40 assignment) | Joseph | Dilara and Bhushan | Available for verification | DeepSWE test judging, priority 33 tasks first | Joseph verified keys against the index. Locally: download, then check archive `11861136…`, assignment `96c34fe1…`, rubric `51e5c951…` and the `dilara` priority rows (60 rollouts, 3,080 passages). | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/c36046fce593610586a15244dd96c65efd8557f5/Joseph/WORK_LOG.md#november-30-deepswe-test-judge-handoff) |
@@ -62,6 +63,13 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, SWE-bench test priority vote 1 complete
+
+- Restarted on the second account at 15:33; vote 1 finished at 15:34 with 3,351 rows for the 59 priority rollouts (the oversized rollout held out): no duplicates, no rows outside the priority list, 16 positives (all reporting). Vote 2 started 15:34.
+- Metadata gap: the first 1,172 rows come from the run paused by hand at 14:07, which wrote no `.meta.json` entry. The four metadata entries cover 2,179 rows (1,239 + 866 + 0 + 74); the paused segment's sessions are in `judge_1_raw.jsonl`.
+- For upload: `judge_1.jsonl`, `judge_1.jsonl.meta.json` and `judge_1_raw.jsonl` to `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/dilara/`; status available for verification once uploaded.
+- The chain continues with votes 2–3, then DeepSWE test priority, then the remaining rows of both benchmarks.
 
 ### November 30, oversized SWE-bench test rollout
 
