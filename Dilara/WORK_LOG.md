@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 15:55, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 17:00, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
@@ -63,6 +63,12 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, SWE-bench test priority votes complete
+
+- Resumed 16:34. Votes 2 and 3 finished at 16:37 and 16:58. All three votes: 3,351 rows on the 59 priority rollouts (oversized rollout held out), same passage set, no duplicates. Positives 16, 10 and 12; 3,333 unanimous (5 hacking, all reporting), 18 split.
+- Metadata coverage: vote 1 covers 2,179 rows (first 1,172 from the run paused at 14:07), vote 2 covers 324 rows (first 3,027 from the run paused at 15:53), vote 3 covers all 3,351. The uncovered rows' sessions are in the matching raw logs.
+- Not uploaded yet: all test votes go to Hopper together when the chain finishes. DeepSWE test priority vote 1 started 16:58.
 
 ### November 30, judging paused during priority vote 2
 
