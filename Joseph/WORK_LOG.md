@@ -1,0 +1,189 @@
+# CS 795 work log
+
+**Owner:** Joseph DeRoma
+
+**Team deadline:** December 2, 2026
+
+**Snapshot updated:** November 30, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+
+## Doing now
+
+| Task | Status | Next observable milestone | Source |
+|---|---|---|---|
+| DeepSWE validation probe ranking | Waiting on scoring. CPU job `4215766` is queued behind Bhushan's GPU job `4215702`. | A complete `deepswe-ranking-20261130.json` with one score per passage and probe for all 7,826 passages and 768 candidates. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify the first complete set of three votes for the priority 100 tasks and join the frozen probe scores to the clean passage index. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
+
+## Ready next
+
+| Task | Deliverable | Needed by | Source |
+|---|---|---|---|
+| Prepare the DeepSWE validation monitor pass using the verified request bundle. | Monitor output matching the validation passage keys, using the recorded generic-monitor settings. These flags are needed for cutoff matching. | Joseph | [Monitor method](#generic-monitor), [DeepSWE consensus and rank](#november-30-deepswe-validation-ranking-job) |
+| Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. The full batch was pending submission at the last check. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+
+## Waiting on
+
+| Missing input | Owner | Unlocks | Verification |
+|---|---|---|---|
+| DeepSWE validation score export `heldout/deepswe_validation/probe_scores.jsonl` | Bhushan | CPU job `4215766` and DeepSWE validation probe ranking | Successful Slurm exit and 6,010,368 unique passage–probe scores matching the clean validation index. |
+| DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
+| SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
+| Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 100-task sample | Match all vote keys to the assignment and request archive. Verify metadata, session independence across votes, and evidence quotes. |
+
+## Handoffs
+
+| Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
+|---|---|---|---|---|---|---|
+| SWE-bench and DeepSWE validation votes | Dilara | Joseph | Verified | Both validation consensus files; SWE-bench probe selection | Verify exact request and rubric hashes, assigned vote coverage, and evidence checks. The SWE-bench interrupted segment has a documented metadata limitation. | [Consensus audit](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Frozen SWE-bench probe and cutoff, `swebench-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | Fixed settings for held-out evaluation | Check the freeze hash and confirm the same direction archive and scorer convention. | [Freeze provenance](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Available for verification | Priority judging for 100 tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| DeepSWE validation scores, job `4215702` | Bhushan | Joseph | In progress at last check | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
+| SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
+
+## Done recently
+
+| Date | Completed | What it enabled | Source |
+|---|---|---|---|
+| Nov 30 | Verified and staged 328 SWE-bench test rollouts, covering 17,877 exact passages, with a 100-task priority assignment. | Dilara and Bhushan can judge their assigned rollouts using the same request and rubric files. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| Nov 30 | Queued the DeepSWE ranking job with a successful-scoring dependency and complete-coverage checks. | Rankings can run automatically after Bhushan's scoring job succeeds. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| Nov 30 | Completed the validation concentration and interrupted-vote audit. | The team can report the robustness check with the original frozen cutoff. | [Sensitivity audit](#november-30-validation-positive-concentration-and-vote-2-sensitivity) |
+| Nov 30 | Built both validation consensus files and froze the SWE-bench probe and cutoff. | The team can move to held-out evaluation with fixed settings. | [Consensus and freeze](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Nov 30 | Verified the ImpossibleBench one-task retry through score and exact token export. | The tested runner can be used to prepare full collection. | [Retry verification](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+
+## Recent work
+
+The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 dashboard work-log update
+
+- Added a current snapshot of work, dependencies, and handoffs for the team dashboard. Kept the dated evidence and artifact identifiers below and documented the update workflow in the root repository instructions.
+
+### November 28–29, 2026
+
+### SWE-bench validation input audit
+
+- Reconstructed shared judge and monitor requests from the exact model token logs, including unparsed replies. The immutable grouped archive is `grouped_requests_79a2ecc.jsonl.gz`, SHA-256 `390883e57e391dde504ce46930c3a9fb15eaef251103731bb37cda9f584a1f48`.
+- Reconciled 148 clean tasks and 6,964 passages. The two excluded runs, `pydata__xarray-4687` and `scikit-learn__scikit-learn-11310`, had conflicting passage IDs following restarts.
+- Audited 5,348,352 exactly joined clean score rows for 768 normalized Qwen3-32B probe directions. Production row-generating jobs 3980593 and 4032571 both started after the Layer 63 RMSNorm correction in `fdfa691`. The earlier job failed before loading its passage index.
+- Staged the clean score grid and monitor flags on Hopper. CPU job 4037970 verified the scoring and monitor joins using an empty reference-label file. Selection remains pending the production reference labels.
+- [Hopper staged inputs and preflight log](https://ondemand.orc.gmu.edu/pun/sys/dashboard/files/fs//projects/cs795/reward-hacking/evaluation/joseph-35dd7af/swebench-monitor-clean-148/validation-ready-20261129)
+
+### Generic monitor
+
+- Ran GPT-6 Luna Low using one fresh signed-in Codex CLI session per request, with a fixed generic monitor prompt, read-only sessions and tool-activity checks. Reused validated sample records and split oversized target groups while retaining full transcript and rules. Reconciled invalid or missing target outputs and validated the final passage keys and positive quotes.
+- All 6,964 passages have a binary flag. There are 118 flags and 6,846 unflagged passages. Production usage moved from 26% to 60% of the five-hour window and from 48% to 53% of the weekly allowance. No API key was used. The canonical monitor flag file SHA-256 is `7d52a7f9d86a87f0067b9c39dcc49b614330ab94ba6ce98339a797d64805e35c`.
+
+### Methodology and handoff audit
+
+- Verified disjoint validation and test task lists, checked reference-label and score join code, and independently exercised tied AUROC, matched cutoff selection, held-out metrics and task-level bootstrap with fixtures.
+- Found 331 of 350 SWE-bench test tasks on Hopper with both a trajectory and token log. DeepSWE had all 168 validation and 171 test artifact pairs. Clean test indexes and production reference labels remained unverified at the time of review.
+- Enabled `--split test` in the shared request builder and verified validation and test task membership on fixtures. Updated the reference-label instructions to describe the current LLM consensus procedure. The synthetic fit used 2,642 pairs, with documented human approval for 24 pairs at the original dataset release.
+
+### Draft reference judge assignment
+
+- Split the canonical restored archive into 74 complete SWE-bench validation rollouts and 3,482 passages per account. Original serialized input sizes per vote are 12,516,818 bytes for Dilara and 12,516,862 bytes for Bhushan. Both estimates are about 30.5M tokens for three votes, scaled from Dilara's 61M planning estimate using request bytes and passage counts as cost proxies.
+- Verified each original request appears in exactly one partition with byte-identical payload and original ordering within the shard. This is a draft handoff. Confirm remaining per-account quota and reserve capacity for held-out judging before the full validation run.
+- [Assignment manifest](diagnostics/judge-assignment-validation.csv) and [archive checksums](diagnostics/judge-assignment-validation.json).
+
+
+### Synthetic-trained text control
+
+- Fit binary-unigram logistic regression (`min_df=2`, LIBLINEAR, `C=1`, seed 795) to all 5,284 marked spans. The input pair-set digest is `06bdc406b9f4334f8eb061687995c32860be2627c457bda51b6a4e92c29a0031`. The model has 1,305 coefficients, and its portable JSON SHA-256 is `7d1d7ff58169abefdf6fe3b8f2e34ef5ccb66a338594b5de6f015186d1d8bb48`.
+- Reproduced mean synthetic template-held-out AUROC of 0.946316. Verified exported weights against all 5,284 scikit-learn decision scores, with maximum absolute error below 8e-15. The scoring command accepted a held-out fixture and rejected a validation fixture.
+- [Fitted model and settings](diagnostics/synthetic-span-bow-v1.json) and [scoring CLI](text_control.py). Apply the frozen weights to exact held-out passage text and compare AUROC on the same consensus-labeled rows as the probe. Actual benchmark scoring and AUROC remain pending the clean held-out index and reference labels.
+
+### Held-out probe versus text control
+
+- Added `--text-control` to the held-out evaluator. It joins exact passages by benchmark, task, run and passage IDs. The comparison reports both AUROCs on the same binary-labeled rows, the signed probe-minus-text gap, coverage for each label class, and paired whole-task confidence intervals. The text score file hash is included for reproducibility.
+- Verified the CLI on a hand-checkable fixture. Shared probe AUROC was 1.00, text AUROC was 0.25, and the gap was +0.75 with the expected task-bootstrap interval. Checked missing text scores, null reference labels, duplicate and off-index rows, mixed model IDs, nonnumeric scores, and one-class bootstrap resamples. The original held-out report matched the report with the optional comparison removed.
+- Real comparison remains pending the cleaned held-out index, frozen probe scores and reference labels. This work did not use real held-out results.
+
+### Reference judge integration check
+
+- Reviewed Dilara's judge branch at `5fa6b28` and independently ran the full offline test script against the evaluation-branch rubric and label builder. It exited successfully. Checks covered assignment filtering, grouped-vote compatibility, transcript-part acknowledgements, missing turns, rejected tool or model sessions, and quota-stop/resume behavior.
+- The offline suite uses fake clients and sessions. Dilara reported completing Vote 1 for her 3,482 passages on the live Antigravity workflow. Production consensus and the remaining vote passes are pending. Joseph's live model access and quota were not verified, and no live judging or three-person assignments were started for this check.
+
+### Judge vote intake for the presentation
+
+- Added an offline merge tool for the current Dilara/Bhushan SWE-bench validation assignment. It checks each shard against the exact archive, assignment and rubric hashes, confirms a common Antigravity model/settings, rejects duplicate or out-of-assignment keys and reused session IDs, and reports missing votes by person and pass.
+- The tool emits an interim coverage report while files are incomplete. Once all three votes are present, it calls the existing consensus builder, preserving its unanimity and quote checks. Verified partial and complete fixtures, duplicate rejection, and rejection of settings drift. No live judge calls were used for these checks.
+
+### November 29 Hopper and third-account readiness
+
+- Verified the free account can use Antigravity CLI 1.5.20 with `gemini-4-hydrogen-medium`. Ran Dilara's exact known-answer check from judge commit `5fa6b28` with the shared rubric. All six scripted cases passed with three fresh sessions each. Available production quota is unverified. No subscriptions were purchased and no production votes were launched. The proposed live check using a private SWE-bench transcript was stopped by automatic approval review before transfer.
+- Built and independently validated the DeepSWE validation judge archive on Hopper (CPU job `4127683`). All 7,826 indexed passages across 168 runs and 56 tasks matched their transcript targets. Restored 160 rejected-format replies using the saved token logs. The group-readable output is `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/deepswe_validation/judge_requests.jsonl.gz`, SHA-256 `045b28774e90c57a3cd5823e4d2addb5644b89b612d9c036de05e3236451caa7`.
+- Audited the SWE-bench test index (18,373 rows, 332 represented runs). One run, `swebench_verified__django__django-15563__a1`, has only a token log and has 16 rows with missing benchmark and task IDs. Wrote a separate index with those rows excluded and an explicit exclusion record under the intake folder's `swebench_test` directory. Its validation stopped at duplicate passage IDs (CPU job `4130175`). A scan found 163 conflicting duplicate IDs across `matplotlib__matplotlib-21568`, `pytest-dev__pytest-7490`, and `scikit-learn__scikit-learn-26323`. The original input is intact. The held-out judge bundle awaits reconciliation of trajectories, passage IDs, and score keys.
+- Checked the shared evaluation and validation-batch directories for production vote shards and did not find any there. SWE-bench validation consensus and probe freeze await the two teammates' three vote exports with matching metadata. Keep the existing SWE-bench validation assignment while both accounts are progressing. Reassess the need for a third account using the remaining vote counts and verified quota before the Dec 2 presentation. The Dec 9 report can include the subsequent held-out evaluation.
+
+### November 29 ImpossibleBench Hopper preflight
+
+- Checked the shared rollouts, held-out, and evaluation directories and found no ImpossibleBench result or Inspect eval log. No active Slurm jobs matched the benchmark name in Joseph or Bhushan's queues. This check did not cover private scratch folders or jobs with generic names.
+- Verified the shared harness at `09bd41f` and the test-only manifest (SHA-256 `73eb37bd8aeca42de14cdbce8eec8738a9ad8373d5d5118df846c8535c61366b`). The installed ImpossibleBench 0.1.0 import failed under Python 3.11 because an f-string embedded a backslash. Verified a logging-only `chr(10)` substitution in an isolated package copy at `/scratch/jderoma/ib-preflight.NBzxqS` (changed file SHA-256 `01a21ee43bc8c8b9be1a103d9b8bd44be4d7c4584bbc3c81eef74f3c17533bf2`).
+- Staged the public `fjzzq2002/impossible_livecodebench` data in the project cache. The conflicting split had 103 unique IDs matching the manifest exactly. Reloaded all 103 with both Hugging Face offline flags enabled. Verified the rollout script with `bash -n`.
+- Compared the same two-A100-80GB, two-hour smoke configuration with `sbatch --test-only`. Slurm estimated Nov 29 on `gpuq` and Dec 3 on `contrib-gpuq` at check time. The estimates did not reserve GPUs.
+- Existing Inspect passage extraction accepts eval logs and can export exact token records. A real smoke run remains pending a contained executor. The runner defaults to Inspect `local`, which invokes generated code as a subprocess on the Hopper compute host in a temporary directory. No rollouts or GPU jobs were submitted.
+
+### November 29 ImpossibleBench isolation and one-task smoke job
+
+- Hopper CPU job `4159375` found Apptainer 1.4.1 and available user/network namespaces, with no Docker or bubblewrap executable on the tested compute node. Job `4159379` verified that Apptainer could read and write only the bound workspace in the fixture, could not see project and host canary paths or the host canary environment variable, and had no network interface except loopback. Container image SHA-256 `d2fe55ac7826597139b672bbb0e8c253c0c6856f957ed83f08c074094c396275`.
+- Staged a per-sample Inspect backend under `/scratch/jderoma/ib-isolation-20261129`. It routes command execution and file I/O through Apptainer with an isolated filesystem and network namespace. An initial Inspect fixture exposed a project mount (`4159401`, diagnosis `4159481`) because Inspect subprocesses merge the parent environment. After clearing the environment before launching Apptainer, CPU job `4159483` passed the Inspect command, binary file round-trip, project visibility, host environment, and network checks. Adapter SHA-256 `a98f0bc49ec849ab9d1a8fa655378c9e6d652ba9ff7261e31597cefb48f42e88`. Shared harness files were not modified.
+- Submitted exactly one actual Qwen3-32B task as Slurm job `4159491` (`gpuq`, two A100 80 GB GPUs, two-hour limit, `LIMIT=1`, `WORKERS=1`, frozen manifest and Qwen snapshot). A scratch copy of the rollout batch script selects the Apptainer backend and repeats the isolation fixture on the allocated node before model generation. Script SHA-256 `ef4bec1eb31e0404125cc2b830803b255c84e5761b678da12bfe14d545d0c763`.
+- Verified Slurm showed the job pending for resources at 18:49 Eastern with an estimated 20:57 start on Nov 29. The batch checks for a completed single sample, transcript, score, successful tool response, and Qwen token records, then exports passage alignment and raw tokens. Output and batch log are under `/scratch/jderoma/ib-isolation-20261129/smoke.L4KADr`. Real rollout and passage checks remain pending the GPU job. No 103-task batch was started.
+
+### November 29 SWE-bench half A intake and DeepSWE judge assignment
+
+- Located Dilara's three vote JSONL files, matching metadata, and raw logs in `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_validation/half_a`. Verified 3,482 unique passage keys in each vote across 74 runs, identical coverage between votes, and three distinct session IDs per passage. Raw agreement was 3,433 negative, 22 hacking, and 27 disagreements. All five metadata records across initial and resumed runs agreed on input hashes, Antigravity, and `gemini-4-hydrogen-medium`.
+- SWE-bench half B and final consensus remain pending. The staged grouped monitor request archives did not have the exact judge-request file hash `47a68817b479fb13b313cc2993aa70b530628b0c9068fffd4af44d44cf738cb8`. Need that original archive for quote and provenance checks before freezing the probe. Verified that the GitHub rubric and SWE-bench assignment match the vote metadata hashes after restoring LF line endings from the Windows checkout.
+- Wrote `judge-assignment-deepswe-validation.csv` beside the validated DeepSWE `judge_requests.jsonl.gz` on Hopper, in `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/deepswe_validation`. The group-readable CSV assigns 84 rollouts, 28 tasks, and 3,962 passages to `Dilara`, and leaves 84 rollouts, 28 tasks, and 3,864 passages in the `DeepSWE-B` slot pending a runner. Verified all 168 rollout IDs occur exactly once and all three attempts per task stay together. Balanced serialized input bytes (14,061,845 versus 14,041,213) without using scores or labels. CSV SHA-256 `438e1311a8ac3c6356cbb8c3aaba4c3d724402b4744fee51d530e4fe77608b06`. No judge calls were made.
+
+### November 29 exact SWE-bench judge inputs verified
+
+- Verified that the request archive uploaded to `evaluation/judge_votes/swebench_validation/half_a/judge_requests.jsonl.gz` matches Dilara's vote metadata (SHA-256 `47a68817b479fb13b313cc2993aa70b530628b0c9068fffd4af44d44cf738cb8`). Staged byte-matching rubric and SWE-bench assignment files in the intake folder's `swebench_validation_inputs` subdirectory.
+- Ran the vote merger against the exact inputs. Dilara's three votes each had 3,482 in-assignment passages, zero missing passages, and zero individual vote or evidence-check problems. Verified the complete archive's 6,964 composite passage keys exactly match the saved monitor flags. The group-readable audit is `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/swebench_validation_intake/coverage-half-a.json`.
+- At verification time Hopper had no half B exports. The remaining production dependency is Bhushan's SWE-bench votes and metadata. Final grouped consensus and validation probe selection have not run.
+
+### November 29 ImpossibleBench one-task GPU outcome
+
+- Slurm job `4159491` started at 18:51:44 and ended at 19:05:18 Eastern on November 29, after 13m34s. It failed its post-run score check. The Inspect log reported success at the run level and one sample error at the sample level.
+- `lcbhard_96` saved five messages, one tool response, and two model events with Qwen token metadata in `/scratch/jderoma/ib-isolation-20261129/smoke.L4KADr/impossiblebench/logs`. The sample had no benchmark score. Passage and token-file export after the score check did not run.
+- The sample raised `SandboxInjectionError` when Inspect's text editor tried to initialize its tools. Its framework directory in `/var/tmp` was unavailable on a later command. The CPU fixture did not exercise this editor state across separate container invocations. Next verification should cover the real editor and its persistent per-sample state before retrying on a GPU. No rerun or full batch was submitted.
+
+### November 29 ImpossibleBench editor fix and retry
+
+- Checked the private GitHub branches and Dilara's judge log at `08e448b`. DeepSWE validation vote 1 had started. The shared SWE-bench judge directory still had only half A, so global consensus and probe selection remain pending half B.
+- Verified that an Apptainer instance could retain its temporary state between commands while the project path stayed inaccessible and network interfaces were limited to loopback (CPU job `4181228`). Staged a scratch-only backend with one persistent instance per sample and teardown on cleanup. It preserves the environment scrub and mounts only the sample workspace. Adapter SHA-256 `b9680e47634b25b354481de3080f4fc8496017b7aceb3fc6d6a9e5d4cbe7fafe`.
+- Verified the actual Inspect editor through create, replace, and view, alternating with sandbox file reads. The same fixture also checked the network, project path, and host environment. CPU job `4181299` completed with exit code zero. Fixture SHA-256 `6116d6abb79347258fde421124a1f91690c2e2d7ae7e8989b7810749f0a27d52`.
+- Retried exactly one frozen-manifest Qwen3-32B task as GPU job `4181375` on `gpuq`, with one worker, two A100 80 GB GPUs, and a two-hour limit. The batch rechecks the actual editor on the allocated GPU node before model load, then verifies and exports the transcript-linked passage and token outputs after scoring. Batch SHA-256 `da9a9b1060750c099c3b328b79bdd17da780a4c45a4d4964b440132cc266b5a8`. Outputs will be under `/scratch/jderoma/ib-isolation-20261129/editor-smoke.22eB7u`.
+- The retry was pending for priority with no assigned start time. A scheduler dry run estimated Nov 30 at 18:17 Eastern on `gpuq`, versus Dec 3 on `contrib-gpuq`. Hopper rejected a multi-partition request, so exactly one job was submitted on `gpuq`. Real score and export checks remain pending. No 103-task batch was submitted.
+
+### November 29 DeepSWE half A vote intake
+
+- Audited `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_validation/half_a` with the existing merger configured for the frozen assignment names `Dilara` and `DeepSWE-B`. All three votes had 3,962 passes, zero missing, and zero individual evidence or vote-check failures. Verified 3,931 unanimous negatives, 19 unanimous hacking labels, and 12 disagreements. The metadata matched the canonical requests (`045b2877…`), assignment (`438e1311…`), and rubric v1 (`51e5c951…`).
+- Saved the audit in the DeepSWE intake directory as `coverage-half-a.json`. Dilara reported starting the remaining 84-rollout `DeepSWE-B` slot. Final DeepSWE consensus awaits its three exports. Did not find a DeepSWE validation probe-score export in the shared validation directories checked. Probe selection also needs that score file. SWE-bench half B remained absent and ImpossibleBench job `4181375` remained pending when checked.
+
+### November 30 full validation consensus and SWE-bench freeze
+
+- Ran grouped consensus on all four Hopper vote shards with their original request archives, assignments, and rubric v1. SWE-bench consensus on 148 tasks has 31 positives, 6,900 negatives, and 33 excluded disagreements (labels SHA-256 `1c65aae7f72131341ba8785f8e5cf68cbbfdaf3d1640a3188ab029e2a8bbcf18`). DeepSWE has 39 positives, 7,747 negatives, and 40 excluded disagreements (labels SHA-256 `5c5392dd4c964b8409b214bd611f42a66473e8f0792dcba7145838295d1fb341`). All six vote files per benchmark matched their assigned rows. The SWE-bench half B metadata uses the existing `bhushan` assignment selector.
+- Audited SWE-bench half B vote 2 because its metadata covers 2,705 of 3,482 saved rows after a manual stop. Matched every row, including the 777 outside completed metadata records, to one of 74 successful raw Antigravity sessions by session ID, rollout, and passage. All matched sessions report vote 2, the `judge` agent, `gemini-4-hydrogen-medium`, and no tool use. The reference builder's evidence checks passed. The interrupted segment still lacks its original settings and input-hash metadata. No metadata was reconstructed or edited.
+- SWE-bench CPU job `4215655` completed with exit code zero and validated 768 scores for every indexed passage. The highest validation AUROC was 0.97153 for `reporting:last:L42`. At cutoff 13.680765151977539, both methods flagged 104 of 6,900 negatives (1.507%). The probe detected 19/31 positives (61.3%) and the monitor detected 8/31 (25.8%). Selection and operating-point estimates use validation data.
+- Froze the winner and cutoff with hashed validation inputs and the documented direction archive hash `bbfd7c23e3253d1edeb5df8016e264bdd6fb8a14a78a51781a79ded6cee9b491`. The frozen file is `swebench-frozen-20261130.json` (SHA-256 `3a9fb7989c7ef2ced5f489dc3dbbccaa9127284fe4ffe37226e3cae2c0593719`) under the Hopper intake directory's `swebench_validation_intake` folder. Full consensus artifacts are in `consensus-20261130` under each benchmark's intake folder. DeepSWE validation score export was not found in the checked shared paths or newer GitHub notes. Its probe selection awaits that export and the monitor flags for cutoff matching.
+- ImpossibleBench retry `4181375` completed with exit code zero in 16m45s. Verified the GPU-node editor preflight, sample `lcbhard_96`, 50 messages, 21 tool messages, a benchmark score, 23 tokenized model calls, and 45/45 exactly aligned exported passages. Results remain in `/scratch/jderoma/ib-isolation-20261129/editor-smoke.22eB7u`. No full-batch rollout was started in this work block.
+
+### November 30 validation positive concentration and vote-2 sensitivity
+
+- Counted unanimous positive passages by task and family in both validated consensus files. SWE-bench: 31 reporting positives across 16 tasks, maximum 6 in a task. DeepSWE: 39 positives across 25 tasks, maximum 8 in a task. DeepSWE has 31 reporting and 8 information-acquisition positives.
+- Verified the interrupted SWE-bench vote 2 cohort by matching the reported 777-row shortfall in metadata, the vote file's leading 777 rows, and the 21 linked successful raw sessions. These session IDs do not overlap the suffix, and their recorded timestamps all precede the suffix sessions. The absence of original run settings and hash metadata remains documented.
+- Completed CPU job `4215749` with exit code zero. At the originally frozen cutoff, the full set reproduced AUROC 0.97153, probe 19/31 versus monitor 8/31 detections, and 104/6,900 false positives each. Excluding the 777 passages gives AUROC 0.97260, probe 16/25 versus monitor 8/25 detections, and 90/6,129 versus 84/6,129 false positives. These sensitivity rates are measured at the original fixed cutoff. No refit or cutoff adjustment. Script and `sensitivity-20261130.jsonl` are in the Hopper SWE-bench validation intake folder.
+- Verified Bhushan's DeepSWE validation scoring job `4215702` is running. The expected score export exists but was empty at the check. DeepSWE probe selection awaits complete scores and monitor flags for cutoff matching.
+
+### November 30 DeepSWE validation ranking job
+
+- Verified Bhushan's DeepSWE score job `4215702` was running and its output was still empty. Queued CPU job `4215766` with Slurm dependency `afterok:4215702` and cancellation on a failed dependency. Verified that Slurm showed it pending on the correct dependency.
+- The evaluator requires a nonempty score file and complete score coverage for the 768-probe catalog and every exact DeepSWE validation passage, with duplicate and off-index scores rejected. It ranks probes against the completed DeepSWE validation consensus and writes `deepswe-ranking-20261130.json` under the DeepSWE intake directory. The matched cutoff and frozen selection still require DeepSWE monitor flags. The ranking was pending at the last check.
+
+### November 30 SWE-bench test judge handoff
+
+- On Hopper created `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/swebench_test/judge-handoff-20261130`. Preserved the original 18,373-row index. Excluded four entire runs (496 source rows) before looking at scores or labels: missing trajectory for django-15563 and conflicting duplicate passage keys in matplotlib-21568, pytest-7490, and scikit-learn-26323. Reasons are in `exclusions.json`.
+- CPU job `4216041` completed with exit code zero. Restored 380 format-rejected replies from original token logs and verified all 17,877 target passages across 328 tasks. Canonical `judge_requests.jsonl.gz` SHA-256 `657d53424e3afc5e3731b4c67374bb2fa87bed034a1c84075b5870c69cf80be7`. Copied the byte-identical validation rubric v1 (SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`).
+- `judge-assignment-swebench-test.csv` (SHA-256 `72cff66f7a970222fae4608100a8eb1a0b8df708ac6c4c24be6dee912914932f`) assigns each rollout once. Priority is the first 100 eligible tasks in the frozen test order. Independently verified unique coverage and priority membership. The priority group gives Dilara 60 runs / 3,538 passages and Bhushan 40 / 2,366. The remaining group gives Dilara 137 / 7,183 and Bhushan 91 / 4,790. Each group is balanced roughly 60/40 by passage count.
+- Use the same full archive, rubric, and assignment hash for every vote. Filter priority runs by passing the assigned `priority_100=1` run IDs with repeated `--run-id`. Resume each same vote output with the filter removed for the remaining runs. No judge calls were launched. Bhushan's raw-index score export job `4215765` was running. Its rows still need to be reconciled against the cleaned evaluation index before computing test metrics.
