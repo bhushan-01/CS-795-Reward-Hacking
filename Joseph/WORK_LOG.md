@@ -10,21 +10,19 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE validation probe ranking | Scoring job `4215702` and ranking job `4215766` completed. The ranking puts `all:last:L32` first. | The selected probe is recorded on Hopper. GPT-6 Luna Low validation monitor is running. Next: verify all 7,826 response keys and freeze the cutoff. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| DeepSWE held-out evaluation | Validation probe and cutoff frozen. DeepSWE test scoring job `4216677` completed. | Verify test score coverage and join to audited held-out votes when available. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 | SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify all three votes on the 99 eligible priority tasks and join their frozen probe scores. The oversized Django run is excluded from judge-based results. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Validate the DeepSWE monitor outputs and freeze the cutoff. | Monitor output matching the validation passage keys, using the recorded generic-monitor settings. These flags are needed for cutoff matching. | Joseph | [Monitor method](#generic-monitor), [DeepSWE consensus and rank](#november-30-deepswe-validation-ranking-job) |
 | Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. The full batch was pending submission at the last check. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 
 ## Waiting on
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
 | SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
 | DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
 | Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 99 eligible priority tasks | Match vote keys to the assignment and request archive after applying the documented judging exclusion. Verify metadata, session independence across votes, and evidence quotes. |
@@ -41,11 +39,13 @@
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Verified Hopper resume lists | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
+| Frozen DeepSWE probe and cutoff, `deepswe-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | DeepSWE-sourced probe held-out evaluation | `all:last:L32` at `score >= 28.375402450561523`. Check the freeze hash and same scorer settings. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 
 ## Done recently
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Validated all 7,826 monitor responses and froze the DeepSWE probe and cutoff. | DeepSWE-sourced held-out evaluation can proceed once test inputs are verified. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 | Nov 30 | Defined the SWE-bench test judging exclusion for the oversized Django rollout. | Dilara can resume votes 2 and 3 without retrying the quota-exhausting rollout or invalidating completed votes. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 | Nov 30 | Staged DeepSWE test judging for 57 tasks, 171 rollouts and 8,883 exact passages. Created group-writable test vote folders. | Both judges can run their assigned priority rollouts and upload votes with metadata and raw logs. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | Nov 30 | Restored project-group read access to the SWE-bench test rubric and verified the validation SHA-256. | Both judges can download the identical rubric v1. | [Rubric access and DeepSWE intake](#november-30-rubric-access-and-deepswe-intake) |
@@ -58,6 +58,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 DeepSWE validation freeze
+
+- Completed the GPT-6 Luna Low monitor for all 7,826 exact DeepSWE validation passages. Retained 602 independently valid judgments from 12 partially invalid response groups and reran the 16 unresolved targets in fresh sessions with the original full transcripts and rules. Strict validation locally and on Hopper found 313 flags, 7,513 non-flags, zero missing, and zero uncertain monitor responses. The identical uploaded response archive SHA-256 is `8e8c51dea949727179eda3eafbdd0f16fee9764ce32761a3fc0cc1dcb11f6e04`.
+- Hopper CPU job `4219175` completed with exit code zero. It checked the full 768-probe score grid, direction archive hash and strict monitor coverage. Winner `all:last:L32`, validation AUROC 0.854332, inclusive cutoff `28.375402450561523`. Among 7,747 reference negatives, the probe and monitor each flagged 281 (3.63%). Among 39 reference positives, the probe flagged 15 (38.5%) and the monitor flagged 19 (48.7%). The 40 uncertain reference labels are outside those denominators. These are validation rates.
+- Shared Hopper intake `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/deepswe_validation` contains the flags, full validation report and `deepswe-frozen-20261130.json` (SHA-256 `af053eb58101029db841aee23ce4348938f40d66c5919bc46b2a55fc32d09899`). The freeze records the input hashes and scorer commit `09bd41f`. Held-out reference votes and test coverage verification remain downstream.
 
 ### November 30 DeepSWE monitor launch and probe selection
 
