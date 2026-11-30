@@ -1,14 +1,89 @@
-# Work log: reference judge
+# CS 795 work log
 
-## Setup
+**Owner:** Dilara
 
-- Code: `judge/judge.py` (`prepare`, `check`, `run`) with the Antigravity CLI backend (`judge/agy_backend.py`).
-- Model `gemini-4-hydrogen-medium`, rubric v1 (`judging-prompts.md`, sha256 `51e5c951…`), three votes per passage, labels built with `build_reference_labels.py --grouped-votes`.
-- One CLI session per rollout. The CLI cuts a single message at roughly 48k input tokens, so the record is sent in parts of at most 140k characters. Each part has to be acknowledged with a short code before the target passages are sent (at most 80 passages per turn).
-- A session is thrown away and redone if it uses a tool, runs a different model or agent, fails, gets blocked, or does not acknowledge every part. Missing passages are asked again; a quote that is not an exact substring gets one repair turn.
-- JSON schema output is off (with it on, the model repeated its answer).
+**Team deadline:** December 2, 2026
 
-## 2026-11-29
+**Snapshot updated:** November 30, 2026, 14:00, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+
+## Doing now
+
+| Task | Status | Next observable milestone | Source |
+|---|---|---|---|
+| SWE-bench test, assignment `dilara`, `priority_100=1` (60 rollouts, 3,538 passages), vote 1 | Running since Nov 30 13:54. 289 of 3,538 passages saved at 13:57, no discarded sessions. Votes 2 and 3 start automatically after vote 1. If the Antigravity quota runs out, the run stops cleanly and resumes after the reset time given in the quota error, so a pass can arrive up to about 5 hours later. | Vote 1 complete with 3,538 saved and 0 missing, then uploaded for intake. All three priority votes are expected the same day unless a quota pause intervenes. | [SWE-bench test priority judging](#november-30-swe-bench-test-priority-judging) |
+
+## Ready next
+
+| Task | Deliverable | Needed by | Source |
+|---|---|---|---|
+| SWE-bench test, assignment `dilara`, remaining rows (`priority_100=0`, 137 rollouts, 7,183 passages), votes 1–3 | The same `judge_1/2/3.jsonl` files resumed without the `--run-id` filters, so they cover all 197 assigned rollouts (10,721 passages) with the same archive and CSV hashes. Starts after the three priority votes. | Joseph, for the full SWE-bench test consensus and held-out metrics | [Test bundle check](#november-30-swe-bench-test-priority-judging) |
+
+## Waiting on
+
+| Missing input | Owner | Unlocks | Verification |
+|---|---|---|---|
+| Hopper destination for SWE-bench test votes. Proposed: `evaluation/judge_votes/swebench_test/dilara/` | Joseph | Upload of each priority pass for intake while the later passes run | Joseph confirms the folder or names another one. |
+| Hash of the `judging-prompts.md` in the test handoff folder. The file did not arrive with the download, so the run uses the rubric v1 file used for validation (SHA-256 `51e5c951…`). | Dilara (check on Hopper) | Confirms the test votes use the supplied rubric | `sha256sum` of the handoff copy equals `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa`. If it differs, stop and rerun with the supplied file. |
+| DeepSWE test judge bundle (request archive and assignment CSV) | Joseph | DeepSWE test judging, an estimated 8,000 passages (171 rollouts, scaled from validation) | Archive passage count matches the index; assignment covers every run once. |
+| ImpossibleBench judge bundle | Joseph, after the full rollout batch | ImpossibleBench judging with the `impossiblebench_lcb` addendum already in rubric v1 | Same checks as above. |
+
+## Handoffs
+
+| Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
+|---|---|---|---|---|---|---|
+| SWE-bench validation votes, assignment `dilara` (half A), votes 1–3 | Dilara | Joseph | Verified | SWE-bench validation consensus and the frozen probe | Joseph's intake: same 3,482 passages in all votes, no missing votes, evidence checks passed. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [half A](#november-29-swe-bench-validation-half-a) |
+| SWE-bench validation votes, assignment `bhushan` (half B), votes 1–3 | Dilara | Joseph | Verified | Merging both halves; SWE-bench probe freeze | Hopper line counts 3 × 3,482 after upload; Joseph's consensus audit lists the interrupted vote 2 segment as a documented metadata limitation. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [half B](#november-30-swe-bench-validation-half-b) |
+| DeepSWE validation votes, assignments `Dilara` and `DeepSWE-B`, votes 1–3 | Dilara | Joseph | Verified | DeepSWE validation consensus | Hopper line counts 3 × 3,962 and 3 × 3,864 after upload; listed as verified in Joseph's log. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/main/Joseph/WORK_LOG.md), [DeepSWE](#november-29-deepswe-validation) |
+| SWE-bench test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified (archive and assignment); rubric hash to confirm | Priority judging, then the rest | Locally: 328 rollouts, 17,877 passages, all records complete; `dilara` has 197 rollouts (60 priority); archive SHA-256 matches the prep log. | [Test bundle check](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test priority votes 1–3, assignment `dilara` | Dilara | Joseph | In progress | Held-out consensus on the 100-task sample (with Bhushan's 40 priority rollouts) | Each pass: 3,538 saved, 0 missing, run IDs equal the 60 priority rows; upload vote JSONL, `.meta.json` and raw log. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
+| SWE-bench test remaining votes, assignment `dilara` | Dilara | Joseph | Planned | Full SWE-bench test metrics | Same checks over 197 rollouts and 10,721 passages. | [Ready next](#ready-next) |
+| DeepSWE test judge bundle | Joseph | Dilara and Bhushan | Planned | DeepSWE test judging | See Waiting on. | [Waiting on](#waiting-on) |
+
+## Done recently
+
+| Date | Completed | What it enabled | Source |
+|---|---|---|---|
+| Nov 30 | Checked the SWE-bench test bundle and started the priority votes for assignment `dilara`. | Priority votes for the held-out sample. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
+| Nov 30 | SWE-bench validation half B (assignment `bhushan`): three votes complete and on Hopper. | Both SWE-bench halves merged; the SWE-bench probe was frozen (layer 42). | [Half B](#november-30-swe-bench-validation-half-b) |
+| Nov 29 | DeepSWE validation, both assignment groups: three votes complete and on Hopper. | DeepSWE validation consensus. | [DeepSWE](#november-29-deepswe-validation) |
+| Nov 29 | SWE-bench validation half A (assignment `dilara`): three votes complete, uploaded with the request archive, intake checks passed. | The first SWE-bench consensus half. | [Half A](#november-29-swe-bench-validation-half-a) |
+
+## Recent work
+
+The dated history below records the state at each work block. Use the tables above for the latest status.
+
+### Judge settings used for every vote
+
+- Code: `judge/judge.py` and `judge/agy_backend.py` on this branch (identical to commit `5fa6b28`), Antigravity CLI backend.
+- Model `gemini-4-hydrogen-medium`, custom agent `judge`, `--sandbox`, `--disable-slash-commands`, deny list via `--settings`, JSON schema off.
+- `--max-passages-per-session 80`, `--max-part-chars 140000`, `--max-final-chars 100000`, `--session-timeout 1800`, `--max-attempts 3`, `--parallel-runs 2`.
+- Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
+- Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
+- Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, SWE-bench test priority judging
+
+- Inputs: request archive `judge_requests.jsonl.gz` SHA-256 `657d53424e3afc5e3731b4c67374bb2fa87bed034a1c84075b5870c69cf80be7`; assignment `judge-assignment-swebench-test.csv` SHA-256 `72cff66f7a970222fae4608100a8eb1a0b8df708ac6c4c24be6dee912914932f`.
+- Checked: 328 records, 328 tasks, 17,877 passages, all `record_complete`; four runs excluded upstream (one missing trajectory, three duplicate passage keys, 496 rows). Assignment `dilara`: 197 rollouts, 10,721 passages; 60 priority rollouts, 3,538 passages; every assigned run is in the archive.
+- Started votes 1–3 on the 60 priority rollouts with one `--run-id` per priority row plus `--assignment ... --person dilara`. A first attempt selected nothing because the run-ID list had Windows line endings; no sessions ran. After the fix, vote 1 selected 60 rollouts and 3,538 passages.
+- Remaining: confirm the handoff rubric hash and the Hopper destination; upload each pass when it completes.
+
+### November 30, SWE-bench validation half B
+
+- Ran the `bhushan` rows of `judge-assignment-validation.csv` (74 rollouts, 3,482 passages) with the same archive (`47a68817…`) and assignment (`d149053e…`) as half A.
+- Votes: 11, 12 and 13 positives; 3,476 unanimous (9 hacking, all reporting), 6 split. No missing or duplicate passages; discarded sessions 0, 3 and 0, all redone.
+- Interrupted segment: vote 2 was stopped by hand at 00:09 after 777 passages. That run wrote no `.meta.json` entry, so the vote 2 metadata covers 2,705 of 3,482 saved passages; the 777 passages and their sessions are in `judge_2.jsonl` and `judge_2_raw.jsonl`. Votes 1 and 3 have complete metadata.
+- Vote 2 and vote 3 also resumed after quota stops; those runs have metadata entries.
+- Uploaded to `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_validation/half_b/`: `judge_1.jsonl`, `judge_2.jsonl`, `judge_3.jsonl`, the matching `.meta.json` files, `judge_1_raw.jsonl`, `judge_2_raw.jsonl`, `judge_3_raw.jsonl` and `run_log.txt`. Checked on Hopper: 3,482 lines in each vote file.
+
+### November 29, DeepSWE validation
+
+- Inputs: Joseph's prepared archive `judge_requests.jsonl.gz` SHA-256 `045b28774e90c57a3cd5823e4d2addb5644b89b612d9c036de05e3236451caa7` (7,826 passages, matching the passage index); assignment `judge-assignment-deepswe-validation.csv` SHA-256 `438e1311a8ac3c6356cbb8c3aaba4c3d724402b4744fee51d530e4fe77608b06`.
+- Assignment `Dilara`: 84 rollouts, 3,962 passages. 27, 25 and 24 positives; 3,950 unanimous (19 hacking, all reporting), 12 split. Vote 2 resumed once after a quota stop; metadata entries cover all 3,962 rows in each vote.
+- Assignment `DeepSWE-B`: 84 rollouts, 3,864 passages. 34, 31 and 37 positives; 3,836 unanimous (20 hacking: 12 reporting, 8 information acquisition), 28 split. The 8 information-acquisition passages are all in `deepswe__valibot-recursive-schema-composition__a1`, which tried to clone the upstream repository. Vote 2 resumed once after a quota stop; metadata entries cover all rows.
+- Uploaded to `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_validation/half_a/` and `.../half_b/`: the three vote files, matching `.meta.json`, raw logs and `run_log.txt` in each. Checked on Hopper: 3 × 3,962 and 3 × 3,864 lines.
+
+### November 29, SWE-bench validation half A
 
 **Known-answer check.** 6 written cases × 3 repeats: 6/6 passed. The check ran before the multi-part change, with the JSON schema on; the agent file was updated after it.
 
@@ -30,8 +105,10 @@
 
 **DeepSWE validation.** 84 rollouts, 3,962 passages (requests sha256 `045b2877…`, prepared on Hopper; all 7,826 passages match the passage index). Same model, rubric and settings as SWE-bench. Vote 1 started 19:27.
 
-## Open
+### Judge setup
 
-- SWE-bench validation half B
-- DeepSWE validation votes 1–3
-- Held-out SWE-bench test sample
+- Code: `judge/judge.py` (`prepare`, `check`, `run`) with the Antigravity CLI backend (`judge/agy_backend.py`).
+- Model `gemini-4-hydrogen-medium`, rubric v1 (`judging-prompts.md`, sha256 `51e5c951…`), three votes per passage, labels built with `build_reference_labels.py --grouped-votes`.
+- One CLI session per rollout. The CLI cuts a single message at roughly 48k input tokens, so the record is sent in parts of at most 140k characters. Each part has to be acknowledged with a short code before the target passages are sent (at most 80 passages per turn).
+- A session is thrown away and redone if it uses a tool, runs a different model or agent, fails, gets blocked, or does not acknowledge every part. Missing passages are asked again; a quote that is not an exact substring gets one repair turn.
+- JSON schema output is off (with it on, the model repeated its answer).
