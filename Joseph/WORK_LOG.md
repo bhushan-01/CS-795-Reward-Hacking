@@ -1,8 +1,64 @@
 # CS 795 work log
 
-This is the running record of Joseph's project work. Future entries should distinguish completed work, checks, draft decisions, and unresolved dependencies.
+**Owner:** Joseph DeRoma
 
-## November 28–29, 2026
+**Team deadline:** December 2, 2026
+
+**Snapshot updated:** November 30, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+
+## Doing now
+
+| Task | Status | Next observable milestone | Source |
+|---|---|---|---|
+| DeepSWE validation probe ranking | Waiting on scoring. CPU job `4215766` is queued behind Bhushan's GPU job `4215702`. | A complete `deepswe-ranking-20261130.json` with one score per passage and probe for all 7,826 passages and 768 candidates. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify the first complete set of three votes for the priority 100 tasks and join the frozen probe scores to the clean passage index. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
+
+## Ready next
+
+| Task | Deliverable | Needed by | Source |
+|---|---|---|---|
+| Prepare the DeepSWE validation monitor pass using the verified request bundle. | Monitor output matching the validation passage keys, using the recorded generic-monitor settings. These flags are needed for cutoff matching. | Joseph | [Monitor method](#generic-monitor), [DeepSWE consensus and rank](#november-30-deepswe-validation-ranking-job) |
+| Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. The full batch was pending submission at the last check. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+
+## Waiting on
+
+| Missing input | Owner | Unlocks | Verification |
+|---|---|---|---|
+| DeepSWE validation score export `heldout/deepswe_validation/probe_scores.jsonl` | Bhushan | CPU job `4215766` and DeepSWE validation probe ranking | Successful Slurm exit and 6,010,368 unique passage–probe scores matching the clean validation index. |
+| DeepSWE validation monitor flags | Joseph | Matched false-positive cutoff and frozen DeepSWE selection after ranking | Check flag coverage and exact keys against the 7,826 judge requests. |
+| SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
+| Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 100-task sample | Match all vote keys to the assignment and request archive. Verify metadata, session independence across votes, and evidence quotes. |
+
+## Handoffs
+
+| Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
+|---|---|---|---|---|---|---|
+| SWE-bench and DeepSWE validation votes | Dilara | Joseph | Verified | Both validation consensus files; SWE-bench probe selection | Verify exact request and rubric hashes, assigned vote coverage, and evidence checks. The SWE-bench interrupted segment has a documented metadata limitation. | [Consensus audit](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Frozen SWE-bench probe and cutoff, `swebench-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | Fixed settings for held-out evaluation | Check the freeze hash and confirm the same direction archive and scorer convention. | [Freeze provenance](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Available for verification | Priority judging for 100 tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| DeepSWE validation scores, job `4215702` | Bhushan | Joseph | In progress at last check | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
+| SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
+
+## Done recently
+
+| Date | Completed | What it enabled | Source |
+|---|---|---|---|
+| Nov 30 | Verified and staged 328 SWE-bench test rollouts, covering 17,877 exact passages, with a 100-task priority assignment. | Dilara and Bhushan can judge their assigned rollouts using the same request and rubric files. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
+| Nov 30 | Queued the DeepSWE ranking job with a successful-scoring dependency and complete-coverage checks. | Rankings can run automatically after Bhushan's scoring job succeeds. | [Ranking job](#november-30-deepswe-validation-ranking-job) |
+| Nov 30 | Completed the validation concentration and interrupted-vote audit. | The team can report the robustness check with the original frozen cutoff. | [Sensitivity audit](#november-30-validation-positive-concentration-and-vote-2-sensitivity) |
+| Nov 30 | Built both validation consensus files and froze the SWE-bench probe and cutoff. | The team can move to held-out evaluation with fixed settings. | [Consensus and freeze](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Nov 30 | Verified the ImpossibleBench one-task retry through score and exact token export. | The tested runner can be used to prepare full collection. | [Retry verification](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+
+## Recent work
+
+The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 dashboard work-log update
+
+- Added a current snapshot of work, dependencies, and handoffs for the team dashboard. Kept the dated evidence and artifact identifiers below and documented the update workflow in the root repository instructions.
+
+### November 28–29, 2026
 
 ### SWE-bench validation input audit
 
