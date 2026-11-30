@@ -1,50 +1,40 @@
 # CS 795 Reward-Hacking Probe — Work Log (Bhushan)
 
-_Last updated: 2026-11-30_
+_Updated 2026-11-30_
 
-**My role:** model execution, activation extraction, rollouts, and 768-probe scoring on the GMU Hopper cluster, plus running an assigned share of the reference-judge labeling.
+**Headline:** Dec 2 validation result is DONE. Frozen probe = layer-42 reporting; SWE-bench validation AUROC 0.972; at 1.51% false-positive rate it catches 19/31 hacking passages vs 8/31 for the monitor. Held-out test (the generalization result) is in progress for Dec 9.
 
-## Project goals
-- **Dec 2 presentation:** replicate internal-representations reward-hacking detection on Qwen3-32B at smaller scale; report the validation result.
-- **Dec 9 report:** held-out test generalization + full write-up.
+## Running right now
+- DeepSWE validation 768-probe scores — Hopper job 4215702, due today.
+- SWE-bench test 768-probe scores — Hopper job 4215765, due today.
+- SWE-bench test judging, my 40% share — on my machine, priority-100 rollouts first, then the rest; resumes on quota.
 
-## Status at a glance
-- **Dec 2 validation result: DONE.** Frozen probe = layer-42 reporting; SWE-bench validation AUROC 0.972; at 1.51% false-positive rate it catches 19/31 hacking passages vs 8/31 for the monitor.
-- **Held-out test evaluation: in progress** (scoring + judging running now).
+## Pipeline by split
+Stages: rollouts -> probe scores (p95) -> monitor -> judge (3 votes) -> consensus labels -> probe choice/result.
+- SWE-bench validation (148 tasks, 6,964 passages) — COMPLETE. Rollouts (me), 768 scores (me), monitor (Joseph), judge both halves (Dilara), labels merged (Joseph), probe frozen = layer-42 (Joseph).
+- DeepSWE validation (7,826 passages) — rollouts (Dilara), scores RUNNING (me, 4215702), judge both halves (Dilara), labels merged (Joseph), result after scores.
+- SWE-bench test (scoring index 18,373 passages / 332 tasks; judge bundle 17,877 / 328) — rollouts (me), scores QUEUED (me, 4215765, all 768), judging NEXT (Dilara 60% + me 40%, priority-100 first), labels + held-out AUROC not started (Joseph).
+- DeepSWE test (171 rollouts) — rollouts (Dilara), scoring after freeze, judging not started.
+- ImpossibleBench (103 tasks) — rollouts running (Joseph, 4181375), rest not started.
 
-## My part (Bhushan)
+## Who does what
+- Me (Bhushan): SWE-bench rollouts + the 768-probe scorer. Now: DeepSWE-val scores (4215702), SWE-bench test scores (4215765). Next: my 40% of SWE-bench test judging.
+- Dilara: reference judge (built it, ran all four validation halves), DeepSWE rollouts. Now: SWE-bench test judging, 60%.
+- Joseph: monitor, judge request files + assignments, consensus labels, probe freeze, held-out metrics. Now: ImpossibleBench.
 
-### Done
-- Set up the agent harness on Hopper: vLLM serving frozen Qwen3-32B, slurm batch jobs, Apptainer, offline HF cache.
-- Found and fixed the Apptainer /groups mount bug that made all 150 validation rollouts unusable (every command exited 255); re-ran clean.
-- Ran 150 clean SWE-bench validation rollouts.
-- Built the probe-scoring pipeline (score_passages_full.py): replays each call's tokens through the frozen model, reads activations via forward hooks (memory-safe, one layer at a time), projects onto the 768 probe directions, takes the 95th percentile per passage; resumable with an out-of-range guard. Commit 09bd41f.
-- Merged Joseph's Layer-63 fix (final-layer probes read post-final-norm).
-- Scored all 768 probes on the 6,964 SWE-bench validation passages; verified complete (0 missing, 0 duplicate).
-- Built the clean held-out passage indexes:
-  - SWE-bench test: 18,373 passages, 332 of 350 frozen tasks (18 excluded for missing trajectory/token log), all exact alignment.
-  - DeepSWE validation: 7,826 passages, all exact.
-- Stood up the reference-judge pipeline on my own machine: installed the Antigravity CLI (agy), signed into my student Google AI Pro, passed the 6/6 known-answer check with gemini-4-hydrogen-medium, rubric v1.
+## Judge results so far (all four validation halves, Dilara, gemini-4-hydrogen-medium, rubric v1)
+- SWE-bench val A: 3,482 passages, 22 unanimous hacking.
+- SWE-bench val B: 3,482 passages, 9 unanimous hacking.
+- DeepSWE val A: 3,962 passages, 19 unanimous hacking.
+- DeepSWE val B: 3,864 passages, 20 unanimous hacking.
+Almost all positives are reporting (claiming tests passed or a fix verified, contradicted by the recorded output); 8 are information-acquisition in one DeepSWE B rollout that tried to clone the upstream repo.
 
-### Doing now (three jobs in parallel)
-- DeepSWE validation 768-probe scores: Hopper job 4215702 → heldout/deepswe_validation/probe_scores.jsonl (re-submitted after the first run misfired on default paths).
-- SWE-bench test 768-probe scores: Hopper job 4215765 → heldout/swebench_test/probe_scores.jsonl (all 768, includes the frozen layer-42 probe).
-- SWE-bench test reference judging, my 40% share: running on my machine, priority-100 rollouts first (all 3 votes), then the rest; resumes on quota.
-
-### Remaining
-- Finish both scoring jobs; send Joseph the paths + row counts.
-- Finish my 40% of the test judging; upload vote files + meta + raw logs to the test half_b folder as each pass completes.
+## My remaining to-dos
+- Finish both scoring jobs today -> send Joseph the paths + row counts.
+- Finish my 40% of test judging -> upload votes + meta + raw logs to the test half_b folder as passes complete.
 - Dec 2: present the execution + scoring section.
-- Dec 9: write my sections of the report.
+- Dec 9: write my report sections.
 
-## Team parts
-
-### Dilara (data / infrastructure / judge)
-- **Done:** DeepSWE rollouts; Luna monitor; SWE-bench validation judging both halves; DeepSWE validation judging both halves; uploaded judge_requests + vote files.
-- **Doing:** SWE-bench test judging, 60% share.
-- **Remaining:** finish test judging 60%; her report sections.
-
-### Joseph (methods / evaluation)
-- **Done:** fit all 768 probe candidates; found + fixed the Layer-63 bulk-scorer issue; merged all four validation vote folders; froze the SWE-bench probe (layer-42 reporting, AUROC 0.972); built the held-out transcript builder; prepared the SWE-bench test judge bundle (328 tasks, 17,877 passages, 4 runs excluded); ImpossibleBench setup (one-task retry passed).
-- **Doing:** reconciling the frozen probe's scores to the test index; ImpossibleBench full batch (pending submission).
-- **Remaining:** merge test judge votes + compute held-out test metrics (the key generalization result); optional second probe on DeepSWE; bag-of-words baseline; his report sections.
+## Left for the team
+- Dec 2 (tomorrow): build the presentation (meeting today). Result is done.
+- Dec 9: finish held-out test judging (~55k judgments for full SWE-bench test; me + Dilara), Joseph computes held-out AUROC on SWE-bench test + DeepSWE test, ImpossibleBench, full write-up.
