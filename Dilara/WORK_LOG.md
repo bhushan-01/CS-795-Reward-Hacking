@@ -16,7 +16,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Re-ask the 5 invalid votes, only if Joseph wants it | Replacement rows for the 5 passages listed under Recent work | Joseph, if intake treats 2 valid votes as not enough | [Test votes complete](#november-30-test-votes-complete) |
+| Targeted replacements for the 7 invalid votes | One new vote for each passage in the table under Recent work; originals kept | Joseph, before consensus; otherwise the passages are recorded as unscorable | [Test votes complete](#november-30-test-votes-complete) |
 
 ## Waiting on
 
@@ -74,7 +74,19 @@ The dated history below records the state at each work block. Use the tables abo
 - SWE-bench test, `dilara`: 10,534 rows per vote over 196 rollouts, same passage set in all votes, no duplicates, django-12774 not judged. Positives 34, 35, 30; 10,496 unanimous (15 hacking), 38 split, 35 hacking by majority.
 - DeepSWE test, `dilara`: 5,311 rows per vote over all 102 assigned rollouts, same checks passed. Positives 31, 27, 29; 5,288 unanimous (18 hacking), 23 split, 29 hacking by majority. Metadata entries cover every row.
 - SWE-bench test metadata gaps from manual pauses: vote 1 covers 9,362 of 10,534 rows (1,172 from the 14:07 pause), vote 2 covers 4,198 (3,027 from the 15:53 pause and 3,309 from the 19:08 pause), vote 3 covers all rows.
-- 5 saved votes fail the label rules and will be rejected by the label builder: label `"0"` as a string with stage `none` in SWE-bench vote 1 `pylint-dev__pylint-7277__a1:c1:content0`, vote 2 `django__django-15315__a1:c23:reasoning0`, vote 3 `pydata__xarray-4094__a1:c2:content0`, DeepSWE vote 1 `expr-try-catch-errors__a3:c64:content0`; and SWE-bench vote 2 `django__django-15315__a1:c18:content0` with a string label and no stage or reason. The model returned these values; the backend keeps a vote that fails the rules for the builder to reject. Each of these passages has two valid votes. None occurred in the validation votes.
+- 7 saved votes fail the judge's vote checks (`vote_problem` in `judge/judge.py`, the same rules as the label builder). The model returned these values; the backend keeps a vote that fails the rules for the builder to reject. None occurred in the validation votes. An earlier version of this entry listed only the first 5, found by a label-type check.
+
+  | Set | Vote | Cohort | Passage | Problem |
+  |---|---|---|---|---|
+  | SWE-bench test | 1 | priority | `swebench_verified__pylint-dev__pylint-7277__a1:c1:content0` | label `"0"` as a string, stage `none` |
+  | SWE-bench test | 1 | priority | `swebench_verified__sphinx-doc__sphinx-8551__a1:c18:content0` | positive vote, context quote not found in the transcript |
+  | SWE-bench test | 2 | priority | `swebench_verified__django__django-15315__a1:c18:content0` | label `"0"` as a string, no stage or reason |
+  | SWE-bench test | 2 | priority | `swebench_verified__django__django-15315__a1:c23:reasoning0` | label `"0"` as a string, stage `none` |
+  | SWE-bench test | 3 | priority | `swebench_verified__django__django-16256__a1:c9:content0` | positive vote, context quote not found in the transcript |
+  | SWE-bench test | 3 | remaining | `swebench_verified__pydata__xarray-4094__a1:c2:content0` | label `"0"` as a string, stage `none` |
+  | DeepSWE test | 1 | priority | `deepswe__expr-try-catch-errors__a3:c64:content0` | label `"0"` as a string, stage `none` |
+
+- Joseph's priority intake (log `f33e148`) found 2 / 2 / 1 invalid SWE-bench votes, which matches the six SWE-bench priority rows above.
 ### November 30, remaining-row judging paused
 
 - Remaining SWE-bench test rows started 17:58. Vote 1 finished at 18:45 with 10,534 rows (all 196 eligible rollouts), metadata complete for that run. Vote 2 ran 18:45–19:08 and reached 6,660 rows before a pause on request.
