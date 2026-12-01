@@ -47,7 +47,7 @@ echo "=== node $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,nohe
 source "$VLLM_VENV/bin/activate"
 vllm serve "$MODEL" --revision "$MODEL_REVISION" --served-model-name qwen3-32b \
   --dtype bfloat16 --tensor-parallel-size 1 --max-model-len 40960 \
-  --gpu-memory-utilization 0.92 --enable-prefix-caching \
+  --gpu-memory-utilization 0.95 --enable-prefix-caching \
   --host 127.0.0.1 --port "$PORT" > "vllm_${SLURM_JOB_ID}.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
