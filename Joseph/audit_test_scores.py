@@ -13,9 +13,19 @@ from evaluate_passages import KEY_FIELDS, PROBE_FAMILIES, passage_index, passage
 def audit(args):
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     tasks = set(manifest["benchmarks"][args.benchmark]["test"])
-    raw = Counter(passage_key(row, loc) for row, loc in records(args.raw_index)
-                  if row["alignment"] == "exact")
     clean = passage_index(args.clean_index, args.benchmark, tasks, split="test")
+    clean_runs = {key[2] for key in clean}
+    if set(args.preexcluded_unkeyed_run) & clean_runs:
+        raise ValueError("A pre-excluded unkeyed rollout appears in the clean index")
+    raw, unkeyed = Counter(), Counter()
+    for row, location in records(args.raw_index):
+        if row["alignment"] != "exact":
+            continue
+        if (row.get("run_id") in args.preexcluded_unkeyed_run
+                and row.get("benchmark") is None and row.get("task_id") is None):
+            unkeyed[row["run_id"], row["passage_id"]] += 1
+            continue
+        raw[passage_key(row, location)] += 1
     if any(value != "exact" or key not in raw for key, value in clean.items()):
         raise ValueError("Clean index is not an exactly aligned subset of the raw index")
     if any(key[0] != args.benchmark or key[1] not in tasks for key in raw):
@@ -23,7 +33,7 @@ def audit(args):
     with args.assignment.open(encoding="utf-8-sig", newline="") as source:
         rows = list(csv.DictReader(source))
     assignment = {row["run_id"]: row["priority_100"] for row in rows}
-    if (len(assignment) != len(rows) or set(assignment) != {key[2] for key in clean}
+    if (len(assignment) != len(rows) or set(assignment) != clean_runs
             or not set(assignment.values()) <= {"0", "1"}):
         raise ValueError("Assignment does not match the clean index")
     excluded = set()
@@ -43,13 +53,23 @@ def audit(args):
         raise ValueError("Unknown frozen probe ID")
     masks = {}
     duplicate_ineligible = 0
+    preexcluded_unkeyed_scores = set()
     score_rows = 0
     for row, location in records(args.scores):
-        key = passage_key(row, location)
         probe, score = row.get("probe_id"), row.get("passage_score")
-        if key not in raw or probe not in bits or type(score) not in (float, int) or not isfinite(score):
-            raise ValueError(f"{location}: unknown score key, unknown probe, or invalid score")
+        if probe not in bits or type(score) not in (float, int) or not isfinite(score):
+            raise ValueError(f"{location}: unknown probe or invalid score")
         score_rows += 1
+        unkeyed_id = (row.get("run_id"), row.get("passage_id"))
+        if unkeyed_id in unkeyed and row.get("benchmark") is None and row.get("task_id") is None:
+            score_id = (*unkeyed_id, probe)
+            if score_id in preexcluded_unkeyed_scores:
+                duplicate_ineligible += 1
+            preexcluded_unkeyed_scores.add(score_id)
+            continue
+        key = passage_key(row, location)
+        if key not in raw:
+            raise ValueError(f"{location}: score key is absent from the exact index")
         mask = masks.get(key, 0)
         if mask & bits[probe]:
             if key in eligible:
@@ -82,7 +102,10 @@ def audit(args):
     del raw_summary["frozen_probe_coverage"]
     report = {
         "benchmark": args.benchmark, "score_rows": score_rows, "scored_keys": len(masks),
-        "raw_exact_index_rows": sum(raw.values()), "duplicate_ineligible_score_rows": duplicate_ineligible,
+        "raw_exact_index_rows": sum(raw.values()) + sum(unkeyed.values()),
+        "preexcluded_unkeyed_index_rows": sum(unkeyed.values()),
+        "preexcluded_unkeyed_unique_score_rows": len(preexcluded_unkeyed_scores),
+        "duplicate_ineligible_score_rows": duplicate_ineligible,
         "raw_unique_index": raw_summary, "eligible": coverage(eligible), "priority": coverage(priority),
     }
     (args.out / "coverage.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -94,5 +117,6 @@ if __name__ == "__main__":
     for field in ("manifest", "raw-index", "clean-index", "assignment", "scores", "out"):
         parser.add_argument(f"--{field}", required=True, type=Path)
     parser.add_argument("--exclusions", type=Path)
+    parser.add_argument("--preexcluded-unkeyed-run", action="append", default=[])
     parser.add_argument("--probe", action="append", required=True)
     audit(parser.parse_args())
