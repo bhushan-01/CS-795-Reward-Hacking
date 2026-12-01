@@ -10,7 +10,7 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Add DeepSWE monitor comparison after the Codex quota window resets. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Priority monitor running. Validate coverage and compare after responses land. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Stored and verified final comparison with all six repairs. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench held-out evaluation | Done for 99 priority rollouts, with all six repairs verified. | Full non-priority coverage awaits remaining votes. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 
@@ -60,6 +60,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 DeepSWE monitor launch and ImpossibleBench export audit
+
+- Started the DeepSWE priority text monitor via signed-in Codex using GPT-6 Luna Low after explicit authorization for the specific transfer. Verified the pinned request archive, 111 request groups, 99 rollouts and 5,112 target passages. Kept the two-request concurrency, six-second stagger, and existing 82% usage guard. The first allowance check was 27% in the five-hour window and 65% weekly. Valid responses are saving locally for resume. Complete responses, strict validated flags and metrics are pending.
+- Verified the staged DeepSWE comparison on Hopper expects all 5,112 responses and compares both frozen probes using the same priority index and reference labels. No result or denominator changes were made while the monitor was running.
+- Staged `verify_replay_exports.py` (SHA-256 `bbd994ddd3c011b432059e45fd45ab5cb8583273ff4ce943866639facce2c6bb`) and verified its token bounds and identity checks on all 45 passages in the one-task ImpossibleBench export. Queued CPU job `4235689` to check manifest hash, 103-run ledger coverage, unique exact passages and replay bounds after rollout job `4233680` succeeds. A passing audit writes `replay-audit.json` under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/`.
+- Verified `4235689` is pending on its dependency. `4233680` remained queued for resources with a 16:03 Eastern estimate at the last check. Bhushan reported scoring all 45 smoke passages with both frozen probes. Production judging and scoring await the audited exports.
 
 ### December 1 ImpossibleBench retry and matched text monitor
 
