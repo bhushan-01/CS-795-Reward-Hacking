@@ -10,8 +10,8 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | Validation probe and cutoff frozen. DeepSWE test scoring job `4216677` completed. | Audit the score export against the exact passage keys and join to audited held-out votes. The audit script passed fixtures and awaits the Hopper session. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
-| SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify all three votes on the 99 eligible priority tasks and join their frozen probe scores. The oversized Django run is excluded from judge-based results. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
+| DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
+| SWE-bench held-out evaluation | Both frozen probes verified for all 5,717 priority passages. Bhushan votes 1 and 2 received and checked. | Align three valid votes per passage for the 99-task comparison. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
 
 ## Ready next
 
@@ -23,7 +23,6 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| SWE-bench test score export `heldout/swebench_test/probe_scores.jsonl` | Bhushan | Frozen layer-42 test scoring on the clean cohort | Confirm the Layer 63-corrected scorer and reconcile the original index to the verified clean cohort. |
 | DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
 | Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 99 eligible priority tasks | Match vote keys to the assignment and request archive after applying the documented judging exclusion. Verify metadata, session independence across votes, and evidence quotes. |
 
@@ -35,7 +34,7 @@
 | Frozen SWE-bench probe and cutoff, `swebench-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | Fixed settings for held-out evaluation | Check the freeze hash and confirm the same direction archive and scorer convention. | [Freeze provenance](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 | SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Group read verified for rubric | Priority judging for 99 eligible tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE validation scores, job `4215702` | Bhushan | Joseph | Completed | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
-| SWE-bench test scores, job `4215765` | Bhushan | Joseph | In progress at last check | Held-out probe score join | Verify complete outputs and filter to the agreed clean passage keys. | [Test score dependency](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench and DeepSWE test scores | Bhushan | Joseph | Independently verified | Evaluation of both frozen probes on both test sets | Full probe grids pass on the eligible and priority cohorts. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
 | SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Verified Hopper resume lists | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
@@ -58,6 +57,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 held-out score verification and priority vote intake
+
+- Hopper audits `4223237` (SWE-bench) and `4222994` (DeepSWE) completed with exit code zero. Both verified all 768 scores on every eligible key, including both frozen probes. SWE-bench: 327 eligible rollouts / 17,690 passages; priority 99 / 5,717. DeepSWE: 171 eligible rollouts / 8,883 passages; priority 99 / 5,112. Each handoff directory has its report and the two compact per-probe exports under `score-audit-20261130/`.
+- SWE-bench reconciled 18,373 exact index rows to 18,210 unique passage IDs, including 16 without benchmark/task IDs in the previously excluded `django-15563` rollout. The audit handles that specific run only when present in both sources and absent from the clean cohort. There were 18,205 unique scored IDs, five missing passages within excluded `pytest-7490`, and 102,912 repeated passage/probe rows (134 passages) in the excluded duplicate-key runs. No eligible score rerun is needed. The source exports were preserved.
+- Verified Bhushan SWE-bench votes 1 and 2 against the original request, assignment and rubric hashes and the fixed priority keys. Both have all 2,366 priority rows. Vote 1 has 34 assigned rows outside priority, which are excluded from priority metrics. Vote 2 has one invalid label-stage combination at `swebench_verified__django__django-13516__a1:c62:content0`; it needs a valid replacement vote or the documented unscorable-label treatment. No Bhushan vote 3, Dilara SWE-bench votes or DeepSWE test votes were visible at the Hopper check. Report: `vote-intake-coverage.json` in the SWE-bench handoff folder. Held-out consensus and final metrics are pending.
 
 ### Held-out score export intake
 
