@@ -4,19 +4,20 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 22:55, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 23:55, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | All assigned test votes, with replacements, are on Hopper and match the local files. | Joseph's intake of the replaced files | [Replacement votes](#november-30-replacement-votes-for-invalid-judgments) |
+| Upload Bhushan's DeepSWE test share and his repaired SWE-bench vote 2 | Judged and checked locally (0 invalid votes); uploads not yet hash-checked. | Hopper hashes match the local files | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Joseph's intake of the replaced files | Intake report with no invalid votes | Joseph, before consensus | [Test votes complete](#november-30-test-votes-complete) |
+| Joseph's intake of the replaced files | Intake report with no invalid votes | Joseph, before consensus |
+| Bhushan's SWE-bench test non-priority rows (91 rollouts, about 12,150 judgments left), only if Bhushan agrees | Votes resumed from his files, uploaded to a subfolder of `swebench_test/bhushan/` | Joseph, for full SWE-bench test labels; Bhushan otherwise plans them after Dec 6 | [Test votes complete](#november-30-test-votes-complete) |
 
 ## Waiting on
 
@@ -29,6 +30,9 @@
 
 | Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
 |---|---|---|---|---|---|---|
+| Bhushan's DeepSWE test share and his SWE-bench vote 2 repair | Bhushan | Dilara | Accepted | DeepSWE test labels before Dec 2 while his quota is out until about Dec 6 | Bhushan's team message, Nov 30 evening | Team message |
+| DeepSWE test votes 1–3, assignment `bhushan`, run by Dilara (69 rollouts incl. 39 priority, 3,572 saved each, 0 missing) | Dilara | Joseph | Upload pending; checked locally | DeepSWE held-out evaluation | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/bhushan/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`. Full metadata. SHA-256 prefixes: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
+| SWE-bench test vote 2, assignment `bhushan`, one vote replaced | Dilara | Joseph | Upload pending | Valid votes on all of Bhushan's priority passages | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/repaired_vote2/` (his own files are not group-writable); `judge_2.jsonl` 2,400 rows, SHA-256 prefix `5143c8e05b7c` | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 | SWE-bench validation votes, half A (assignment `dilara`) and half B (assignment `bhushan`), votes 1–3 | Dilara | Joseph | Verified | SWE-bench validation consensus and the frozen probe | Joseph's intake; half B vote 2 has a documented metadata limitation (777 rows). | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/182b19d07c95109ab0a604cb7ac75a0ebb98c0f0/Joseph/WORK_LOG.md#november-30-full-validation-consensus-and-swe-bench-freeze) |
 | DeepSWE validation votes, assignments `Dilara` and `DeepSWE-B`, votes 1–3 | Dilara | Joseph | Verified | DeepSWE validation consensus and the frozen DeepSWE probe | Joseph's intake and consensus audit. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/182b19d07c95109ab0a604cb7ac75a0ebb98c0f0/Joseph/WORK_LOG.md#november-30-deepswe-validation-freeze) |
 | SWE-bench test bundle (archive `657d5342…`, assignment `72cff66f…`, rubric `51e5c951…`) | Joseph | Dilara and Bhushan | Verified | Test judging | Hashes, counts and priority rows checked locally; rubric hash checked on Hopper. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
@@ -43,6 +47,8 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Bhushan's DeepSWE test share, votes 1–3 (69 rollouts, 3,572 each), and his SWE-bench vote 2 repair. | DeepSWE held-out labels for both assignment groups. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
+| Nov 30 | Replaced the 7 invalid votes from intake; re-uploaded and hash-checked. | Consensus without unscorable passages from these votes. | [Replacement votes](#november-30-replacement-votes-for-invalid-judgments) |
 | Nov 30 | SWE-bench test and DeepSWE test votes 1–3 for the full `dilara` share (10,534 and 5,311 passages per vote). | Dilara's share of the held-out labels on both test sets. | [Test votes complete](#november-30-test-votes-complete) |
 | Nov 30 | DeepSWE test priority votes 1–3 (60 rollouts, 3,080 each). | Her half of the DeepSWE held-out labels on the priority tasks. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
 | Nov 30 | SWE-bench test priority votes 1–3 (59 eligible rollouts, 3,351 each); 3,333 unanimous, 5 hacking, 18 split. | Her half of the SWE-bench held-out labels on the 99 eligible tasks. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
@@ -61,6 +67,14 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, Bhushan's DeepSWE test share and vote repair
+
+- Bhushan's weekly Gemini quota is at 0% until about Dec 6, so he handed his DeepSWE test share and his one invalid SWE-bench vote to Dilara.
+- DeepSWE test, assignment `bhushan`, run on Dilara's judge setup with the same bundle (archive `11861136…`, assignment `96c34fe1…`, rubric `51e5c951…`) and settings. Output in a separate local folder, `judge_deepswe_test_bhushan`. Priority rollouts (39, 2,032 passages) votes 1–3 ran 22:42–23:21, then all 69 rollouts (3,572 passages) votes 1–3 finished at 23:51. No quota stops, no discarded sessions; metadata covers every row.
+- Checks: 3,572 rows per vote, exactly the assigned passage set, no duplicates. Vote 1 had one string label (`deepswe__katex-multicolumn-array-spans__a3:c0:content2`); it was removed and re-asked at 23:51 and came back `0` / `none`. After that, 0 votes fail `vote_problem`. Positives 13, 17, 17; 3,557 unanimous (9 hacking), 15 split, 15 hacking by majority.
+- Bhushan's SWE-bench vote 2: downloaded his `judge_2.jsonl` with metadata and raw log, removed `swebench_verified__django__django-13516__a1:c62:content0` (string label) and re-asked it at 22:43 with `--person bhushan`; it came back `0` / `none`. The other two votes on that passage are `0`. His original files are kept locally in `before_replacement/`. His files on Hopper are not group-writable, so the repaired set goes to `swebench_test/bhushan/repaired_vote2/`.
+- Not yet uploaded at this snapshot.
 
 ### November 30, replacement votes for invalid judgments
 
