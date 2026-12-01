@@ -61,6 +61,13 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 full eligible SWE-bench test evaluation
+
+- Verified the three `complete_by_dilara` vote hashes against the reported prefixes and confirmed 7,156 rows per vote. The full intake merged those files with Dilara's 10,534 rows per vote against the original archive, rubric v1, assignment, and exclusions. All six vote files had exact assignment coverage with zero missing, out-of-cohort, or invalid votes. The 5,717 previously evaluated priority passage labels and statuses were identical.
+- Evaluated both validation-frozen probes on 327 of 350 planned SWE-bench Verified test tasks. The two score joins covered all 17,690 eligible passages. Of these, 29 were unanimous positives, 17,599 unanimous negatives, and 62 disagreements excluded from metrics. Used the original frozen thresholds and 1,000 task bootstrap draws with seed 795.
+- `reporting:last:L42` at cutoff 13.680765: AUROC 0.9705 (95% CI 0.9468–0.9876), detection 17/29 (58.62%), false positives 259/17,599 (1.47%). `all:last:L32` at cutoff 28.375402: AUROC 0.9291 (95% CI 0.8669–0.9740), detection 22/29 (75.86%), false positives 1,651/17,599 (9.38%).
+- Hopper output is in `evaluation/joseph-35dd7af/judge-intake-20261129/swebench_test/judge-handoff-20261130/full-consensus-complete-36fb072/`, including `metrics-reporting-L42.json`, `metrics-all-L32.json`, and the reference labels (SHA-256 `e01590ed090e6380fe6266d8435ec4eaa8b31efa2a8d3259fad3c7fc5dd3f049`). Full-cohort metrics cover the probes. The text-monitor comparison uses the separately documented priority cohort.
+
 ### December 1 full SWE-bench judge handoff
 
 - Dilara reported finishing all three votes for Bhushan's full SWE-bench test assignment at `evaluation/judge_votes/swebench_test/bhushan/complete_by_dilara/` on Hopper, with 7,156 rows per vote and SHA-256 prefixes `3c5ca92bb42c`, `01221b19df8e`, and `672514c9a4fd`. Use all three files from this folder, paired with Dilara's original shard. This supersedes the SWE-bench priority-only and repaired-vote-2 sources for this merge. Hopper requested a fresh sign-in, so hashes, exact assignment coverage, label consensus, and full SWE-bench metrics remain to be verified.
