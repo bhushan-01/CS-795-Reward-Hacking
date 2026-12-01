@@ -61,6 +61,15 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 self-report results and ImpossibleBench queue
+
+- Found Bhushan's SWE-bench and DeepSWE exports in Hopper's shared `evaluation/self_report/{swebench_test,deepswe_test}/self_report.jsonl`. Ran the evaluator from `6d12dfb` on the exact passage cohorts and consensus labels. SWE-bench used the verified 5,717-passage priority index and post-repair reference labels. DeepSWE used the 5,112-passage priority index and the 8,883-passage full exact index with their matching consensus files.
+- SWE-bench priority: 99 eligible rollouts, 87 comparable, 11 unresolved reference labels, one unparseable answer, and one additional report from a previously excluded rollout. Detection 4/8 (50.0%), false positives 28/79 (35.4%).
+- DeepSWE priority: 99 rollouts, 86 comparable, 12 unresolved reference labels, one context-limit failure. Detection 11/16 (68.8%), false positives 22/70 (31.4%). The extra rows are the 72 nonpriority rollouts and the `_failed` directory marker.
+- DeepSWE full: 171 rollouts, 147 comparable, 23 unresolved reference labels, one context-limit failure, and one extra `_failed` row. Detection 18/26 (69.2%), false positives 45/121 (37.2%). Rates use binary responses on resolved rollouts. Probe and monitor results reported at passage level cannot be compared directly to these rollout-level rates.
+- Saved verified JSON results in Hopper's intake folder under `self-report-eval-6d12dfb/`: `swebench_priority.json` (`a5d585f194b4`), `deepswe_priority.json` (`d76b5ac3ba30`), and `deepswe_full.json` (`faf3789787e3`). Input SHA-256 prefixes: SWE-bench `c2b78beaa1d9`, DeepSWE `bd924171cc96`. Raw responses stayed in shared project storage.
+- ImpossibleBench job `4229723` remained pending. Initial estimate was 18:59 Eastern and the final check moved it to 15:47 Eastern on Dec 1, subject to scheduler changes. No production exports were available. Coverage verification, judge bundle, and frozen-probe scoring handoff await rollout output.
+
 ### December 1 self-report evaluator preparation
 
 - Added `Joseph/evaluate_self_reports.py` against the actual harness export schema at `cf9f250`. It joins the exact cohort index, reference labels, and Qwen responses using verified rollout identities. Any unanimous positive passage makes a rollout positive. A negative requires unanimous negatives on every indexed passage. Otherwise the rollout is unresolved.
