@@ -11,7 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench held-out evaluation | Both frozen probes verified for all 5,717 priority passages. Bhushan votes 1 and 2 received and checked. | Align three valid votes per passage for the 99-task comparison. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
+| SWE-bench held-out evaluation | Both frozen probes verified. Dilara votes 1–3 and Bhushan votes 1–2 cover their priority keys. | Verify Bhushan vote 3 on the 2,366 required passages, then build 99-rollout consensus and evaluate. | [SWE-bench vote intake](#november-30-dilara-swe-bench-vote-intake) |
 
 ## Ready next
 
@@ -24,7 +24,7 @@
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
 | DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
-| Three SWE-bench priority-sample judge votes and matching metadata | Dilara and Bhushan | Grouped consensus and final held-out metrics on the 99 eligible priority tasks | Match vote keys to the assignment and request archive after applying the documented judging exclusion. Verify metadata, session independence across votes, and evidence quotes. |
+| SWE-bench priority vote 3 | Bhushan | Consensus and evaluation on the 99 eligible priority rollouts | Match 2,366 expected passage keys and audit the metadata, raw sessions, and evidence. |
 
 ## Handoffs
 
@@ -35,7 +35,7 @@
 | SWE-bench test request bundle, rubric v1, and 60/40 assignment | Joseph | Dilara and Bhushan | Group read verified for rubric | Priority judging for 99 eligible tasks before judging the rest | Verify the supplied hashes, owner assignment, and `priority_100` flags before starting all three votes. | [Test handoff](#november-30-swe-bench-test-judge-handoff) |
 | DeepSWE validation scores, job `4215702` | Bhushan | Joseph | Completed | DeepSWE ranking | Confirm successful job exit and pass the evaluator's exact coverage check. | [Ranking dependency](#november-30-deepswe-validation-ranking-job) |
 | SWE-bench and DeepSWE test scores | Bhushan | Joseph | Independently verified | Evaluation of both frozen probes on both test sets | Full probe grids pass on the eligible and priority cohorts. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench test priority votes | Dilara and Bhushan | Joseph | Planned at last verified check | Held-out consensus | Check three passes on each assigned priority rollout and retain the raw logs and metadata. | [Priority handoff](#november-30-swe-bench-test-judge-handoff) |
+| SWE-bench test priority votes | Dilara and Bhushan | Joseph | Dilara 3/3 and Bhushan 2/3 checked | Held-out consensus after Bhushan vote 3 | Check all three passes with the priority coverage audit. | [SWE-bench vote intake](#november-30-dilara-swe-bench-vote-intake) |
 | DeepSWE test request bundle, rubric v1 and 60/40 assignment | Joseph | Dilara and Bhushan | Verified and group-readable | Priority judging on 99 rollouts and then the remaining 72 | Check the bundle hashes, whole-task assignments, and `priority_100` flags. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
 | SWE-bench test decision on oversized Django rollout | Joseph | Dilara and Bhushan | Verified Hopper resume lists | Resume priority and remaining votes using the original archive and assignment with the exclusion applied | Dilara priority has 59 runs and 3,351 passages per vote. Bhushan priority stays at 40 runs and 2,366 passages per vote. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 | Frozen DeepSWE probe and cutoff, `deepswe-frozen-20261130.json` | Joseph | Bhushan and Dilara | Verified | DeepSWE-sourced probe held-out evaluation | `all:last:L32` at `score >= 28.375402450561523`. Check the freeze hash and same scorer settings. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
@@ -44,6 +44,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Verified all three Dilara SWE-bench passes and matched every saved call to a raw session. | SWE-bench priority consensus now awaits Bhushan vote 3. | [SWE-bench vote intake](#november-30-dilara-swe-bench-vote-intake) |
 | Nov 30 | Added and fixture-verified priority-only vote intake for both test cohorts. | Builds usable reference labels as soon as the three priority passes are available. | [Priority vote intake](#november-30-priority-cohort-intake-preflight) |
 | Nov 30 | Validated all 7,826 monitor responses and froze the DeepSWE probe and cutoff. | DeepSWE-sourced held-out evaluation can proceed once test inputs are verified. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 | Nov 30 | Defined the SWE-bench test judging exclusion for the oversized Django rollout. | Dilara can resume votes 2 and 3 without retrying the quota-exhausting rollout or invalidating completed votes. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
@@ -58,6 +59,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 Dilara SWE-bench vote intake
+
+- Staged priority intake code from `36fb072` at `priority-intake-36fb072/` in the shared Hopper intake. Ran full and priority coverage against the original archive, assignment and rubric hashes, using the documented `django-12774` exclusion. Dilara has 10,534 distinct assigned passages and 196 rollouts per pass, including all 3,351 eligible priority passages. No duplicates, out-of-assignment rows or repeated sessions across votes were reported.
+- Run metadata accounts for 9,362 / 4,198 / 10,534 rows in Dilara votes 1 / 2 / 3. The differences are 1,172 / 6,336 / 0. All 31,602 rows trace by call ID and rollout to successful raw sessions reporting the expected model and no tools. The metadata gaps remain documented.
+- Dilara votes 1 / 2 / 3 have 2 / 2 / 1 invalid judgments, all on priority rows, due to invalid stages, label-stage consistency, or a context quote. Bhushan vote 2 has one invalid judgment. Exact keys and reasons are in the intake reports. Existing consensus rules record affected passages as unscorable if a valid replacement is unavailable.
+- Saved `priority-intake-36fb072.json` (SHA-256 `8d04e6fca33bdd3fa44c72e7ef9ef641f83efe6160ab300c30d725286fbe8136`) and `full-intake-36fb072.json` (SHA-256 `8cad9c33c9e8b00d2b1357789295a9e8a32c0d507d8a9b0c15f96ad6bff8d31b`) in the SWE-bench test handoff. Bhushan votes 1 and 2 cover all priority keys, with 34 outside priority in vote 1. Bhushan vote 3 and DeepSWE test votes were absent at the check. Consensus and held-out metrics remain pending.
 
 ### November 30 priority cohort intake preflight
 
