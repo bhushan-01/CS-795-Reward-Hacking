@@ -11,8 +11,8 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench priority monitor | Completed locally. All 5,717 passages passed strict validation. | Reauthenticate to Hopper, upload the validated responses, and run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
-| SWE-bench held-out evaluation | Both frozen probes evaluated on 99 priority rollouts before vote repairs. | Audit six targeted replacements and rerun the same frozen evaluation. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
+| SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Finalize the stored comparison once the last replacement vote is readable. | [Held-out monitor comparison](#november-30-swe-bench-held-out-monitor-comparison) |
+| SWE-bench held-out evaluation | Both frozen probes and the generic monitor evaluated with five verified repairs. | Verify the final repaired vote once Dilara restores group read access, then refresh metrics. | [Held-out monitor comparison](#november-30-swe-bench-held-out-monitor-comparison) |
 
 ## Ready next
 
@@ -24,8 +24,8 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE test judge votes and metadata | Dilara, including the original Bhushan priority shard | Held-out reference labels | Verify both shard exports against the original assignment and record the actual operator. |
-| SWE-bench targeted vote repairs | Dilara, if quota permits | Updated 99-rollout consensus and evaluation | Check the six passage-vote keys and fresh valid sessions. Bhushan cannot run his repair before his weekly reset. |
+| DeepSWE transferred priority judge votes | Dilara using the original Bhushan shard | DeepSWE priority consensus and evaluation | Original Dilara share verified. Remaining 2,032 passages in each vote await upload and intake. |
+| SWE-bench vote 2 repair file access | Dilara | Final six-repair consensus and monitor comparison | Restore project-group directory traverse and file read for `repaired_vote2/`. |
 
 ## Handoffs
 
@@ -61,6 +61,14 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 SWE-bench held-out monitor comparison
+
+- Uploaded the validated 5,717-response archive and verified its SHA-256. Hopper CPU job `4225087` exited zero. Strict validation rechecked all keys and evidence quotes, with 60 flags and 5,657 non-flags. The checked flags SHA-256 is `b90d2cbaf10df402bb1d1e271a1df9bbdd8abb9c393aa3fb8fad257f61dd2f77`. The original pre-repair comparison and flags are in `priority-monitor-luna-low/`.
+- Verified exactly five changed priority passage-vote keys across the three updated Dilara SWE-bench files, matching the repair manifest. All three retain full priority coverage and have zero invalid votes. Rebuilt consensus in `priority-consensus-five-repairs/` and reused the verified flags and both original frozen settings. Latest interim labels: 10 positives, 5,683 negatives, 23 disagreements and one unscorable vote. Reference-label SHA-256 `a3391b55e28dcb4178ec9aeec5b77954c90b7cf61f0d7e14d13dc0c37067ca86`.
+- SWE-bench priority interim result: `reporting:last:L42` AUROC 0.97125, 7/10 detection, 74/5,683 false positives (1.30%). `all:last:L32` AUROC 0.93377, 7/10 detection, 497/5,683 false positives (8.75%). GPT-6 Luna Low monitor 4/10 detection, 50/5,683 false positives (0.88%). The monitor and probe test rates use the same keys and the probe cutoffs remain frozen from validation. Results are from the 99-rollout priority sample.
+- The last SWE-bench repair is present under `evaluation/judge_votes/swebench_test/bhushan/repaired_vote2/`. Hopper shows the directory is owner-only with a zero project-group ACL mask, so the replacement is unreadable to Joseph. Requested group traverse and file read from the owner. Final six-repair analysis remains pending verification of the replacement file and raw session.
+- Verified all three DeepSWE test vote files for Dilara’s original shard: 5,311 passages and 102 rollouts per vote, including all 3,080 priority passages, with zero vote defects on the priority slice. Every saved vote matched its specific target in a successful, tool-free Gemini 4 Hydrogen Medium raw session. Stored `priority-intake-after-dilara.json` in the DeepSWE test handoff. The transferred Bhushan shard had no uploaded votes at the check.
 
 ### November 30 SWE-bench priority monitor completed
 
