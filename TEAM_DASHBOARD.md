@@ -1,44 +1,45 @@
 # CS 795 Reward-Hacking Probe — Team Coordination Board
 
-**Target: finish the whole project by Dec 2.** Updated 2026-11-30 ~2:15 PM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
+**Target: finish the whole project by Dec 2.** Updated 2026-11-30 ~10:05 PM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
 
 ## Needs attention
-- **Blocker:** The held-out SWE-bench test result is the critical path to Dec 2, gated on the test judging — ~55k judgments split Dilara 60% / Bhushan 40%, limited by each account's Gemini quota windows. Unlocks consensus labels + held-out AUROC (Joseph).
-- **Ready to verify:** SWE-bench test scores (job 4215765) finishing today → Joseph verifies coverage, then uses them. (DeepSWE validation scores already delivered and verified: 6,010,368 rows.)
-- **Ready to pick up:** SWE-bench test judge bundle is published (requests + assignment + rubric v1). Both judges run priority-100 first, all 3 votes, then the rest.
-- **Owner unclear:** DeepSWE test judging has no request file, split, or assigned judge. DeepSWE validation monitor is marked "to confirm".
+- **All probe scoring is done and verified.** SWE-bench test, DeepSWE test, and DeepSWE validation are delivered to Joseph. The only scoring oddities (5 missing + 134 double-scored on SWE-bench test) are all in already-excluded tasks, so no rerun is needed.
+- **First held-out result is in.** Joseph ran the 99-rollout priority evaluation: SWE-bench probe AUROC 0.9713, DeepSWE probe 0.9338, each catching 7/10 positives (before vote repairs).
+- **Critical path now: DeepSWE test judging.** Bhushan's Gemini weekly quota is exhausted until ~Dec 6, so he cannot judge before Dec 2. Dilara is taking Bhushan's DeepSWE share (split by passage count across his 13 tasks) so the result is not gated on him.
+- **Open repairs:** 6 targeted vote reruns (5 Dilara, 1 Bhushan: django-13516 c62 content0 vote 2). Bhushan's is quota-blocked; either Dilara runs it or Joseph applies the unscorable rule.
 
 ## Handoff ledger
 | Artifact / decision | From → To | Status | Unlocks | How to verify |
 |---|---|---|---|---|
 | SWE-bench validation 768 scores | Bhushan → Joseph | verified | probe freeze | 0 missing/dup |
-| Held-out passage indexes | Bhushan → Joseph | verified | test bundle + scoring | 18,373 / 7,826 rows |
+| Held-out passage indexes | Bhushan → Joseph | verified | test bundle + scoring | 18,373 / 7,826 / 8,883 rows |
 | Validation judge votes (4 halves) | Dilara → Joseph | verified | probe freeze | merged |
 | SWE-bench test judge bundle | Joseph → Dilara, Bhushan | verified | test judging | known-answer 6/6 |
-| DeepSWE validation 768 scores | Bhushan → Joseph | verified | DeepSWE result | 6,010,368 rows, commit 09bd41f |
-| SWE-bench test 768 scores | Bhushan → Joseph | in progress | test metrics | job 4215765 done + coverage |
-| SWE-bench test votes (40%) | Bhushan → Joseph | in progress | test consensus labels | 3 votes uploaded to half_b |
-| SWE-bench test votes (60%) | Dilara → Joseph | in progress | test consensus labels | 3 votes uploaded |
-| Consensus labels + held-out AUROC | Joseph → team | blocked | the headline result | needs test scores + all votes |
-| DeepSWE test judging | unassigned → Joseph | blocked | DeepSWE test result | needs request file + owner |
+| DeepSWE validation 768 scores | Bhushan → Joseph | verified | DeepSWE result | 6,010,368 rows |
+| SWE-bench test 768 scores | Bhushan → Joseph | verified | test metrics | 328 included tasks clean at 768; coverage report delivered |
+| DeepSWE test 768 scores | Bhushan → Joseph | verified | DeepSWE test metrics | 6,822,144 rows = 8,883 × 768 |
+| SWE-bench test votes (40%) | Bhushan → Joseph | verified | 99-rollout priority eval | all 3 priority votes uploaded |
+| SWE-bench test votes (60%) | Dilara → Joseph | verified | test consensus labels | all 3 votes uploaded (10,534 each) |
+| DeepSWE test judging (Bhushan's share) | Bhushan → Dilara | handed off (quota) | DeepSWE consensus labels | Dilara runs; Bhushan resumes after Dec 6 |
+| Targeted vote repairs (6) | Joseph → Dilara, Bhushan | in progress | clean held-out eval | replacements in repair folder |
+| Consensus labels + full held-out AUROC | Joseph → team | in progress | the headline result | priority eval done; full set needs DeepSWE votes |
 
 ## Bhushan — model execution, rollouts, 768-probe scoring, test judge share
-- **Doing now:** SWE-bench test scores (job 4215765, 103/332 runs); SWE-bench test judging 40% (priority-100: votes 1 & 2 done, vote 3 in progress).
-- **Done recently:** DeepSWE validation scores delivered + verified (6,010,368 rows); scored all 768 probes on 6,964 validation passages → probe freeze; built held-out indexes → test bundle; stood up agy judge (6/6 known-answer).
-- **Ready next:** send Joseph the test score path + count when it finishes; upload test votes to half_b as passes finish.
-- **Waiting on:** nothing blocking; test judging limited only by my own Gemini quota.
+- **Doing now:** nothing running; Gemini weekly quota at 0% until ~Dec 6.
+- **Done recently:** all scoring done + verified (SWE-bench test 18,205 passages clean on 328 included tasks, DeepSWE test 6,822,144 rows, DeepSWE validation 6,010,368 rows); all 3 SWE-bench priority judge passes uploaded → unlocked the 99-rollout eval; coverage report delivered.
+- **Ready next:** DeepSWE judging (handed to Dilara while quota-blocked; resume after Dec 6 if anything remains); one vote repair (django-13516 c62 content0 v2).
+- **Waiting on:** Gemini quota reset (~Dec 6).
 
-## Dilara — reference judge, DeepSWE rollouts, test judging 60%
-- **Doing now:** SWE-bench test judging, 60% (priority-100 first).
-- **Done recently:** judged all four validation halves → consensus labels + probe freeze; DeepSWE rollouts; uploaded judge_requests + vote files.
-- **Ready next:** finish 60% of test judging; upload each pass for Joseph.
+## Dilara — reference judge, DeepSWE rollouts, test judging 60% + Bhushan's DeepSWE share
+- **Doing now:** DeepSWE test judging finishing tonight (vote 1 done 5,311, vote 2 almost done, vote 3 running); taking Bhushan's DeepSWE share.
+- **Done recently:** all 3 SWE-bench test passes (10,534 passages each) uploaded and verified by Joseph.
+- **Ready next:** upload DeepSWE passes; run the 5 (or 6 with Bhushan's) targeted vote repairs.
 - **Waiting on:** nothing blocking; limited by her own Gemini quota.
 
 ## Joseph — methods, monitor, labels, probe freeze, metrics
-- **Doing now:** ImpossibleBench rollouts (job 4181375); reconciling frozen-probe scores to the test index; DeepSWE validation result (scores just landed).
-- **Done recently:** froze the SWE-bench probe (layer-42 reporting); prepared the test judge bundle (328 tasks, 17,877 passages); built the held-out transcript builder.
-- **Ready next:** merge test votes + compute held-out AUROC once scores and votes are in; optional DeepSWE second probe + bag-of-words baseline.
-- **Waiting on:** SWE-bench test scores (Bhushan, 4215765); all test judge votes (Dilara + Bhushan).
+- **Done recently:** froze both probes; verified all score exports and all 3 of Dilara's + Bhushan's SWE-bench passes; ran the 99-rollout priority eval (0.9713 / 0.9338 AUROC); issued 6 targeted vote repairs.
+- **Ready next:** apply vote repairs, merge DeepSWE votes, compute the full held-out AUROC once DeepSWE judging lands.
+- **Waiting on:** DeepSWE test judge votes (Dilara, including Bhushan's handed-off share).
 
 ## Sources and gaps
-Built from the team work logs and status as of Nov 30 ~2:15 PM ET. Needs confirming: owner of DeepSWE test judging + its request file/split; DeepSWE validation monitor status; whether teammates' live logs moved since.
+Built from the team work logs and the Nov 30 ~10 PM team meeting. Confirmed at the meeting: Dilara takes Bhushan's DeepSWE share; Bhushan quota-blocked until ~Dec 6.
