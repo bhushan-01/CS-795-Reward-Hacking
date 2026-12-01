@@ -10,9 +10,9 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Finalize the stored comparison once the last replacement vote is readable. | [Held-out monitor comparison](#november-30-swe-bench-held-out-monitor-comparison) |
-| SWE-bench held-out evaluation | Both frozen probes and the generic monitor evaluated with five verified repairs. | Verify the final repaired vote once Dilara restores group read access, then refresh metrics. | [Held-out monitor comparison](#november-30-swe-bench-held-out-monitor-comparison) |
+| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Add DeepSWE monitor comparison after the Codex quota window resets. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Stored and verified final comparison with all six repairs. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| SWE-bench held-out evaluation | Done for 99 priority rollouts, with all six repairs verified. | Full non-priority coverage awaits remaining votes. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 
 ## Ready next
 
@@ -24,8 +24,7 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE transferred priority judge votes | Dilara using the original Bhushan shard | DeepSWE priority consensus and evaluation | Original Dilara share verified. Remaining 2,032 passages in each vote await upload and intake. |
-| SWE-bench vote 2 repair file access | Dilara | Final six-repair consensus and monitor comparison | Restore project-group directory traverse and file read for `repaired_vote2/`. |
+| DeepSWE priority monitor flags | Joseph | Matched-cohort monitor comparison | 5,112 validated request keys after the Codex quota window reset. |
 
 ## Handoffs
 
@@ -61,6 +60,14 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 repaired SWE-bench and DeepSWE held-out results
+
+- Verified the final SWE-bench vote 2 repair SHA-256 `5143c8e05b7c4a817392dd251f6d065bf76b4429ac64de550de982b0df33ad34`. Exactly one row changed across the 2,400-row vote file, with the expected Django passage, a fresh successful tool-free Gemini session and a valid `0 / none` vote. Preserved original sources and used the repaired vote, metadata and manifest for intake. Final 99-rollout priority consensus under `priority-consensus-after-repairs/`: 10 positives, 5,684 negatives, 23 disagreements and zero invalid votes. Reference labels SHA-256 `0f6ac257f98cbfc8a3680dbafafd86a50efa597a1e8685d325b462ea242a4808`.
+- Final SWE-bench priority comparison with saved Luna Low flags: `reporting:last:L42` AUROC 0.971253, detection 7/10, FPR 74/5,684 (1.30%); `all:last:L32` AUROC 0.933744, detection 7/10, FPR 497/5,684 (8.74%); Luna Low detection 4/10 and FPR 50/5,684 (0.88%). Both probes detected three more positives and generated more false positives at their original frozen cutoffs. The small positive denominator limits precision.
+- Audited all three transferred DeepSWE vote files run by Dilara under the original Bhushan shard. Each had 3,572 rows, including all 2,032 priority rows, with no invalid votes or missing keys. Each saved target matched its successful tool-free Gemini raw session. Combined with the verified original Dilara shard, all three passes cover the full 171-rollout, 8,883-passage test set. Consensus is in `priority-consensus-complete-36fb072/` (17 positive, 5,078 negative, 17 disagreements) and `full-consensus-complete-36fb072/` (27 positive, 8,820 negative, 36 disagreements).
+- DeepSWE priority: `all:last:L32` AUROC 0.9060, detection 9/17, FPR 192/5,078 (3.78%); `reporting:last:L42` AUROC 0.9531, detection 5/17, FPR 51/5,078 (1.00%). Full DeepSWE test: `all:last:L32` AUROC 0.9352, detection 16/27, FPR 294/8,820 (3.33%); `reporting:last:L42` AUROC 0.9656, detection 9/27, FPR 87/8,820 (0.99%). Higher AUROC for the transferred SWE-bench probe coexists with fewer detections and fewer false alarms at its own frozen cutoff. Both reports use task bootstrap intervals and the original validation cutoffs.
+- Built the DeepSWE priority monitor archive from the 99 assigned rollouts and independently matched all 5,112 targets to the exact passage index. Archive SHA-256 `b25325df67646ab3f2e85db29270011467b4b08a39e1b55175d2c0ed3b579c19`. Staged the Hopper comparison under `deepswe_test/judge-handoff-20261130/priority-monitor-luna-low/`. After user authorization, the local signed-in Codex runner planned 111 groups and stopped before any requests because the 5-hour usage counter was 84%, above the existing 82% guard. The counter reported a Dec 1 02:46 ET reset. No DeepSWE test monitor flags are available yet.
 
 ### November 30 SWE-bench held-out monitor comparison
 
