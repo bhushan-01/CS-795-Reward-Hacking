@@ -44,6 +44,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | Added and fixture-verified priority-only vote intake for both test cohorts. | Builds usable reference labels as soon as the three priority passes are available. | [Priority vote intake](#november-30-priority-cohort-intake-preflight) |
 | Nov 30 | Validated all 7,826 monitor responses and froze the DeepSWE probe and cutoff. | DeepSWE-sourced held-out evaluation can proceed once test inputs are verified. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 | Nov 30 | Defined the SWE-bench test judging exclusion for the oversized Django rollout. | Dilara can resume votes 2 and 3 without retrying the quota-exhausting rollout or invalidating completed votes. | [Judging exclusion](#november-30-oversized-swe-bench-test-rollout-decision) |
 | Nov 30 | Staged DeepSWE test judging for 57 tasks, 171 rollouts and 8,883 exact passages. Created group-writable test vote folders. | Both judges can run their assigned priority rollouts and upload votes with metadata and raw logs. | [DeepSWE test handoff](#november-30-deepswe-test-judge-handoff) |
@@ -57,6 +58,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 priority cohort intake preflight
+
+- Added `--priority-only` and `--exclusions` to `Joseph/merge_judge_votes.py`. The intake keeps the original request archive, assignment and rubric for metadata verification. It applies the frozen assignment flags and the existing SWE-bench judging exclusion before consensus, counts assigned rows outside the cohort, and reports exact missing or invalid passage keys. The expected cohorts are SWE-bench 99 rollouts / 5,717 passages and DeepSWE 99 rollouts / 5,112 passages.
+- Fixture checks passed for original metadata hashes, whole-file mode, priority selection, excluded and extra rows, invalid label-stage pairs, missing required votes and rejection of out-of-assignment rows. Consensus output requires all three passes to cover the selected cohort. Invalid, uncertain or split votes follow the existing unscorable label rules. Added a run example to `Joseph/README.md`. No new production labels were built in this preflight.
 
 ### November 30 held-out score verification and priority vote intake
 
