@@ -11,7 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench priority monitor | Paused after repeated service 429 responses. 1,096 of 5,717 validated passages saved. | Resume from the checkpoint after service capacity recovers, then run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
+| SWE-bench priority monitor | Running after recovery from service throttling. 2,090 of 5,717 validated passages saved at 22:47 ET. | Finish coverage and run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
 | SWE-bench held-out evaluation | Both frozen probes evaluated on 99 priority rollouts before vote repairs. | Audit six targeted replacements and rerun the same frozen evaluation. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 
 ## Ready next
@@ -61,6 +61,10 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 SWE-bench priority monitor resumed
+
+- Resumed after service throttling at one request at a time, retaining all saved judgments. At the user’s request, increased to two concurrent requests staggered by six seconds after the single-request run proved stable. The rate-limit stop remains active, and the model, prompt, cohort and request groups are the same. Had 2,090 accepted passage judgments across 64 groups at the 22:47 ET check. The run is still active and the complete test comparison is pending.
 
 ### November 30 SWE-bench priority monitor checkpoint
 
