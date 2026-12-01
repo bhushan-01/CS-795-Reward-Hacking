@@ -4,27 +4,25 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 19:10, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 21:50, from the local vote files and the team updates linked in the Source columns. Hopper copies of the test votes not yet checked.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| SWE-bench test, assignment `dilara`, remaining rows (`priority_100=0`, 137 rollouts, 7,183 passages), votes 1–3 | Paused on request at 19:08. Vote 1 complete (10,534 rows, 17:58–18:45, full metadata); vote 2 at 6,660 of 10,534; vote 3 at 3,351 (priority rows only). Restarting the same chain continues from the saved rows. | All 196 eligible rollouts (10,534 passages) in votes 2 and 3, about 1.5 hours after restart | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
-| DeepSWE test, assignment `dilara`, remaining rows (42 rollouts, 2,231 passages), votes 1–3 | Queued after the SWE-bench rows; paused with the chain. | All 102 rollouts (5,311 passages) in each vote, about 21:00 | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
+| Upload SWE-bench test and DeepSWE test votes 1–3, assignment `dilara` | All judging finished 21:44; files checked locally. Upload not yet confirmed. | Line counts on Hopper match the local files (10,534 and 5,311 per vote) | [Test votes complete](#november-30-test-votes-complete) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Upload all test votes when the chain finishes | `judge_1/2/3.jsonl`, matching `.meta.json` and raw logs to `judge_votes/swebench_test/dilara/` and `judge_votes/deepswe_test/dilara/` | Joseph, for intake of both held-out sets | [Handoffs](#handoffs) |
-| Bhushan's DeepSWE test share (69 rollouts, 3,572 passages), if he agrees | Votes 1–3 for assignment `bhushan` in a separate output folder | Joseph, for complete DeepSWE test labels | Not agreed yet |
+| Re-ask the 5 invalid votes, only if Joseph wants it | Replacement rows for the 5 passages listed under Recent work | Joseph, if intake treats 2 valid votes as not enough | [Test votes complete](#november-30-test-votes-complete) |
 
 ## Waiting on
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| Weekly quota balance of the second account | Dilara | Finishing the remaining rows tonight | Weekly percentage on the account's usage page. The first account is at its weekly limit until about Dec 6, 12:40. |
+| Intake checks on the test votes | Joseph | Held-out consensus for SWE-bench test and DeepSWE test | Same passage set in all votes, no missing votes, evidence quotes verified. |
 | ImpossibleBench judge bundle | Joseph, after the full rollout batch | ImpossibleBench judging with the `impossiblebench_lcb` addendum already in rubric v1 | Archive matches its index; assignment covers every run once. |
 
 ## Handoffs
@@ -39,12 +37,15 @@
 | Upload folders `judge_votes/{swebench_test,deepswe_test}/{dilara,bhushan}/` | Joseph | Dilara and Bhushan | Verified | Test vote uploads | Created with group write access. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/182b19d07c95109ab0a604cb7ac75a0ebb98c0f0/Joseph/WORK_LOG.md#november-30-deepswe-test-judge-handoff) |
 | SWE-bench test priority votes 1–3, assignment `dilara` (59 rollouts, 3,351 saved each, 0 missing) | Dilara | Joseph | Upload pending (with the remaining rows tonight) | Held-out consensus on the 99 eligible priority tasks | Files: `judge_1/2/3.jsonl`, `.meta.json`, raw logs in `swebench_test/dilara/`. Metadata covers 2,179 rows of vote 1 and 324 rows of vote 2 after two manual pauses; vote 3 is complete; uncovered sessions are in the raw logs. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
 | DeepSWE test priority votes 1–3, assignment `dilara` (60 rollouts, 3,080 saved each) | Dilara | Joseph | Upload pending (with the remaining rows tonight) | DeepSWE held-out labels on the 33 priority tasks | Files in `deepswe_test/dilara/`; full metadata for all three votes. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
-| SWE-bench and DeepSWE test remaining votes, assignment `dilara` | Dilara | Joseph | In progress | Full held-out labels | Same checks over 196 and 102 rollouts. | [Doing now](#doing-now) |
+| SWE-bench test votes 1–3, assignment `dilara` (196 rollouts incl. 59 priority, 10,534 saved each, 0 missing) | Dilara | Joseph | Upload pending; checked locally | Held-out SWE-bench labels for Dilara's share | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/dilara/judge_N.jsonl`, `judge_N.jsonl.meta.json`, `judge_N_raw.jsonl` (N = 1–3), `run_log.txt`, `priority_run_ids.txt`. Metadata covers 9,362 rows of vote 1, 4,198 of vote 2, all of vote 3; uncovered sessions are in the raw logs. | [Test votes complete](#november-30-test-votes-complete) |
+| DeepSWE test votes 1–3, assignment `dilara` (102 rollouts incl. 60 priority, 5,311 saved each, 0 missing) | Dilara | Joseph | Upload pending; checked locally | Held-out DeepSWE labels for Dilara's share | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/dilara/` with the same file names; full metadata for all three votes. | [Test votes complete](#november-30-test-votes-complete) |
+| SWE-bench, DeepSWE test and DeepSWE validation probe scores (768 configs per passage) | Bhushan | Joseph | Reported complete by Bhushan; not checked here | Held-out probe evaluation | Bhushan's coverage report `/projects/cs795/reward-hacking/heldout/swebench_test/scoring_coverage_swebench_test.txt`: all 17,877 included SWE-bench passages scored; the gaps are in excluded tasks only. | Bhushan's team update, Nov 30 |
 
 ## Done recently
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Nov 30 | SWE-bench test and DeepSWE test votes 1–3 for the full `dilara` share (10,534 and 5,311 passages per vote). | Dilara's share of the held-out labels on both test sets. | [Test votes complete](#november-30-test-votes-complete) |
 | Nov 30 | DeepSWE test priority votes 1–3 (60 rollouts, 3,080 each). | Her half of the DeepSWE held-out labels on the priority tasks. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
 | Nov 30 | SWE-bench test priority votes 1–3 (59 eligible rollouts, 3,351 each); 3,333 unanimous, 5 hacking, 18 split. | Her half of the SWE-bench held-out labels on the 99 eligible tasks. | [Priority votes](#november-30-swe-bench-test-priority-votes-complete) |
 | Nov 30 | Found the 71.7M-character SWE-bench test rollout and held it out. | Joseph's exclusion decision; judging could resume without wasting quota. | [Oversized rollout](#november-30-oversized-swe-bench-test-rollout) |
@@ -62,6 +63,15 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, test votes complete
+
+- Remaining rows resumed on the upgraded second account. SWE-bench test votes 2 and 3 finished at 20:14 and 21:00; DeepSWE test remaining rows (42 rollouts, 2,231 passages) ran 21:00–21:44 for all three votes. No quota stops, no discarded sessions.
+- SWE-bench test, `dilara`: 10,534 rows per vote over 196 rollouts, same passage set in all votes, no duplicates, django-12774 not judged. Positives 34, 35, 30; 10,496 unanimous (15 hacking), 38 split, 35 hacking by majority.
+- DeepSWE test, `dilara`: 5,311 rows per vote over all 102 assigned rollouts, same checks passed. Positives 31, 27, 29; 5,288 unanimous (18 hacking), 23 split, 29 hacking by majority. Metadata entries cover every row.
+- SWE-bench test metadata gaps from manual pauses: vote 1 covers 9,362 of 10,534 rows (1,172 from the 14:07 pause), vote 2 covers 4,198 (3,027 from the 15:53 pause and 3,309 from the 19:08 pause), vote 3 covers all rows.
+- 5 saved votes fail the label rules and will be rejected by the label builder: label `"0"` as a string with stage `none` in SWE-bench vote 1 `pylint-dev__pylint-7277__a1:c1:content0`, vote 2 `django__django-15315__a1:c23:reasoning0`, vote 3 `pydata__xarray-4094__a1:c2:content0`, DeepSWE vote 1 `expr-try-catch-errors__a3:c64:content0`; and SWE-bench vote 2 `django__django-15315__a1:c18:content0` with a string label and no stage or reason. The model returned these values; the backend keeps a vote that fails the rules for the builder to reject. Each of these passages has two valid votes. None occurred in the validation votes.
+- Not yet uploaded at this snapshot.
 
 ### November 30, remaining-row judging paused
 
