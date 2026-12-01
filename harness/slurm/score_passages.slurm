@@ -22,14 +22,18 @@ cd "${SLURM_SUBMIT_DIR:?submit from the harness/ directory}"
 
 SHARED=/projects/cs795/reward-hacking
 module load hosts/hopper gnu/12.3.0 python/3.11.7-cx
-HARNESS_VENV="${HARNESS_VENV:-$SHARED/venvs/harness}"
+# score_passages_full.py loads the model directly with torch/transformers, which only
+# the vllm venv has installed (the harness venv is deliberately torch-free, it only
+# needs a tokenizer for self_report.py).
+SCORING_VENV="${SCORING_VENV:-$SHARED/venvs/vllm}"
 export HF_HOME="${HF_HOME:-$SHARED/hf_cache}"
 export HF_HUB_OFFLINE=1
 PROBES="${PROBES:-$SHARED/evaluation/joseph-35dd7af/results/probe_directions.npz}"
 
 echo "=== node $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader)"
 echo "=== probes=$PROBES passages=$PASSAGES rollouts_dir=$ROLLOUTS_DIR out=$OUT"
-source "$HARNESS_VENV/bin/activate"
+source "$SCORING_VENV/bin/activate"
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
 mkdir -p "$(dirname "$OUT")"
 
 python score_passages_full.py \
