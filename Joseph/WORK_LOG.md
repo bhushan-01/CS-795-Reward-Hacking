@@ -11,7 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench priority monitor | Running GPT-6 Luna Low on 126 request groups covering all 5,717 priority passages. | Validate monitor responses and compare both frozen probes on the same test keys. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
+| SWE-bench priority monitor | Paused after repeated service 429 responses. 1,096 of 5,717 validated passages saved. | Resume from the checkpoint after service capacity recovers, then run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
 | SWE-bench held-out evaluation | Both frozen probes evaluated on 99 priority rollouts before vote repairs. | Audit six targeted replacements and rerun the same frozen evaluation. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 
 ## Ready next
@@ -61,6 +61,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 SWE-bench priority monitor checkpoint
+
+- The Codex service returned repeated HTTP 429 errors during the SWE-bench monitor. Paused and exported 970 accepted judgments. After a backoff, resumed with three concurrent requests and a stop on the first rate-limited wave. The service returned 429 again even as other requests succeeded. The runner stopped and exported 1,096 validated judgments. The last recorded Codex counters were 28% for the 5-hour window and 34% for the weekly window.
+- Accepted responses are saved in project storage for resuming by request group. Model, prompt, request archive and cohort are the same. The 4,621 outstanding responses block the strict Hopper monitor comparison. No partial monitor metrics were reported.
 
 ### November 30 SWE-bench priority monitor launch
 
