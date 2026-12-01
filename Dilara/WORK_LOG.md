@@ -4,14 +4,14 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 18:05, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** November 30, 2026, 19:10, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| SWE-bench test, assignment `dilara`, remaining rows (`priority_100=0`, 137 rollouts, 7,183 passages), votes 1–3 | Running on the second account since about 18:00, in the same vote files as the priority votes. If the 5-hour quota runs out, the run resumes after the reset given in the quota error (next reset about 20:15). | All 196 eligible rollouts (10,534 passages) in each vote, about 20:30 | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
-| DeepSWE test, assignment `dilara`, remaining rows (42 rollouts, 2,231 passages), votes 1–3 | Queued after the SWE-bench rows. | All 102 rollouts (5,311 passages) in each vote, about 21:00 | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
+| SWE-bench test, assignment `dilara`, remaining rows (`priority_100=0`, 137 rollouts, 7,183 passages), votes 1–3 | Paused on request at 19:08. Vote 1 complete (10,534 rows, 17:58–18:45, full metadata); vote 2 at 6,660 of 10,534; vote 3 at 3,351 (priority rows only). Restarting the same chain continues from the saved rows. | All 196 eligible rollouts (10,534 passages) in votes 2 and 3, about 1.5 hours after restart | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
+| DeepSWE test, assignment `dilara`, remaining rows (42 rollouts, 2,231 passages), votes 1–3 | Queued after the SWE-bench rows; paused with the chain. | All 102 rollouts (5,311 passages) in each vote, about 21:00 | [Priority votes complete](#november-30-swe-bench-test-priority-votes-complete) |
 
 ## Ready next
 
@@ -62,6 +62,12 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### November 30, remaining-row judging paused
+
+- Remaining SWE-bench test rows started 17:58. Vote 1 finished at 18:45 with 10,534 rows (all 196 eligible rollouts), metadata complete for that run. Vote 2 ran 18:45–19:08 and reached 6,660 rows before a pause on request.
+- The paused vote 2 segment (3,309 rows added after the priority rows) has no `.meta.json` entry because the run was stopped by hand; its sessions are in `judge_2_raw.jsonl`. No judge processes left running.
+- DeepSWE test remaining rows not started. Nothing uploaded yet.
 
 ### November 30, DeepSWE test priority votes complete and exclusion decided
 
