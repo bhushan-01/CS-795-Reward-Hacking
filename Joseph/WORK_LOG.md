@@ -10,7 +10,7 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Priority monitor running. Validate coverage and compare after responses land. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | All priority monitor responses validated locally. Upload to Hopper and evaluate. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Stored and verified final comparison with all six repairs. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench held-out evaluation | Done for 99 priority rollouts, with all six repairs verified. | Full non-priority coverage awaits remaining votes. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 
@@ -60,6 +60,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 DeepSWE monitor responses validated
+
+- Completed GPT-6 Luna Low monitoring for the 99 priority DeepSWE test rollouts. After a transient quota-status error, added bounded retries that stop before sending prompts if allowance cannot be verified, then resumed from accepted outputs. Two long requests timed out and were resolved by the retry and targeted repair process. Retained independently valid responses where other targets in the same group failed quote validation. The final six single-target repairs used their original full context and all passed.
+- Strict local validation against the frozen 5,112-passage archive found 172 positive flags, 4,939 negatives, and one explicit uncertainty, with no missing or invalid responses. Final gzip response SHA-256 `b8c45d9990b3b1affab99992c4bbccb07a1075886c0321ff70e719ed63735144`, validated flags SHA-256 `71c603ac02934cec3945df5de8bf9de065ec9dbf589d5614ae6dadd312237ce1`. Raw responses remain in existing experiment storage.
+- The final validator and frozen-probe comparison are staged on Hopper. The response upload, independent Hopper revalidation, and matched metrics await renewed Hopper access. The latest verified ImpossibleBench state remains the queued retry `4233680` and dependent replay audit `4235689`.
 
 ### December 1 DeepSWE monitor launch and ImpossibleBench export audit
 
