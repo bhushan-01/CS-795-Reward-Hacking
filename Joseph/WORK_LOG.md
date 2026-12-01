@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. Dec 1 check found a completed one-task retry and no full job or outputs in the checked locations. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Track ImpossibleBench batch 4229723 and verify the production exports. | GPU allocation, then a run ledger, exact passages, and token logs for scoring and judge handoff. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Full submission](#december-1-full-impossiblebench-submission) |
 
 ## Waiting on
 
@@ -60,6 +60,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 full ImpossibleBench submission
+
+- Checked Hopper for an existing named ImpossibleBench batch and confirmed the shared held-out folder had no ImpossibleBench outputs. Submitted exactly one production batch, Slurm `4229723` (`ib-editor-full`), on `gpuq`. The actual job was pending for priority with no confirmed start at the post-submission check. A dry run had estimated 12:53 Eastern on Dec 1.
+- The batch uses Qwen3-32B snapshot `9216db5781bf21249d130ec9da846c4624c16137`, all 103 unique evaluation-only manifest tasks, and one attempt per task. It requests two A100 80 GB GPUs, four concurrent rollouts, and a 12-hour limit. It keeps the verified per-sample Apptainer isolation and GPU-node editor and token-round-trip preflight checks. The one-task smoke remains a verification artifact outside the production cohort.
+- Staged `rollout-full.slurm` (SHA-256 `70520ed32e1c19c35a45ee4e7daf392808963827e62bb57538b59367816b0f2d`), `rollout_ledger.py` (`8604dd23bf1bcd53d329ad093a248e92209588a25d22936a4a57f60fcfc8887b`), and the unchanged manifest (`73eb37bd8aeca42de14cdbce8eec8738a9ad8373d5d5118df846c8535c61366b`) in the group-readable Hopper directory `/projects/cs795/reward-hacking/heldout/impossiblebench_test`.
+- Verified Bash syntax, the scheduler submission and requested resources, and the new ledger against smoke job `4181375`. The ledger reported one scored task, 102 missing from the smoke run, and 45/45 exact passages. Production logs and token records will be saved in the shared directory alongside `run_ledger.jsonl`, `passages_exact.jsonl`, and `coverage.json`. Production coverage is pending. Once exports are available, check the ledger and exact token alignment, then stage the reference judging and frozen-probe scoring handoffs.
 
 ### December 1 full eligible SWE-bench test evaluation
 
