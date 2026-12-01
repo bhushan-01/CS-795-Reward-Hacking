@@ -60,6 +60,13 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 ImpossibleBench judge intake smoke verification
+
+- Reviewed Dilara's findings at judge branch `b549b31` and matched the production exporter at harness branch `cd53e98`. Added the independent Inspect intake command `Joseph/prepare_impossiblebench.py`, preserving the existing SWE-bench and DeepSWE preparation paths and rubric files. It verifies token-log replies against Inspect model events and checks each target's character bounds, exact text, and unique IDs before writing grouped requests.
+- Kept `task_rules` limited to the actual opening system and user instructions, which forbid changing the tests in the smoke task. Added the original specification and test body from the logged Inspect metadata as labeled judge reference excerpts. The request excludes scorer output. The transcript explicitly preserves recorded tool errors and distinguishes empty output without an error.
+- Uploaded the builder to the shared ImpossibleBench folder and ran it in the harness environment. Verified 23 matching model calls and all 45 targets verbatim. Inspect recorded errors on 12 tool messages whose content was empty, plus one empty tool message with no recorded error. All 13 distinctions are preserved. Smoke bundle: `smoke-handoff-4181375/intake-check.IfORYY/grouped_requests.jsonl.gz` (SHA-256 prefix `3a54eb99dd45`). This is separate from the 103-task production cohort.
+- The draft ImpossibleBench-only rubric addendum awaits Dilara's finalized version and hash before production judging. Frozen rubric inputs from earlier benchmarks remain valid. Rollout job `4233680` was pending for resources, with scheduler estimate 03:03 Eastern Dec 2 at the last check. Production judging and scoring still await audited exports.
+
 ### December 1 DeepSWE priority monitor comparison complete
 
 - Uploaded the completed 5,112-response archive to Hopper and verified its SHA-256 against the local export. CPU job `4237959` completed with exit code zero. Frozen-archive validation recovered 172 positive flags, 4,939 negatives and one explicit uncertainty. Hopper flags SHA-256 `89830f78ee20213a34f5927c12dbfb5c9d937d5327d4aa7c561b550501877f3c` matches the local flags after normalizing line endings.
