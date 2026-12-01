@@ -10,7 +10,7 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | Validation probe and cutoff frozen. DeepSWE test scoring job `4216677` completed. | Verify test score coverage and join to audited held-out votes when available. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
+| DeepSWE held-out evaluation | Validation probe and cutoff frozen. DeepSWE test scoring job `4216677` completed. | Audit the score export against the exact passage keys and join to audited held-out votes. The audit script passed fixtures and awaits the Hopper session. | [DeepSWE freeze](#november-30-deepswe-validation-freeze) |
 | SWE-bench held-out evaluation | Handoff delivered. The frozen probe and verified test judging bundle are available. | Verify all three votes on the 99 eligible priority tasks and join their frozen probe scores. The oversized Django run is excluded from judge-based results. | [Frozen selection](#november-30-full-validation-consensus-and-swe-bench-freeze), [test handoff](#november-30-swe-bench-test-judge-handoff) |
 
 ## Ready next
@@ -58,6 +58,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### Held-out score export intake
+
+- Bhushan reported the completed score exports at `heldout/swebench_test/probe_scores.jsonl` (14,084,352 rows) and `heldout/deepswe_test/probe_scores.jsonl` (6,822,144 rows). SWE-bench has 18,339 scored passage-equivalents compared with 18,373 raw index rows. That difference may include repeated index keys. The impact on the 5,717 eligible priority passages remains unverified.
+- Added `Joseph/audit_test_scores.py` to reconcile the raw, eligible and priority cohorts by the four-part passage key and the full 768-probe catalog. It lists missing and incomplete keys and writes compact files for the two frozen probes. A local fixture passed missing and incomplete key checks, raw duplicates, rejection of duplicate eligible scores and applying the documented judging exclusion. Hopper requires sign-in before running the audit and checking the uploaded votes.
 
 ### November 30 DeepSWE validation freeze
 
