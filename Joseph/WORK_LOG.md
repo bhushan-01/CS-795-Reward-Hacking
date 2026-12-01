@@ -10,7 +10,7 @@
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | All priority monitor responses validated locally. Upload to Hopper and evaluate. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Priority text monitor complete. Matched passage and rollout comparisons verified. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Stored and verified final comparison with all six repairs. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench held-out evaluation | Done for 99 priority rollouts, with all six repairs verified. | Full non-priority coverage awaits remaining votes. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 
@@ -24,7 +24,6 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE priority monitor flags | Joseph | Matched-cohort monitor comparison | 5,112 validated request keys after the Codex quota window reset. |
 
 ## Handoffs
 
@@ -60,6 +59,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 DeepSWE priority monitor comparison complete
+
+- Uploaded the completed 5,112-response archive to Hopper and verified its SHA-256 against the local export. CPU job `4237959` completed with exit code zero. Frozen-archive validation recovered 172 positive flags, 4,939 negatives and one explicit uncertainty. Hopper flags SHA-256 `89830f78ee20213a34f5927c12dbfb5c9d937d5327d4aa7c561b550501877f3c` matches the local flags after normalizing line endings.
+- On the same 5,095 labeled and scored passages from 33 DeepSWE priority tasks, Luna Low detected 10/17 positives and flagged 154/5,078 negatives (3.03%). At the frozen thresholds, L32 detected 9/17 and flagged 192/5,078 (3.78%). L42 detected 5/17 and flagged 51/5,078 (1.00%). The monitor uncertainty did not remove a labeled passage from the comparison. Both JSON files include 1,000 task bootstrap draws.
+- On the 86 rollouts comparable with Qwen self-report and both probes, the text monitor detected 10/16 and flagged 37/70 negatives. A rollout was flagged if any passage was flagged. A lone uncertain passage without a positive flag would make a rollout unresolved, and no matched rollout met that condition. The matched counts are saved as `self-report-eval-6d12dfb/deepswe_priority_monitor_matched.json`.
+- Passage metrics and validation are in `deepswe_test/judge-handoff-20261130/priority-monitor-luna-low/` under the shared intake directory. No additional DeepSWE monitor generation is needed for this cohort. ImpossibleBench retry `4233680` and replay audit `4235689` remained pending, with the rollout scheduler estimate moving to 21:43 Eastern. The production handoffs depend on those exports.
 
 ### December 1 DeepSWE monitor responses validated
 
