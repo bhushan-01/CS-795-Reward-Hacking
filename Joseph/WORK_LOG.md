@@ -61,6 +61,12 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 full SWE-bench judge handoff
+
+- Dilara reported finishing all three votes for Bhushan's full SWE-bench test assignment at `evaluation/judge_votes/swebench_test/bhushan/complete_by_dilara/` on Hopper, with 7,156 rows per vote and SHA-256 prefixes `3c5ca92bb42c`, `01221b19df8e`, and `672514c9a4fd`. Use all three files from this folder, paired with Dilara's original shard. This supersedes the SWE-bench priority-only and repaired-vote-2 sources for this merge. Hopper requested a fresh sign-in, so hashes, exact assignment coverage, label consensus, and full SWE-bench metrics remain to be verified.
+- Verified the Qwen self-report script and Slurm wrapper on the GitHub `harness` branch at `26fde09`. The introduction commit `b12f340` names Bhushan as owner. The team reported a one-task check in progress. Runtime and output verification remain pending.
+- The latest verified ImpossibleBench evidence remains the successful one-task retry `4181375` and its 45 exact passages. A full batch was not visible in the previous Hopper check. Full rollout collection and passage export are the prerequisites for the held-out assessment.
+
 ### December 1 ImpossibleBench status check
 
 - Checked the three team users in Hopper Slurm for ImpossibleBench-related names since Nov 29 and searched the shared rollout, held-out, and evaluation directories to depth four. The latest matching run was the verified one-task retry `4181375` (completed in 16m45s). No matching active job or shared batch outputs were visible. Generic job names and unshared scratch paths were outside this check.
