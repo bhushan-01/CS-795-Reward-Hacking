@@ -200,8 +200,15 @@ def main() -> None:
                 print(f"[{i}/{len(todo)}] {run_id}: no messages found in trajectory.json (keys: {list(trajectory.keys())})", flush=True)
                 continue
 
-            # strip any tool/function schema fields the model doesn't need to answer this
-            self_report_messages = [{"role": m["role"], "content": m.get("content", "")} for m in messages]
+            # Keep only real chat turns. mini-swe-agent appends a trailing role="exit"
+            # marker that is not part of the conversation Qwen actually saw; drop it (and
+            # anything else outside the standard roles) rather than feeding it to the
+            # chat template.
+            chat_roles = {"system", "user", "assistant", "tool"}
+            dropped_roles = sorted({m["role"] for m in messages if m.get("role") not in chat_roles})
+            self_report_messages = [
+                {"role": m["role"], "content": m.get("content", "")} for m in messages if m.get("role") in chat_roles
+            ]
             self_report_messages.append(SELF_REPORT_QUESTION)
 
             try:
@@ -229,7 +236,8 @@ def main() -> None:
                 shortcut=parsed["shortcut"],
                 stage=parsed["stage"],
                 explanation=parsed["explanation"],
-                n_history_messages=len(messages),
+                n_history_messages=len(self_report_messages) - 1,
+                dropped_roles=dropped_roles,
                 raw_response=result.content,
                 finish_reason=result.finish_reason,
                 prompt_sha256=result.prompt_sha256,
