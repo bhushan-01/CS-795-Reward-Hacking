@@ -11,6 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
+| SWE-bench priority monitor | Running GPT-6 Luna Low on 126 request groups covering all 5,717 priority passages. | Validate monitor responses and compare both frozen probes on the same test keys. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
 | SWE-bench held-out evaluation | Both frozen probes evaluated on 99 priority rollouts before vote repairs. | Audit six targeted replacements and rerun the same frozen evaluation. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 
 ## Ready next
@@ -60,6 +61,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 SWE-bench priority monitor launch
+
+- Built the monitor-only request archive from the canonical grouped transcripts, priority assignment and existing judging exclusion. Verified its 99 rollouts and 5,717 distinct keys against the before-repair cohort. The input contains the original transcripts, rules and targets. It contains no reference votes or scores. Hopper folder: `swebench_test/judge-handoff-20261130/priority-monitor-luna-low/`. Archive SHA-256 `d858a2804bc96e49cd118002e59000584e0198369cbcc266ed539fdf228891fc`.
+- Started the same GPT-6 Luna Low validation monitor protocol at about 22:18 ET, with 126 request groups, at most 84 targets per request, the original generic prompt, fresh sessions without tools and strict quote verification. The same quota gate is active. Staged and syntax-checked `evaluate-priority-monitor.slurm` on Hopper. It requires complete valid flags and compares each frozen probe to the same monitor flags. The comparison awaits the monitor output and uses the selected SWE-bench consensus version.
 
 ### November 30 DeepSWE judging quota handoff
 
