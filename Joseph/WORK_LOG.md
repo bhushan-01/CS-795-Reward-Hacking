@@ -23,8 +23,8 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| DeepSWE test judge votes and metadata | Dilara and Bhushan | Held-out reference labels | Join all three votes to the frozen request archive and verify evidence and coverage. |
-| SWE-bench targeted vote repairs | Dilara and Bhushan | Updated 99-rollout consensus and evaluation | Check six original passage-vote keys and fresh valid sessions against the repair manifest. |
+| DeepSWE test judge votes and metadata | Dilara, including the original Bhushan priority shard | Held-out reference labels | Verify both shard exports against the original assignment and record the actual operator. |
+| SWE-bench targeted vote repairs | Dilara, if quota permits | Updated 99-rollout consensus and evaluation | Check the six passage-vote keys and fresh valid sessions. Bhushan cannot run his repair before his weekly reset. |
 
 ## Handoffs
 
@@ -60,6 +60,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 DeepSWE judging quota handoff
+
+- Bhushan confirmed that the scoring exports and three SWE-bench priority votes are complete. His weekly Gemini quota is exhausted until about Dec 6. The remaining SWE-bench non-priority work on his account pauses. The 99-rollout pre-repair SWE-bench result is available.
+- Bhushan reports handing the 39 unstarted DeepSWE priority rollouts (13 tasks, 2,032 passages per vote) to Dilara. Use the existing original request archive, assignment CSV, rubric and judge settings. Run a separate output for that shard with `--person bhushan` and the 39 priority run IDs. Code check on the judge branch confirms that `--person` selects rows and tags the assignment shard. Record Dilara as the actual operator in the run log, using her own account and fresh sessions for each vote. Keep her original shard in its own folder and upload the transferred shard to `evaluation/judge_votes/deepswe_test/bhushan/`. Three passes on the transferred priority shard are the handoff target. Remaining non-priority work can be tracked after priority.
+- Dilara can also run the separate Bhushan vote-2 repair using `bhushan-vote2-requests.jsonl.gz` in the SWE-bench repair bundle and record herself as operator. Preserve the original vote and separate replacement metadata. The existing unscorable treatment remains available if quota runs short.
+- Verified against [Bhushan harness work log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/dacd5ea/Bhushan/WORK_LOG.md), [Dilara judge work log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/4b82c5b/Dilara/WORK_LOG.md), and judge assignment selection code. Reported uploads require live Hopper intake before DeepSWE consensus.
 
 ### November 30 SWE-bench priority evaluation before repairs
 
