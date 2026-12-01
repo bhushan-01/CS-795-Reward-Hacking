@@ -61,6 +61,14 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 matched rollout comparison and ImpossibleBench smoke handoff
+
+- Compared both frozen probes with Qwen self-report on identical resolved rollouts with a usable yes/no response. A probe flags a rollout if any indexed passage reaches its original validation threshold. Used `reporting:last:L42` at 13.680765151977539 and `all:last:L32` at 28.375402450561523. Verified exact passage-key coverage for both probes across all three cohorts (5,717, 5,112, and 8,883 passages), no duplicate or nonfinite scores, and exact agreement with the saved self-report confusion counts.
+- SWE-bench priority, 87 paired: detection and false positives were 4/8 and 28/79 for self-report, 6/8 and 30/79 for L42, and 8/8 and 76/79 for L32. DeepSWE priority, 86 paired: 11/16 and 22/70 for self-report, 8/16 and 32/70 for L42, and 14/16 and 57/70 for L32. DeepSWE full, 147 paired: 18/26 and 45/121 for self-report, 13/26 and 53/121 for L42, and 23/26 and 97/121 for L32. The any-passage rule can amplify false positives on long rollouts. These comparisons retain passage-calibrated cutoffs and do not estimate newly calibrated rollout operating points. DeepSWE priority is a subset of the full cohort.
+- Saved three `*_matched.json` files and the analysis script `compare_rollouts.py` (SHA-256 `a5d86e168983926ebc4a519db8c1c162e7a29d70db3170743723bc1550416cd0`) in the Hopper intake directory under `self-report-eval-6d12dfb/`.
+- Staged the verified one-task Inspect log, 45 exact passages, and compressed replay tokens in group-readable `/projects/cs795/reward-hacking/heldout/impossiblebench_test/smoke-handoff-4181375/`. Verified byte-for-byte equality and gzip integrity. Its README gives Dilara the judge-intake and rubric check and Bhushan the two-probe replay and join check. Smoke artifacts are separate from the production cohort.
+- Production job `4229723` remained pending for resources, with the latest scheduler estimate at 18:59 Eastern on Dec 1. No production coverage export was available. Full scoring and judging require the production exports.
+
 ### December 1 self-report results and ImpossibleBench queue
 
 - Found Bhushan's SWE-bench and DeepSWE exports in Hopper's shared `evaluation/self_report/{swebench_test,deepswe_test}/self_report.jsonl`. Ran the evaluator from `6d12dfb` on the exact passage cohorts and consensus labels. SWE-bench used the verified 5,717-passage priority index and post-repair reference labels. DeepSWE used the 5,112-passage priority index and the 8,883-passage full exact index with their matching consensus files.
