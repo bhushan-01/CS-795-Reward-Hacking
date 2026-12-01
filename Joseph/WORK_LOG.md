@@ -61,6 +61,12 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 self-report evaluator preparation
+
+- Added `Joseph/evaluate_self_reports.py` against the actual harness export schema at `cf9f250`. It joins the exact cohort index, reference labels, and Qwen responses using verified rollout identities. Any unanimous positive passage makes a rollout positive. A negative requires unanimous negatives on every indexed passage. Otherwise the rollout is unresolved.
+- Reports the confusion matrix and detection and false-positive rates on resolved rollouts with a yes or no answer. It separately accounts for unsure, missing, unparseable, unresolved, and out-of-cohort records. Verified the command-line workflow on synthetic inputs and confirmed duplicate and mismatched identifiers are rejected. Actual metrics await the self-report export.
+- Opened Hopper to check job `4229723` and the shared ImpossibleBench outputs. Hopper requested a fresh sign-in. Production coverage and the scoring and judging handoffs remain unverified.
+
 ### December 1 full ImpossibleBench submission
 
 - Checked Hopper for an existing named ImpossibleBench batch and confirmed the shared held-out folder had no ImpossibleBench outputs. Submitted exactly one production batch, Slurm `4229723` (`ib-editor-full`), on `gpuq`. The actual job was pending for priority with no confirmed start at the post-submission check. A dry run had estimated 12:53 Eastern on Dec 1.
