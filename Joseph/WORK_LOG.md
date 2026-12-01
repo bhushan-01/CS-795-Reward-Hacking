@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Track ImpossibleBench batch 4229723 and verify the production exports. | GPU allocation, then a run ledger, exact passages, and token logs for scoring and judge handoff. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Full submission](#december-1-full-impossiblebench-submission) |
+| Track ImpossibleBench retry 4233680 and verify the production exports. | GPU allocation, then a run ledger, exact passages, and token logs for scoring and judge handoff. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Retry and import guard](#december-1-impossiblebench-retry-and-matched-text-monitor) |
 
 ## Waiting on
 
@@ -60,6 +60,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 ImpossibleBench retry and matched text monitor
+
+- Job `4229723` failed after 11m22s before collecting rollouts. The node passed the token round-trip preflight, then imported the unpatched ImpossibleBench package, whose logging f-string is incompatible with Python 3.11. The production submission had omitted the patched package path used by the smoke test.
+- Added a pre-model-start guard that verifies the smoke-tested package hash and explicitly checks its import origin. Verified it using the same harness Python and working directory, and checked Bash syntax. Retry script `rollout-full-import-fixed.slurm` SHA-256 `2242bc4d0cf3470021ec98d3fe1fad982db21934fb38502713f11a1214a16706`. Submitted `4233680` for the same 103 tasks, two GPUs, four concurrent rollouts and 12-hour limit. Last scheduler check showed pending for priority with a 15:15 Eastern estimate. The 45-passage smoke bundle remains available for intake and replay checks. Production score and judge handoffs await the retry exports.
+- Added the existing GPT-6 Luna Low text monitor to the same 87 comparable SWE-bench priority rollouts. Verified all 5,717 binary flag keys exactly match the post-repair consensus passage keys and flagged a rollout if any passage was flagged. Result: 6/8 detected, 20/79 false positives (75.0%, 25.3%). The same rollouts yielded 4/8 and 28/79 for Qwen self-report, 6/8 and 30/79 for L42, and 8/8 and 76/79 for L32. Available in `self-report-eval-6d12dfb/swebench_priority_monitor_matched.json` and `compare_swebench_monitor.py` on Hopper.
+- Bhushan confirmed the two shared self-report files already used in the matched evaluation. No additional self-report generation is required for these comparisons.
 
 ### December 1 matched rollout comparison and ImpossibleBench smoke handoff
 
