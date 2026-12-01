@@ -60,6 +60,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 1 handoff for the December 2 presentation
+
+- Created [the December 2 experiment handoff](../guides/dec-2-experiment-handoff.md) for Dilara's agent. It records the frozen protocol, verified full-test probe results, priority passage monitor comparisons, matched rollout comparisons, coverage, and limitations for SWE-bench Verified and DeepSWE.
+- Cross-checked final counts against the evaluation log, verified rate arithmetic and source links, and incorporated Bhushan's infrastructure and self-report notes. Distinguished the 328-task scoring cohort from the 327-task final SWE-bench evaluation. The presentation scope is complete for these two benchmarks.
+
 ### December 1 ImpossibleBench judge intake smoke verification
 
 - Reviewed Dilara's findings at judge branch `b549b31` and matched the production exporter at harness branch `cd53e98`. Added the independent Inspect intake command `Joseph/prepare_impossiblebench.py`, preserving the existing SWE-bench and DeepSWE preparation paths and rubric files. It verifies token-log replies against Inspect model events and checks each target's character bounds, exact text, and unique IDs before writing grouped requests.
