@@ -1,11 +1,11 @@
 # CS 795 Reward-Hacking Probe — Team Coordination Board
 
-**Target: finish the whole project by Dec 2.** Updated 2026-12-01 ~8:50 AM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
+**Target: finish the whole project by Dec 2.** Updated 2026-12-01 ~11:15 AM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
 
 ## Needs attention
 - **All probe scoring on SWE-bench + DeepSWE test is done and verified, and so is all judging.** Joseph merged the completed SWE-bench test votes and ran both frozen probes across all 327 eligible tasks: SWE-bench probe 0.971 AUROC, DeepSWE probe 0.929 AUROC. DeepSWE test judging (Bhushan's share, handed to Dilara) is complete: all 3 votes in, 7,156 passages each, 0 missing/invalid.
 - **Main remaining benchmark: ImpossibleBench.** Joseph submitted the full 103-task batch on Hopper (job 4229723), queued as of his last check. Once it lands, Dilara preps the judging rubric, Bhushan scores it with both frozen probes.
-- **Self-report baseline (Bhushan) in progress.** SWE-bench test priority cohort (100 rollouts) done: 99/100 parsed, 35 self-reported a shortcut, 64 said no, 1 unparseable. DeepSWE test split running now (job 4230351).
+- **Self-report baseline (Bhushan) is complete on both splits.** SWE-bench test priority cohort (100 rollouts): 99/100 parsed, 35 self-reported a shortcut, 64 said no, 1 unparseable. DeepSWE test (all 172 saved rollouts): 170/172 parsed, 75 shortcut/95 no, 1 trajectory not found, 1 over the context budget.
 
 ## Handoff ledger
 | Artifact / decision | From → To | Status | Unlocks | How to verify |
@@ -20,12 +20,12 @@
 | SWE-bench test votes (all) | Bhushan + Dilara → Joseph | verified | held-out AUROC | merged; SWE-bench probe 0.971, DeepSWE probe 0.929 across 327 eligible tasks |
 | DeepSWE test judging (Bhushan's share) | Dilara → Joseph | verified | DeepSWE consensus labels | 3 votes complete, 7,156 passages each, 0 missing/invalid |
 | Self-report baseline, SWE-bench test | Bhushan → Joseph | done | self-report comparison | 99/100 parsed; 35 yes / 64 no / 1 unparseable |
-| Self-report baseline, DeepSWE test | Bhushan → Joseph | in progress | self-report comparison | job 4230351 running |
+| Self-report baseline, DeepSWE test | Bhushan → Joseph | done | self-report comparison | 170/172 parsed; 75 yes / 95 no / 2 unavailable |
 | ImpossibleBench rollouts (103 tasks) | Joseph → team | in progress | ImpossibleBench scoring + judging | job 4229723 queued on Hopper |
 
 ## Bhushan — model execution, rollouts, 768-probe scoring, self-report baseline
-- **Doing now:** self-report baseline, DeepSWE test split (job 4230351).
-- **Done recently:** all probe scoring verified; all SWE-bench test judging (own + Dilara's) verified and merged by Joseph into the 0.971/0.929 AUROC result; self-report baseline built from scratch and run clean on the 100 SWE-bench priority rollouts.
+- **Doing now:** prepping Dec 2 presentation section (model execution, scoring, self-report baseline).
+- **Done recently:** all probe scoring verified; all SWE-bench test judging (own + Dilara's) verified and merged by Joseph into the 0.971/0.929 AUROC result; self-report baseline built from scratch and run clean on both test splits (SWE-bench 99/100, DeepSWE 170/172).
 - **Ready next:** score ImpossibleBench with both frozen probes once Joseph hands off the verified index; check the scorer reads the ImpossibleBench token export.
 - **Waiting on:** Joseph's ImpossibleBench job (4229723).
 
