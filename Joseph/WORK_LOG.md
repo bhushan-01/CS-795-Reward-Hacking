@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. The full batch was pending submission at the last check. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
+| Prepare the full ImpossibleBench batch from the verified isolated runner and frozen 103-task manifest. | A batch plan that preserves containment and exports scores, transcripts, and token-aligned passages for evaluation. Dec 1 check found a completed one-task retry and no full job or outputs in the checked locations. | Joseph for evaluation; Dilara and Bhushan for downstream handoffs | [Verified one-task run](#november-30-full-validation-consensus-and-swe-bench-freeze) |
 
 ## Waiting on
 
@@ -60,6 +60,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 1 ImpossibleBench status check
+
+- Checked the three team users in Hopper Slurm for ImpossibleBench-related names since Nov 29 and searched the shared rollout, held-out, and evaluation directories to depth four. The latest matching run was the verified one-task retry `4181375` (completed in 16m45s). No matching active job or shared batch outputs were visible. Generic job names and unshared scratch paths were outside this check.
+- The single verified task exported its benchmark score and 45 exactly aligned passages. The frozen 103-task evaluation-only manifest is available. Batch collection, frozen-probe scoring, and reference judging remain ahead. A production run should be planned with its GPU time and judging coverage in mind. The test results from the other benchmarks can be reported on their own.
 
 ### December 1 repaired SWE-bench and DeepSWE held-out results
 
