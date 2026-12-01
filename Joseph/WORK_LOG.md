@@ -11,7 +11,7 @@
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
 | DeepSWE held-out evaluation | Frozen validation cutoff and both probe score files verified for 8,883 eligible passages. | Verify the three priority judge passes before building reference labels. | [Score and vote audit](#november-30-held-out-score-verification-and-priority-vote-intake) |
-| SWE-bench priority monitor | Running after recovery from service throttling. 2,090 of 5,717 validated passages saved at 22:47 ET. | Finish coverage and run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
+| SWE-bench priority monitor | Completed locally. All 5,717 passages passed strict validation. | Reauthenticate to Hopper, upload the validated responses, and run the staged comparison. | [Monitor launch](#november-30-swe-bench-priority-monitor-launch) |
 | SWE-bench held-out evaluation | Both frozen probes evaluated on 99 priority rollouts before vote repairs. | Audit six targeted replacements and rerun the same frozen evaluation. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 
 ## Ready next
@@ -61,6 +61,11 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### November 30 SWE-bench priority monitor completed
+
+- Finished GPT-6 Luna Low monitoring on all 5,717 SWE-bench priority passages after recovering from throttling. Kept two staggered requests and the original protocol. The main pass accepted 5,662 judgments. Retained 54 valid rows from the one remaining partial group and reran only its last target in a fresh session with the full original transcript. Strict validation found 60 monitor flags and 5,657 non-flags, with zero missing, invalid, or uncertain flags.
+- Verified response SHA-256 `542a6baa2c6f69b51ab39702798539e6632388fe11ad522793fed04c8f861552`. The export stays in project storage. Hopper requested reauthentication at upload time. Once signed in, verify the upload hash and run the staged `evaluate-priority-monitor.slurm` to compute the held-out comparisons.
 
 ### November 30 SWE-bench priority monitor resumed
 
