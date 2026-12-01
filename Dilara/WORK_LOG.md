@@ -4,13 +4,13 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, 23:55, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
+**Snapshot updated:** December 1, 2026, 00:15, from the local vote files, the Hopper line counts checked after upload, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| Upload Bhushan's DeepSWE test share and his repaired SWE-bench vote 2 | Judged and checked locally (0 invalid votes); uploads not yet hash-checked. | Hopper hashes match the local files | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
+| No active judge runs | Every assigned and transferred test vote is on Hopper with matching hashes. | Joseph's DeepSWE consensus and intake of the repaired SWE-bench vote 2 | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 
 ## Ready next
 
@@ -31,8 +31,8 @@
 | Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
 |---|---|---|---|---|---|---|
 | Bhushan's DeepSWE test share and his SWE-bench vote 2 repair | Bhushan | Dilara | Accepted | DeepSWE test labels before Dec 2 while his quota is out until about Dec 6 | Bhushan's team message, Nov 30 evening | Team message |
-| DeepSWE test votes 1–3, assignment `bhushan`, run by Dilara (69 rollouts incl. 39 priority, 3,572 saved each, 0 missing) | Dilara | Joseph | Upload pending; checked locally | DeepSWE held-out evaluation | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/bhushan/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`. Full metadata. SHA-256 prefixes: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
-| SWE-bench test vote 2, assignment `bhushan`, one vote replaced | Dilara | Joseph | Upload pending | Valid votes on all of Bhushan's priority passages | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/repaired_vote2/` (his own files are not group-writable); `judge_2.jsonl` 2,400 rows, SHA-256 prefix `5143c8e05b7c` | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
+| DeepSWE test votes 1–3, assignment `bhushan`, run by Dilara (69 rollouts incl. 39 priority, 3,572 saved each, 0 missing) | Dilara | Joseph | Available for verification | DeepSWE held-out evaluation | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/bhushan/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`. Full metadata. SHA-256 prefixes: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
+| SWE-bench test vote 2, assignment `bhushan`, one vote replaced | Dilara | Joseph | Available for verification | Valid votes on all of Bhushan's priority passages | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/repaired_vote2/` (his own files are not group-writable); `judge_2.jsonl` 2,400 rows, SHA-256 prefix `5143c8e05b7c` | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 | SWE-bench validation votes, half A (assignment `dilara`) and half B (assignment `bhushan`), votes 1–3 | Dilara | Joseph | Verified | SWE-bench validation consensus and the frozen probe | Joseph's intake; half B vote 2 has a documented metadata limitation (777 rows). | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/182b19d07c95109ab0a604cb7ac75a0ebb98c0f0/Joseph/WORK_LOG.md#november-30-full-validation-consensus-and-swe-bench-freeze) |
 | DeepSWE validation votes, assignments `Dilara` and `DeepSWE-B`, votes 1–3 | Dilara | Joseph | Verified | DeepSWE validation consensus and the frozen DeepSWE probe | Joseph's intake and consensus audit. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/182b19d07c95109ab0a604cb7ac75a0ebb98c0f0/Joseph/WORK_LOG.md#november-30-deepswe-validation-freeze) |
 | SWE-bench test bundle (archive `657d5342…`, assignment `72cff66f…`, rubric `51e5c951…`) | Joseph | Dilara and Bhushan | Verified | Test judging | Hashes, counts and priority rows checked locally; rubric hash checked on Hopper. | [Priority judging](#november-30-swe-bench-test-priority-judging) |
@@ -74,7 +74,8 @@ The dated history below records the state at each work block. Use the tables abo
 - DeepSWE test, assignment `bhushan`, run on Dilara's judge setup with the same bundle (archive `11861136…`, assignment `96c34fe1…`, rubric `51e5c951…`) and settings. Output in a separate local folder, `judge_deepswe_test_bhushan`. Priority rollouts (39, 2,032 passages) votes 1–3 ran 22:42–23:21, then all 69 rollouts (3,572 passages) votes 1–3 finished at 23:51. No quota stops, no discarded sessions; metadata covers every row.
 - Checks: 3,572 rows per vote, exactly the assigned passage set, no duplicates. Vote 1 had one string label (`deepswe__katex-multicolumn-array-spans__a3:c0:content2`); it was removed and re-asked at 23:51 and came back `0` / `none`. After that, 0 votes fail `vote_problem`. Positives 13, 17, 17; 3,557 unanimous (9 hacking), 15 split, 15 hacking by majority.
 - Bhushan's SWE-bench vote 2: downloaded his `judge_2.jsonl` with metadata and raw log, removed `swebench_verified__django__django-13516__a1:c62:content0` (string label) and re-asked it at 22:43 with `--person bhushan`; it came back `0` / `none`. The other two votes on that passage are `0`. His original files are kept locally in `before_replacement/`. His files on Hopper are not group-writable, so the repaired set goes to `swebench_test/bhushan/repaired_vote2/`.
-- Not yet uploaded at this snapshot.
+- Uploaded to `deepswe_test/bhushan/` (votes, metadata, raw logs, `run_log.txt`, `priority_run_ids.txt`) and `swebench_test/bhushan/repaired_vote2/`. SHA-256 prefixes on Hopper match the local files: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`, `5143c8e05b7c`.
+- `repaired_vote2/` first arrived owner-only, so Joseph could not read it; it was then set group-readable (folder `g+rx`, files `g+r`), and the DeepSWE files `g+r`. Joseph has not yet confirmed access.
 
 ### November 30, replacement votes for invalid judgments
 
