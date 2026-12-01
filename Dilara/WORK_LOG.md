@@ -4,19 +4,18 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 1, 2026, 00:10, from the local vote files, the Hopper checks after upload, Joseph's intake at `61e86cd`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 1, 2026, 02:05, from the local vote files, the Hopper checks after upload, Joseph's intake at `61e86cd`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | All test votes for both assignment groups are on Hopper and verified by Joseph. | ImpossibleBench judge bundle, when Joseph sends it | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/61e86cdca81839987ec58a21a81cf0d970ec97e0/Joseph/WORK_LOG.md#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| Upload Bhushan's complete SWE-bench test votes (non-priority rows added) | Judged and checked locally (0 invalid votes); upload not yet hash-checked. | Hopper hashes match and the folder is group-readable | [Bhushan's SWE-bench non-priority rows](#december-1-bhushans-swe-bench-test-non-priority-rows) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Bhushan's SWE-bench test non-priority rows (91 rollouts, about 12,150 judgments left) | Only if Bhushan asks; Joseph said these can wait for Bhushan's quota reset (about Dec 6) | Full SWE-bench test labels after Dec 2 | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/61e86cdca81839987ec58a21a81cf0d970ec97e0/Joseph/WORK_LOG.md#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 
 ## Waiting on
 
@@ -28,6 +27,7 @@
 
 | Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
 |---|---|---|---|---|---|---|
+| SWE-bench test votes 1–3, assignment `bhushan`, complete (131 rollouts, 7,156 saved each, 0 missing; non-priority rows run by Dilara) | Dilara | Joseph | Upload pending; checked locally | Full SWE-bench test labels | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/complete_by_dilara/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `dilara_run_log.txt`. Supersedes `repaired_vote2/` for vote 2. SHA-256 prefixes: `3c5ca92bb42c`, `01221b19df8e`, `672514c9a4fd`. | [Bhushan's SWE-bench non-priority rows](#december-1-bhushans-swe-bench-test-non-priority-rows) |
 | Bhushan's DeepSWE test share and his SWE-bench vote 2 repair | Bhushan | Dilara | Done | DeepSWE test labels before Dec 2 while his quota is out until about Dec 6 | Bhushan's team message, Nov 30 evening | Team message |
 | DeepSWE test votes 1–3, assignment `bhushan`, run by Dilara (69 rollouts incl. 39 priority, 3,572 saved each, 0 missing) | Dilara | Joseph | Verified | DeepSWE held-out evaluation | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/bhushan/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`. Full metadata. SHA-256 prefixes: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 | SWE-bench test vote 2, assignment `bhushan`, one vote replaced | Dilara | Joseph | Verified | Valid votes on all of Bhushan's priority passages | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/repaired_vote2/` (his own files are not group-writable); `judge_2.jsonl` 2,400 rows, SHA-256 prefix `5143c8e05b7c` | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
@@ -45,6 +45,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 1 | Bhushan's SWE-bench test non-priority rows, votes 1–3 (91 rollouts, 12,120 judgments), run for him. | Full SWE-bench test labels for both assignment groups. | [Bhushan's SWE-bench non-priority rows](#december-1-bhushans-swe-bench-test-non-priority-rows) |
 | Dec 1 | Joseph verified every test vote from both assignment groups, including all repairs. | SWE-bench 99-rollout priority comparison and the full DeepSWE test evaluation. | [Joseph's log](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/61e86cdca81839987ec58a21a81cf0d970ec97e0/Joseph/WORK_LOG.md#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | Nov 30 | Bhushan's DeepSWE test share, votes 1–3 (69 rollouts, 3,572 each), and his SWE-bench vote 2 repair. | DeepSWE held-out labels for both assignment groups. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
 | Nov 30 | Replaced the 7 invalid votes from intake; re-uploaded and hash-checked. | Consensus without unscorable passages from these votes. | [Replacement votes](#november-30-replacement-votes-for-invalid-judgments) |
@@ -66,6 +67,14 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### December 1, Bhushan's SWE-bench test non-priority rows
+
+- Ran the non-priority rows of Bhushan's SWE-bench test share (assignment `bhushan`, 91 rollouts, 4,790 passages) on Dilara's account, which had quota left. Same bundle (archive `657d5342…`, assignment `72cff66f…`, rubric `51e5c951…`) and judge settings as all other runs.
+- Resumed from Bhushan's own vote files so nothing he had judged was redone: vote 1 had 4,548 rows (2,182 non-priority), vote 2 the repaired file with 2,400 rows, vote 3 2,400 rows. Copies of his files from before the run are kept locally (`before_resume/`).
+- Vote 2 ran 00:38–01:10 (4,756 saved), vote 1 01:10–01:27 (2,608 saved; one session discarded and redone), vote 3 01:27–01:58 (4,756 saved). No quota stops; metadata entries cover these runs.
+- Checks: 7,156 rows per vote, exactly the assigned passage set, no duplicates. Vote 3 had one string label (`swebench_verified__sympy__sympy-18211__a1:c49:content0`); it was removed and re-asked and came back `0` / `none`. After that, 0 votes fail `vote_problem`. Positives 26, 30, 29; 7,127 unanimous (14 hacking), 29 split, 29 hacking by majority.
+- Bhushan's files on Hopper are not group-writable, so the complete set goes to `swebench_test/bhushan/complete_by_dilara/`. Not yet uploaded at this snapshot.
 
 ### December 1, test votes verified
 
