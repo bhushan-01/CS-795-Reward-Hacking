@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** November 30, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 3, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Track ImpossibleBench retry 4233680 and verify the production exports. | GPU allocation, then a run ledger, exact passages, and token logs for scoring and judge handoff. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Retry and import guard](#december-1-impossiblebench-retry-and-matched-text-monitor) |
+| Recover the saved ImpossibleBench rollouts and complete the missing tasks. | Export and audit the 63 saved scored samples. Diagnose the tokenizer import error before retrying the 40 outstanding tasks. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Hopper status check](#december-3-impossiblebench-production-status) |
 
 ## Waiting on
 
@@ -59,6 +59,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 3 ImpossibleBench production status
+
+- Checked Slurm accounting and shared production storage. Run `4233680` reached its 12-hour limit at 04:16 ET on December 2. Dependent replay audit `4235689` was cancelled before starting.
+- Read the interrupted Inspect archive under `heldout/impossiblebench_test/impossiblebench/logs/`. It contains 66 of the 103 intended samples. Of those, 63 have benchmark scores and no sample error. All 63 contain embedded Qwen output-token IDs, spanning 1,445 model calls. Three samples failed with a Transformers `AutoTokenizer` import error (`lcbhard_0`, `lcbhard_2`, and `lcbhard_3`). The remaining 37 samples are absent from the archive.
+- The production run ledger, exact passage index, standalone replay logs, and replay-audit JSON were absent. Next, export and validate the saved samples, then retry only the 40 failed or absent tasks after checking the import error. Production scoring and judging await audited exports.
 
 ### December 1 handoff for the December 2 presentation
 
