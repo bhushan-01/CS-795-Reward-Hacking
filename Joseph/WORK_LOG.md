@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Recover the saved ImpossibleBench rollouts and complete the missing tasks. | Export and audit the 63 saved scored samples. Diagnose the tokenizer import error before retrying the 40 outstanding tasks. | Joseph for evaluation, Dilara and Bhushan for downstream handoffs | [Hopper status check](#december-3-impossiblebench-production-status) |
+| Finish the 40 outstanding ImpossibleBench tasks. | Diagnose the tokenizer import error and use the verified retry task list. The recovered 63-rollout batch is staged for scoring and judge intake. | Joseph for retry coordination, Bhushan for scoring, Dilara for judging | [Recovered production batch](#december-3-impossiblebench-recovered-batch) |
 
 ## Waiting on
 
@@ -59,6 +59,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 3 ImpossibleBench recovered batch
+
+- Reused the existing exporter on the interrupted production archive for job `4233680`. Wrote a separate group-readable Hopper directory at `/projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/`.
+- Verified all 2,302 passages have exact token alignment, unique passage keys and valid replay bounds. The exact index and rebuilt judge intake each cover the same 63 scored rollouts. Verified 63 complete judge transcripts, a one-to-one match across all 2,302 passage keys, and gzip integrity. The ledger preserves all 103 planned tasks, including 37 missing tasks and three sample errors.
+- Bhushan can use `passages_exact.jsonl` (SHA-256 prefix `956b889f5912`) and `token_records/` to score the two frozen probes. Dilara can use `grouped_requests.jsonl.gz` (prefix `b3230259407f`) for intake with the agreed ImpossibleBench rubric. Verification files are `coverage.json` and `replay-audit.json` (audit prefix `19867210bf5e`).
+- Verified `retry_task_ids.txt` contains exactly 40 unique outstanding task IDs (prefix `819e8c84b811`). The tokenizer import error still needs diagnosis before retrying. No new rollout, scoring or judge runs were submitted in this work block.
 
 ### December 3 ImpossibleBench production status
 
