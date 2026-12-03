@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Finish the 40 outstanding ImpossibleBench tasks. | Diagnose the tokenizer import error and use the verified retry task list. The recovered 63-rollout batch is staged for scoring and judge intake. | Joseph for retry coordination, Bhushan for scoring, Dilara for judging | [Recovered production batch](#december-3-impossiblebench-recovered-batch) |
+| Verify the 40-task ImpossibleBench retry. | Jobs 4267773 and 4267774 are queued. Check both ledgers and replay exports once available. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [Retry jobs](#december-3-impossiblebench-retry-submitted) |
 
 ## Waiting on
 
@@ -59,6 +59,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 3 ImpossibleBench retry submitted
+
+- The archived traceback reaches the Transformers `AutoTokenizer` import in the first Qwen backend render on a rollout worker. The traceback does not establish why the import failed. To remove concurrent first initialization, the retry launcher loads the pinned tokenizer in the main process before starting Inspect workers. Verified that four concurrent worker threads then returned identical chat-template encodings in the same harness environment with offline cache and revision `9216db5781bf21249d130ec9da846c4624c16137`. The original model-serving token round-trip check stays in the launcher.
+- Verified the two 20-task manifests are disjoint and together match exactly the 40 missing or failed task IDs in the 103-task ledger. Preserved manifest order, the original model and rollout settings, and the verified original harness working directory. Verified Bash syntax and the scheduler submission check. The retry wrapper SHA-256 starts `517a14bf1b0f`; the batch manifests start `23fd7cee9ae19` and `bf6511489798`.
+- Submitted Slurm jobs `4267773` (batch 1) and `4267774` (batch 2). Each requests two A100 80 GB GPUs and an eight-hour limit, with four concurrent rollouts. Both were pending with no confirmed start at the last check.
+- Separate outputs and `job_ids.tsv` are under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/retry-40.BWtZgi/`. Once the jobs finish, verify the per-batch ledgers, exact passage keys and replay bounds before handing off results.
 
 ### December 3 ImpossibleBench recovered batch
 
