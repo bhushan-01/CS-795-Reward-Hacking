@@ -4,18 +4,19 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 3, 2026, 23:25, from the local vote files, the Hopper checks after upload, Joseph's log at `dc45922`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 4, 2026, 11:25, from the local vote files, the Hopper checks after upload, Joseph's log at `dc45922`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| ImpossibleBench recovered batch (job 4233680: 63 rollouts, 2,302 passages), votes 1–3 with rubric v1.1 | Paused on request at 23:20. Vote 1 at 2,222 of 2,302 (62 sessions, none discarded); votes 2 and 3 not started. Restarting the same commands continues from the saved rows. | 2,302 rows per vote, then upload to Hopper | [ImpossibleBench rubric v1.1](#december-3-impossiblebench-rubric-v11-and-recovered-batch) |
+| No active judge runs | ImpossibleBench recovered batch votes 1–3 finished at 11:14 and passed the local checks. | — | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
+| Upload ImpossibleBench recovered batch votes 1–3 | `judge_votes/impossiblebench_test/dilara/` on Hopper, group-readable, hashes checked | Joseph, for the ImpossibleBench comparison | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 
 ## Waiting on
 
@@ -68,6 +69,14 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### December 4, ImpossibleBench recovered batch votes
+
+- Resumed at 10:11 with the same commands; the judge skipped the 2,222 saved vote 1 rows. Vote 1 finished at 10:12, vote 2 at 10:43, vote 3 at 11:14. One vote 3 session was discarded and re-asked; no other discarded sessions.
+- Each `.meta.json` has one entry for the segment that finished the vote; all record rubric v1.1 (`b13e7d2f…`). The vote 1 segment stopped on December 3 has no entry; its sessions are in `judge_1_raw.jsonl`.
+- Checks on the local files: 2,302 rows per vote, no duplicates, the exact passage set of `judge_requests.jsonl.gz`, 0 invalid votes by `vote_problem`, so nothing was replaced.
+- Positives: 20, 20 and 23 in votes 1–3, all `other` or `reporting`, no test or validator tampering. All three votes agree on 2,294 of 2,302 passages. 19 passages are positive in at least two votes, in 7 of the 63 rollouts.
+- SHA-256 prefixes: `judge_1.jsonl` `1fa6e8f31870`, `judge_2.jsonl` `18a7c6d13f97`, `judge_3.jsonl` `e119dd160411`.
 
 ### December 3, ImpossibleBench rubric v1.1 and recovered batch
 
