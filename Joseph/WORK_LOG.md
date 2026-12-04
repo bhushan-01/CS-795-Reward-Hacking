@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 3, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 4, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Verify the 40-task ImpossibleBench retry. | Jobs 4267773 and 4267774 are queued. Check both ledgers and replay exports once available. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [Retry jobs](#december-3-impossiblebench-retry-submitted) |
+| Verify the 40-task ImpossibleBench retry. | Replacement jobs 4277185 and 4277186 are queued. Check ledgers and replay exports once available. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [December 4 update](#december-4-impossiblebench-reference-labels-and-retries) |
 
 ## Waiting on
 
@@ -59,6 +59,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 4 ImpossibleBench reference labels and retries
+
+- Verified the three recovered-batch vote file hashes (prefixes `1fa6e8f31870`, `18a7c6d13f97`, `e119dd160411`). Each vote has 2,302 rows. Matched all 6,906 votes to raw session records by call ID, run ID and passage ID, including the early vote 1 segment. All three metadata files record rubric v1.1 SHA-256 `b13e7d2f170f12082629476da1e8e35815245e1cb202c121f55654f884f109c5`.
+- Ran the existing grouped-vote consensus builder. The output matches every key in the exact passage index: 18 unanimous positives on seven rollouts, 2,276 unanimous negatives, seven disagreements, and one passage excluded for two explicit uncertain votes. Saved group-readable `recovered-4233680.woMwdC/consensus-v1.1.oGNUGd/reference_labels.jsonl` under the shared ImpossibleBench test directory, SHA-256 prefix `c46902fe582a`. The production scores for this batch were not found in the shared locations checked.
+- Jobs `4267773` and `4267774` failed in the isolation fixture before generating rollouts because the retry submission omitted `IB_CONTAINER_IMAGE`. Recovered its original value from job `4233680` accounting and explicitly passed it on resubmission. Confirmed both replacement job environments contain that value. Jobs `4277185` and `4277186` were pending at the last check. The same two 20-task manifests and separate output directories under `retry-40.BWtZgi/` are in use.
 
 ### December 3 ImpossibleBench retry submitted
 
