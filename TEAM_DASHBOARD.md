@@ -1,11 +1,12 @@
 # CS 795 Reward-Hacking Probe — Team Coordination Board
 
-**Target: finish the whole project by Dec 2.** Updated 2026-12-01 ~12:20 PM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
+**Target: ImpossibleBench finish by Dec 9 (per team chat).** Updated 2026-12-04 ~00:55 AM ET. Built from the team work logs. Status words: `verified` · `available to verify` · `in progress` · `blocked` · `not started`.
 
 ## Needs attention
-- **All probe scoring on SWE-bench + DeepSWE test is done and verified, and so is all judging.** Joseph merged the completed SWE-bench test votes and ran both frozen probes across all 327 eligible tasks: SWE-bench probe 0.971 AUROC, DeepSWE probe 0.929 AUROC. DeepSWE test judging (Bhushan's share, handed to Dilara) is complete: all 3 votes in, 7,156 passages each, 0 missing/invalid.
-- **Self-report baseline (Bhushan) is complete on both splits**, and Joseph has already used it in his probe/monitor comparison on the 87-rollout priority cohort (text monitor 6/8, reporting probe 6/8, self-report 4/8, each catching positives at varying false-positive rates).
-- **Main remaining benchmark: ImpossibleBench.** First production rollout attempt failed (unpatched package), Joseph verified the fix and resubmitted all 103 tasks (job 4233680), ETA ~9 PM tonight. Bhushan's one-task smoke test of the scoring side is done and clean (45 passages × 768 probes exact, both frozen probes present), so the scoring pipeline is confirmed ready for when the production run lands. Dilara is prepping the judging rubric off the same one-task bundle.
+- **All probe scoring and judging on SWE-bench + DeepSWE test is done and verified.** Joseph merged the completed SWE-bench test votes and ran both frozen probes across all 327 eligible tasks: SWE-bench probe 0.971 AUROC, DeepSWE probe 0.929 AUROC. Rollout-level comparison on the 87-rollout priority cohort: text monitor 6/8, reporting probe 6/8, self-report 4/8.
+- **ImpossibleBench, recovered batch: ready to score and judge, in progress.** Job 4233680 (103 tasks) timed out; Joseph recovered 63 of the 103 rollouts and verified 2,302 passages, bundle at `heldout/impossiblebench_test/recovered-4233680.woMwdC/` (group-readable). Dilara finalized judging rubric v1.1 (SHA-256 `b13e7d2f...4109c5`, only the ImpossibleBench section changed from v1; smoke check 45/45 valid, 44/45 labels match v1) and started judge votes 1-3 on the recovered batch (~01:00 AM ET finish expected). Bhushan has not yet started scoring the recovered batch.
+- **ImpossibleBench, remaining 40 tasks: blocked.** Joseph is checking a tokenizer error before retrying.
+- **Presentation status unclear.** The project's original target was Dec 2; team chat on Dec 3 talks about finishing ImpossibleBench by Dec 9, suggesting the live presentation already happened and this ImpossibleBench work is now for the final written report. Needs confirming with the team.
 
 ## Handoff ledger
 | Artifact / decision | From → To | Status | Unlocks | How to verify |
@@ -21,24 +22,27 @@
 | DeepSWE test judging (Bhushan's share) | Dilara → Joseph | verified | DeepSWE consensus labels | 3 votes complete, 7,156 passages each, 0 missing/invalid |
 | Self-report baseline, SWE-bench test | Bhushan → Joseph | done | self-report comparison | 99/100 parsed; 35 yes / 64 no / 1 unparseable |
 | Self-report baseline, DeepSWE test | Bhushan → Joseph | done | self-report comparison | 170/172 parsed; 75 yes / 95 no / 2 unavailable |
-| ImpossibleBench rollouts (103 tasks, production retry) | Joseph → team | in progress | ImpossibleBench scoring + judging | job 4233680, ETA ~9 PM tonight |
+| ImpossibleBench rollouts (103 tasks, production retry, job 4233680) | Joseph → team | partial: 63/103 recovered, 40 blocked | ImpossibleBench scoring + judging | 2,302 passages verified; retry pending on a tokenizer-error fix |
 | ImpossibleBench one-task smoke test (scoring) | Joseph → Bhushan | done, clean | confidence in production scoring | 45 × 768 = 34,560 rows exact, both frozen probes 45/45 |
+| ImpossibleBench judging rubric v1.1 | Dilara → Joseph, Bhushan | done | consistent ImpossibleBench judging | SHA-256 b13e7d2f...4109c5; smoke check 45/45 valid, 44/45 match v1 |
+| ImpossibleBench recovered-batch judge votes (63 rollouts, 2,302 passages) | Dilara → Joseph | in progress | recovered-batch labels | votes 1-3 running, ETA ~01:00 AM ET Dec 4 |
+| ImpossibleBench recovered-batch scoring (frozen probes) | Joseph → Bhushan | not started | ImpossibleBench recovered-batch result | command ready, see Bhushan's work log |
 
 ## Bhushan — model execution, rollouts, 768-probe scoring, self-report baseline
-- **Doing now:** prepping Dec 2 presentation section (model execution, scoring, self-report baseline).
+- **Doing now:** about to score the ImpossibleBench recovered batch (63 rollouts, 2,302 passages) with both frozen probes.
 - **Done recently:** all probe scoring verified; all SWE-bench test judging (own + Dilara's) verified and merged by Joseph into the 0.971/0.929 AUROC result; self-report baseline complete on both test splits; ImpossibleBench scoring smoke test confirmed clean on Joseph's one-task bundle.
-- **Ready next:** score the real ImpossibleBench production index with both frozen probes once job 4233680 finishes.
-- **Waiting on:** Joseph's ImpossibleBench production job (4233680, ETA ~9 PM).
+- **Ready next:** score the remaining 40 ImpossibleBench tasks once Joseph's retry lands.
+- **Waiting on:** nothing for the recovered batch; Joseph's retry for the other 40 tasks.
 
 ## Dilara — reference judge, DeepSWE rollouts, test judging + Bhushan's DeepSWE share
-- **Done recently:** all SWE-bench test passes and Bhushan's full DeepSWE test share (resumed from his own vote files, nothing redone) uploaded and verified by Joseph.
-- **Ready next:** prep the ImpossibleBench judging rubric off the one-task bundle; decide judging coverage once the production bundle lands.
-- **Waiting on:** Joseph's ImpossibleBench production bundle (job 4233680).
+- **Done recently:** all SWE-bench test passes and Bhushan's full DeepSWE test share (resumed from his own vote files, nothing redone) uploaded and verified by Joseph; finalized ImpossibleBench rubric v1.1 and ran the smoke check against v1.
+- **Doing now:** running judge votes 1-3 on the ImpossibleBench recovered batch (63 rollouts, 2,302 passages), ETA ~01:00 AM ET.
+- **Waiting on:** Joseph's retry bundle for the remaining 40 ImpossibleBench tasks.
 
 ## Joseph — methods, monitor, labels, probe freeze, metrics
-- **Done recently:** froze both probes; merged all SWE-bench + DeepSWE test votes; ran both frozen probes across all 327 eligible tasks (0.971 / 0.929 AUROC); ran the text monitor + reporting probe + self-report comparison on the 87-rollout priority cohort; fixed and resubmitted the full ImpossibleBench batch (job 4233680) after the first attempt failed on an unpatched package.
-- **Ready next:** verify the ImpossibleBench production job once it finishes; hand Dilara the judge bundle and Bhushan the final passage index + token paths.
-- **Waiting on:** Hopper queue for job 4233680, ETA ~9 PM tonight.
+- **Done recently:** froze both probes; merged all SWE-bench + DeepSWE test votes; ran both frozen probes across all 327 eligible tasks (0.971 / 0.929 AUROC); ran the text monitor + reporting probe + self-report comparison on the 87-rollout priority cohort; recovered 63/103 ImpossibleBench rollouts from the timed-out job 4233680 and verified 2,302 passages.
+- **Doing now:** checking a tokenizer error before retrying the remaining 40 ImpossibleBench tasks.
+- **Waiting on:** nothing blocking; working the tokenizer-error fix.
 
 ## Sources and gaps
-Built from the team work logs and Joseph's Dec 1 team-chat updates (with links to his work log).
+Built from the team work logs and the team chat through Dec 3 (ImpossibleBench recovered-batch update, rubric v1.1 confirmation). Whether the Dec 2 presentation has already happened is not confirmed in the chat and should be checked with the team.

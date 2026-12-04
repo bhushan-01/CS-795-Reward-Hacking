@@ -1,17 +1,28 @@
 # Bhushan — CS 795 Reward-Hacking Work Log
-_Branch: harness · this file feeds the team dashboard · updated 2026-12-01 ~12:20 PM ET_
+_Branch: harness · this file feeds the team dashboard · updated 2026-12-04 ~00:50 AM ET_
 
 ## Doing now
-- **ImpossibleBench one-task smoke test (score side): done and clean.** See below. Waiting on Joseph's full production retry (job 4233680, ~103 tasks, ETA ~9 PM tonight per his update) to do the real scoring.
+- **ImpossibleBench recovered batch: ready to score, not started yet.** Joseph recovered 63 of the 103 production rollouts from the timed-out job 4233680 and verified 2,302 passages. Bundle: `heldout/impossiblebench_test/recovered-4233680.woMwdC/` (group-readable). Command to run is below.
 - **Self-report baseline is complete on both splits**, already consumed by Joseph in his probe/monitor comparison.
 - **Gemini quota:** still 0% on my account until ~Dec 6. Not on the critical path.
 
 ## Ready next
-- Score the real ImpossibleBench production index with both frozen probes once job 4233680 finishes and Joseph hands off the verified bundle.
-- Prep my Dec 2 presentation section (model execution, 768-probe scoring, self-report baseline) and the matching report section. Not started.
+- Score the recovered ImpossibleBench batch (63 rollouts, 2,302 passages) with both frozen probes:
+  ```bash
+  cd ~/cs-795-reward-hacking/harness   # adjust to your actual clone path
+  git pull
+  sbatch slurm/score_passages.slurm \
+    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/passages_exact.jsonl \
+    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/token_records \
+    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/probe_scores_recovered.jsonl
+  ```
+  Expect 2,302 × 768 = 1,767,936 rows if it comes out clean. This reuses the same `score_passages.slurm` job validated on the one-task smoke test — no new code needed.
+- Once Joseph's retry for the remaining 40 tasks lands, score that batch the same way against its own passages/token_records.
+- Prep my presentation section (model execution, 768-probe scoring, self-report baseline) and the matching report section. Status of the Dec 2 presentation itself: unconfirmed as of this update — check with the team whether it already happened or was pushed back (team chat mentioned finishing ImpossibleBench by Dec 9).
 
 ## Waiting on
-- Joseph's ImpossibleBench production retry (job 4233680), estimated ready ~9 PM tonight.
+- Nothing blocking the recovered-batch scoring — it can start now.
+- Joseph's retry for the remaining 40 ImpossibleBench tasks (tokenizer error being checked).
 - My Gemini weekly quota reset (~Dec 6), not currently blocking anything.
 
 ## Handoffs
