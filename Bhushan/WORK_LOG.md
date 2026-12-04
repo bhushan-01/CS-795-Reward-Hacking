@@ -1,27 +1,30 @@
 # Bhushan — CS 795 Reward-Hacking Work Log
-_Branch: harness · this file feeds the team dashboard · updated 2026-12-04 ~00:50 AM ET_
+_Branch: harness · this file feeds the team dashboard · updated 2026-12-04 ~10:15 AM ET_
 
 ## Doing now
-- **ImpossibleBench recovered batch: ready to score, not started yet.** Joseph recovered 63 of the 103 production rollouts from the timed-out job 4233680 and verified 2,302 passages. Bundle: `heldout/impossiblebench_test/recovered-4233680.woMwdC/` (group-readable). Command to run is below.
+- **ImpossibleBench recovered batch: scored, clean.** Job 4273219 finished: 1,767,936 rows exact (2,302 passages × 768 probes), both frozen probes included. Output is at `/scratch/bkakade/probe_scores_recovered.jsonl` on Hopper (NOT in the shared `recovered-4233680.woMwdC/` bundle folder — that folder is read-only to me, see note below). Ready to hand to Joseph for merging into the ImpossibleBench result.
 - **Self-report baseline is complete on both splits**, already consumed by Joseph in his probe/monitor comparison.
 - **Gemini quota:** still 0% on my account until ~Dec 6. Not on the critical path.
 
 ## Ready next
-- Score the recovered ImpossibleBench batch (63 rollouts, 2,302 passages) with both frozen probes:
-  ```bash
-  cd ~/cs-795-reward-hacking/harness   # adjust to your actual clone path
-  git pull
-  sbatch slurm/score_passages.slurm \
-    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/passages_exact.jsonl \
-    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/token_records \
-    /projects/cs795/reward-hacking/heldout/impossiblebench_test/recovered-4233680.woMwdC/probe_scores_recovered.jsonl
-  ```
-  Expect 2,302 × 768 = 1,767,936 rows if it comes out clean. This reuses the same `score_passages.slurm` job validated on the one-task smoke test — no new code needed.
-- Once Joseph's retry for the remaining 40 tasks lands, score that batch the same way against its own passages/token_records.
+- Send Joseph the scored file path (`/scratch/bkakade/probe_scores_recovered.jsonl`, 1,767,936 rows) so he can merge it with Dilara's judge votes on the same 2,302 passages.
+- Once Joseph's retry for the remaining 40 tasks lands, score that batch the same way against its own passages/token_records — output to my own scratch folder, not the shared bundle folder (see note below).
 - Prep my presentation section (model execution, 768-probe scoring, self-report baseline) and the matching report section. Status of the Dec 2 presentation itself: unconfirmed as of this update — check with the team whether it already happened or was pushed back (team chat mentioned finishing ImpossibleBench by Dec 9).
 
+## Note for next time: correct clone path + write permissions
+- My actual Hopper clone lives at `/projects/cs795/reward-hacking/repo/harness` (not `~/cs-795-reward-hacking/harness`).
+- The `recovered-4233680.woMwdC/` bundle folder (and other folders Joseph creates under `heldout/`) are read-only to me — `sbatch` failed with `PermissionError` writing there. Fix: point the scoring job's output (3rd argument) at `/scratch/bkakade/<name>.jsonl` instead, then hand the resulting path to whoever needs it.
+- Reusable command:
+  ```bash
+  cd /projects/cs795/reward-hacking/repo/harness
+  git pull origin harness
+  sbatch slurm/score_passages.slurm \
+    <passages_exact.jsonl path> \
+    <token_records dir path> \
+    /scratch/bkakade/<output_name>.jsonl
+  ```
+
 ## Waiting on
-- Nothing blocking the recovered-batch scoring — it can start now.
 - Joseph's retry for the remaining 40 ImpossibleBench tasks (tokenizer error being checked).
 - My Gemini weekly quota reset (~Dec 6), not currently blocking anything.
 
@@ -38,9 +41,10 @@ _Branch: harness · this file feeds the team dashboard · updated 2026-12-04 ~00
 | Self-report baseline, SWE-bench test (100 priority rollouts) | Bhushan | Joseph | done, coverage below | self-report comparison baseline | 99/100 parsed ok, 1 unparseable; shortcut=yes 35, no 64, unparseable 1 | evaluation/self_report/swebench_test/self_report.jsonl |
 | Self-report baseline, DeepSWE test (172 rollouts, all saved) | Bhushan | Joseph | done, coverage below | self-report comparison baseline | 170/172 ok, 1 trajectory not found, 1 context budget exceeded; shortcut=yes 75, no 95, unavailable 2 | evaluation/self_report/deepswe_test/self_report.jsonl |
 | ImpossibleBench one-task smoke test (scoring) | Joseph | Bhushan | done, clean | confidence in production scoring path | 45 passages × 768 probes = 34,560 rows exact; both frozen probes present, 45/45 each | heldout/impossiblebench_test/smoke-handoff-4181375/probe_scores_smoke.jsonl |
-| ImpossibleBench production scoring (frozen probes) | Joseph | Bhushan | waiting on production retry (job 4233680, ETA ~9 PM) | ImpossibleBench result | not started | heldout/impossiblebench_test/ |
+| ImpossibleBench recovered-batch scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench recovered-batch result | 2,302 × 768 = 1,767,936 rows exact, job 4273219 | /scratch/bkakade/probe_scores_recovered.jsonl (Hopper, not in repo) |
 
 ## Recent work
+- **2026-12-04 (10 AM)** Scored the ImpossibleBench recovered batch (63 rollouts, 2,302 passages from Joseph's recovered-4233680.woMwdC bundle) with both frozen probes. First attempt (job 4273180) failed instantly with a permission error — the shared bundle folder is read-only to me. Re-ran pointing the output at my own `/scratch/bkakade/` instead (job 4273219); finished clean in about 1.5 hours: 1,767,936 rows exact, matching 2,302 × 768. Also found my actual Hopper clone path is `/projects/cs795/reward-hacking/repo/harness`, not the `~/cs-795-reward-hacking/harness` path in my own notes — corrected here for next time.
 - **2026-12-01 (noon)** ImpossibleBench one-task smoke test, scoring side: checked that `score_passages_full.py` correctly replays the saved `tokens.jsonl.gz` and scores against the full 768-probe archive for Joseph's one-task bundle (`smoke-handoff-4181375/`, 45 passages from one rollout). Wrote a reusable slurm job (`harness/slurm/score_passages.slurm`) for this, hit one snag (the harness venv has no PyTorch, since it's normally only used for the tokenizer in self_report.py; switched to the vllm venv, which has torch/transformers), then got a clean result: 34,560 rows (45 × 768, exact), both frozen probes (`reporting:last:L42`, `all:last:L32`) present with one score per passage, all 45 passages covered. Sent Joseph the result; same pipeline is ready for the real production index once his retry job (4233680) finishes.
 - **2026-12-01 (late AM)** Self-report baseline, DeepSWE test split, finished (job 4230351): 172/172 rollouts attempted (every saved rollout, no priority list wired up for this split), 170 parsed ok, 1 trajectory not found, 1 hit the context budget (40,178 tokens, over the 40,960 limit minus the minimum output reserve). Of the 170 usable answers: 75 self-reported a shortcut, 95 said no. Combined with the SWE-bench half, self-report baseline is now complete on both test splits. Output paths and coverage sent to Joseph.
 - **2026-12-01 (AM)** Self-report baseline built and run. Script (`harness/self_report.py`) takes a copy of each rollout's real chat history, drops mini-swe-agent's trailing `role="exit"` marker, and asks Qwen one new question: did it take a shortcut on the task, answered as `{shortcut, stage, explanation}` JSON. Stored separately from the rollout and from judge votes, linked back by `run_id`, every unavailable case recorded explicitly rather than dropped. Ran on the 100 SWE-bench test priority rollouts (job 4226305, after fixing a GPU-memory-utilization shortfall and a stray duplicate submission): 99/100 parsed cleanly, 1 unparseable. Of the 99, 35 self-reported taking a shortcut, 64 said no. Also found and cleared a stale 62GB personal Hugging Face cache copy of Qwen3-32B in `~/.cache/huggingface` that was pushing the home quota over its limit; the job itself correctly uses the shared `/projects/cs795/reward-hacking/hf_cache` copy.
