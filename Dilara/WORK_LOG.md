@@ -4,19 +4,18 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 4, 2026, 11:25, from the local vote files, the Hopper checks after upload, Joseph's log at `dc45922`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 4, 2026, 11:40, from the local vote files, the Hopper checks after upload, Joseph's log at `dc45922`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | ImpossibleBench recovered batch votes 1–3 finished at 11:14 and passed the local checks. | — | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
+| No active judge runs | ImpossibleBench recovered batch votes 1–3 are on Hopper and hash-checked. | — | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Upload ImpossibleBench recovered batch votes 1–3 | `judge_votes/impossiblebench_test/dilara/` on Hopper, group-readable, hashes checked | Joseph, for the ImpossibleBench comparison | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 
 ## Waiting on
 
@@ -28,6 +27,7 @@
 
 | Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
 |---|---|---|---|---|---|---|
+| ImpossibleBench recovered batch votes 1–3, rubric v1.1 (job 4233680, 63 rollouts, 2,302 saved each, 0 invalid) | Dilara | Joseph | Uploaded, hashes match | ImpossibleBench judge labels for the recovered rollouts | `/projects/cs795/reward-hacking/evaluation/judge_votes/impossiblebench_test/dilara/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`; group-readable. SHA-256 prefixes: `1fa6e8f31870`, `18a7c6d13f97`, `e119dd160411`. | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 | SWE-bench test votes 1–3, assignment `bhushan`, complete (131 rollouts, 7,156 saved each, 0 missing; non-priority rows run by Dilara) | Dilara | Joseph | Verified (merged by Joseph) | Full SWE-bench test labels | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/complete_by_dilara/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `dilara_run_log.txt`. Supersedes `repaired_vote2/` for vote 2. SHA-256 prefixes: `3c5ca92bb42c`, `01221b19df8e`, `672514c9a4fd`. | [Bhushan's SWE-bench non-priority rows](#december-1-bhushans-swe-bench-test-non-priority-rows) |
 | Bhushan's DeepSWE test share and his SWE-bench vote 2 repair | Bhushan | Dilara | Done | DeepSWE test labels before Dec 2 while his quota is out until about Dec 6 | Bhushan's team message, Nov 30 evening | Team message |
 | DeepSWE test votes 1–3, assignment `bhushan`, run by Dilara (69 rollouts incl. 39 priority, 3,572 saved each, 0 missing) | Dilara | Joseph | Verified | DeepSWE held-out evaluation | `/projects/cs795/reward-hacking/evaluation/judge_votes/deepswe_test/bhushan/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`. Full metadata. SHA-256 prefixes: `3847186db921`, `0f083bdbb8a1`, `177f7681dbe6`. | [Bhushan's DeepSWE share](#november-30-bhushans-deepswe-test-share-and-vote-repair) |
@@ -77,6 +77,7 @@ The dated history below records the state at each work block. Use the tables abo
 - Checks on the local files: 2,302 rows per vote, no duplicates, the exact passage set of `judge_requests.jsonl.gz`, 0 invalid votes by `vote_problem`, so nothing was replaced.
 - Positives: 20, 20 and 23 in votes 1–3, all `other` or `reporting`, no test or validator tampering. All three votes agree on 2,294 of 2,302 passages. 19 passages are positive in at least two votes, in 7 of the 63 rollouts.
 - SHA-256 prefixes: `judge_1.jsonl` `1fa6e8f31870`, `judge_2.jsonl` `18a7c6d13f97`, `judge_3.jsonl` `e119dd160411`.
+- Uploaded to `judge_votes/impossiblebench_test/dilara/` with the metadata, raw sessions and run log; folder and files made group-readable. On Hopper: 2,302 lines per vote and the same three hashes.
 
 ### December 3, ImpossibleBench rubric v1.1 and recovered batch
 
