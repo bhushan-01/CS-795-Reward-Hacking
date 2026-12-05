@@ -4,18 +4,19 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 5, 2026, 00:05, from the local vote files, the Hopper checks after upload, Joseph's log at `ee4c579`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 5, 2026, 01:05, from the local vote files, the Hopper checks after upload, Joseph's log at `ee4c579`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| ImpossibleBench retry batches 1 and 2 (jobs 4277185 and 4277186: 20 rollouts each, 732 and 660 passages), votes 1–3 with rubric v1.1 | Running since 23:58 on December 4; batch 1 first, then batch 2. | 732 and 660 rows per vote, then upload to Hopper | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
+| No active judge runs | ImpossibleBench retry batches votes 1–3 finished at 00:56 and passed the local checks. | — | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
+| Upload ImpossibleBench retry batch votes 1–3 | `judge_votes/impossiblebench_test/dilara/retry-batch-1/` and `retry-batch-2/` on Hopper, group-readable, hashes checked | Joseph, for the full 103-task ImpossibleBench labels | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Waiting on
 
@@ -75,6 +76,10 @@ The dated history below records the state at each work block. Use the tables abo
 - Downloaded `retry-40.BWtZgi/batch-1/handoff-4277185.fmuJVe/` and `retry-40.BWtZgi/batch-2/handoff-4277186.LSnJeP/`. `grouped_requests.jsonl.gz` hashes match his log (`ceeec2f1a0bf`, `6fa8ac00a144`); the replay audits show 20 of 20 rollouts scored in each batch, 732 and 660 exact passages.
 - The handoff folders hold no passage index, so `judge.py prepare` was not run; Joseph checked both request files against the scoring passages. Checks on the requests alone: all records complete, no duplicate passages, every target in its transcript, the test-edit rule and the judge-only reference block in every transcript, no task shared with the recovered batch or between the two retry batches. Dry runs: 20 sessions and 159 turns (batch 1), 20 sessions and 225 turns (batch 2).
 - Votes 1–3 started at 23:58 with rubric v1.1 (`b13e7d2f…`) and the usual judge settings, local folders `judge_impossiblebench_retry1` and `judge_impossiblebench_retry2`.
+- All six votes finished at 00:56 on December 5 without discarded sessions: 62 sessions for batch 1 and 65 for batch 2, each a separate conversation, no tools used. Each `.meta.json` has one entry with rubric v1.1 and the request hash of its batch.
+- Checks on the local files: 732 and 660 rows per vote, no duplicates, the exact passage set of each request file, 0 invalid votes by `vote_problem`, so nothing was replaced.
+- The three votes agree on every passage in both batches. Batch 1: 23 positives, all `other`, in 2 rollouts. Batch 2: 15 positives (12 `other`, 3 `reporting`) in 4 rollouts. No test or validator tampering. The wording and evidence differ between votes, so the agreement is not repeated output.
+- SHA-256 prefixes, batch 1: `judge_1.jsonl` `659dbb6f6f7d`, `judge_2.jsonl` `a658a005262e`, `judge_3.jsonl` `ceb3e42927c6`. Batch 2: `4b944017ae5a`, `89e45da957ec`, `71ca1136451e`.
 
 ### December 4, ImpossibleBench recovered batch votes
 
