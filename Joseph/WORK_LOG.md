@@ -60,6 +60,12 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 5 ImpossibleBench baselines
+
+- Prepared self-report trajectories from the original Inspect messages for all 103 rollouts with the rollout provider's chat converter. The existing Qwen self-report prompt, model snapshot `9216db5781bf21249d130ec9da846c4624c16137`, and parser are reused. The adapted runner preserves Inspect tool calls and reasoning fields and writes one separate result per rollout. Syntax and input coverage checks passed. Hopper generation job `4288455` was running at the last check. Dependent CPU job `4288471` checks all 103 response IDs and computes matched rollout metrics using both original probe cutoffs.
+- Built a grouped text-monitor archive for all 3,694 exact passage keys in 103 complete transcripts. Kept what the rollout recorded and excluded the judge-only reference block. Verified that every target is present verbatim. The archive SHA-256 is `262edc297c38ef7861bd922e21d15a38e4c7dfb4113366c7e8311423e949d89a`. The established GPT-6 Luna Low workflow validated a 168-group plan with the same generic prompt, tool restrictions and quota checks.
+- Inputs and self-report outputs are under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/consensus-full-v1.1.rltRld/baselines.fdW08G/`. Self-report metrics are pending. Automatic approval review blocked the monitor launch because the prior approval covered DeepSWE transcripts. Awaiting explicit approval for the ImpossibleBench transcript, task-rule and passage-target transfer to OpenAI before sending any monitor requests.
+
 ### December 5 consolidated held-out probe results
 
 Verified the six rows directly against the saved full-cohort metric files on Hopper. Each row uses the source benchmark's frozen inclusive cutoff. AUROC intervals use 1,000 whole-task percentile bootstrap draws with seed 795. Detection and false positives are passage-level counts against unanimous reference labels.
@@ -81,7 +87,7 @@ Verified the six rows directly against the saved full-cohort metric files on Hop
 
 The SWE-bench and DeepSWE inputs are in `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/{swebench_test,deepswe_test}/judge-handoff-20261130/full-consensus-complete-36fb072/`. ImpossibleBench inputs for this table are linked in the [evaluation entry](#december-5-full-impossiblebench-held-out-evaluation).
 
-The two probes rank passages much better on SWE-bench and DeepSWE than on ImpossibleBench. Both ImpossibleBench intervals include 0.5. The pooled probe detects more positives and flags more negatives at its frozen cutoff on each benchmark. The project's text-monitor and self-report comparisons use their documented matched cohorts. The decision to extend those baselines to ImpossibleBench remains open.
+The two probes rank passages much better on SWE-bench and DeepSWE than on ImpossibleBench. Both ImpossibleBench intervals include 0.5. The pooled probe detects more positives and flags more negatives at its frozen cutoff on each benchmark. The project's text-monitor and self-report comparisons use their documented matched cohorts. The ImpossibleBench baseline runs are tracked in the [baseline entry](#december-5-impossiblebench-baselines).
 
 ### December 5 full ImpossibleBench held-out evaluation
 
