@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 4, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 5, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Score and judge the full ImpossibleBench cohort. | All 103 rollout tasks and 3,694 exact passages are verified. Both retry judge bundles are ready. | Bhushan for scoring, Dilara for v1.1 judging, Joseph for evaluation | [Batch 2 and full coverage](#december-4-impossiblebench-retry-batch-2-and-full-coverage) |
+| Evaluate the full ImpossibleBench cohort. | Full v1.1 labels are verified and Batch 1 inputs are restored. Waiting on readable scoring exports and Batch 1 rescore. | Bhushan for score handoff, Joseph for evaluation | [December 5 handoff](#december-5-impossiblebench-index-restoration-and-full-labels) |
 
 ## Waiting on
 
@@ -59,6 +59,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 5 ImpossibleBench index restoration and full labels
+
+- Confirmed Batch 1 `passages_exact.jsonl` was 0 bytes. Its companion `passages.jsonl` matched the original exact-index SHA-256 `f3d4177da1b98ebe8f4542a445a894028918990862e1e0d91b365672d454d411`. Restored the verified bytes atomically at the original path, confirmed project-group read permissions, then reran the replay audit for all 732 passages across 20 tasks. The cause of the truncation remains unknown.
+- Verified all six retry vote file checksums against Dilara's handoff, v1.1 rubric hashes in metadata, and provenance by call, run and passage ID in raw logs. Rebuilt consensus using the grouped-vote builder and joined to the existing 63-rollout labels. Exact key coverage of 3,694 passages across 103 tasks. There are 56 unanimous positives across 13 rollouts, 3,630 unanimous negatives, seven disagreements and one uncertainty exclusion. File `consensus-full-v1.1.rltRld/reference_labels.jsonl` under the shared ImpossibleBench test directory, SHA-256 `10fc43b5b7c339c03ec6d16cc3df5406d756307c662c7c7fdf87df81daaf50db`.
+- Bhushan reports scoring the recovered and Batch 2 cohorts. Hopper denies traversal to `/scratch/bkakade/probe_scores_recovered.jsonl` as Joseph. Created the project-group-writable `consensus-full-v1.1.rltRld/probe-score-handoff/` for distinct recovered, Batch 1 and Batch 2 score exports. Evaluation awaits readable scores, including Batch 1 rescore on the restored index.
 
 ### December 4 ImpossibleBench retry Batch 2 and full coverage
 
