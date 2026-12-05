@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Verify the 40-task ImpossibleBench retry. | Replacement jobs 4277185 and 4277186 are queued. Check ledgers and replay exports once available. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [December 4 update](#december-4-impossiblebench-reference-labels-and-retries) |
+| Verify the 40-task ImpossibleBench retry. | Batch 1 (4277185) passed replay and judge intake checks. Batch 2 (4277186) was running. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [Batch 1 handoff](#december-4-impossiblebench-retry-batch-1-handoff) |
 
 ## Waiting on
 
@@ -59,6 +59,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 4 ImpossibleBench retry Batch 1 handoff
+
+- Hopper job `4277185` completed with exit code zero after 4h01m. The tokenizer pre-initialization ran and all 20 planned tasks produced scores. Verified 732 exact passages across the 20 rollouts, unique keys, valid replay bounds, and no overlap with the 63 recovered task IDs. Job `4277186` was running after 3h42m at the last check.
+- Batch 1 scoring inputs are `passages_exact.jsonl` (SHA-256 prefix `f3d4177da1b9`) and `token_records/` under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/retry-40.BWtZgi/batch-1/`. The v1.1 judge intake is `handoff-4277185.fmuJVe/grouped_requests.jsonl.gz` (prefix `ceeec2f1a0bf`). Verified gzip integrity, 20 complete transcripts, exact agreement with all 732 scoring passage keys, and project-group file access. The replay audit is in the same handoff folder.
+- No recovered-batch production probe score file was found in the shared locations checked. Recovered reference labels remain ready for evaluation once the scores arrive.
 
 ### December 4 ImpossibleBench reference labels and retries
 
