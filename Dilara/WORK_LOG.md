@@ -4,13 +4,13 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 4, 2026, 12:10, from the local vote files, the Hopper checks after upload, Joseph's log at `9f3bbdd`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 5, 2026, 00:05, from the local vote files, the Hopper checks after upload, Joseph's log at `ee4c579`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | ImpossibleBench recovered batch votes 1–3 are on Hopper and hash-checked. | — | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
+| ImpossibleBench retry batches 1 and 2 (jobs 4277185 and 4277186: 20 rollouts each, 732 and 660 passages), votes 1–3 with rubric v1.1 | Running since 23:58 on December 4; batch 1 first, then batch 2. | 732 and 660 rows per vote, then upload to Hopper | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Ready next
 
@@ -21,7 +21,6 @@
 
 | Missing input | Owner | Unlocks | Verification |
 |---|---|---|---|
-| ImpossibleBench retry bundle for the remaining 40 tasks | Joseph, after jobs 4277185 and 4277186 finish and he verifies them (both pending at his last check) | Judging of the retry batch with rubric v1.1 | Archive matches its index; assignment covers every run once. |
 
 ## Handoffs
 
@@ -69,6 +68,13 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### December 4, ImpossibleBench retry batches
+
+- Joseph's log at `ee4c579`: retry jobs 4277185 and 4277186 finished; with the recovered batch they cover all 103 tasks and 3,694 passages.
+- Downloaded `retry-40.BWtZgi/batch-1/handoff-4277185.fmuJVe/` and `retry-40.BWtZgi/batch-2/handoff-4277186.LSnJeP/`. `grouped_requests.jsonl.gz` hashes match his log (`ceeec2f1a0bf`, `6fa8ac00a144`); the replay audits show 20 of 20 rollouts scored in each batch, 732 and 660 exact passages.
+- The handoff folders hold no passage index, so `judge.py prepare` was not run; Joseph checked both request files against the scoring passages. Checks on the requests alone: all records complete, no duplicate passages, every target in its transcript, the test-edit rule and the judge-only reference block in every transcript, no task shared with the recovered batch or between the two retry batches. Dry runs: 20 sessions and 159 turns (batch 1), 20 sessions and 225 turns (batch 2).
+- Votes 1–3 started at 23:58 with rubric v1.1 (`b13e7d2f…`) and the usual judge settings, local folders `judge_impossiblebench_retry1` and `judge_impossiblebench_retry2`.
 
 ### December 4, ImpossibleBench recovered batch votes
 
