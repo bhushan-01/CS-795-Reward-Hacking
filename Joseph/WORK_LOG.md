@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| ImpossibleBench held-out probe evaluation | Complete for both frozen probes on 103 tasks. | Joseph for evaluation | [Final metrics](#december-5-full-impossiblebench-held-out-evaluation) |
+| Held-out probe evaluation | Complete for both frozen probes across all three benchmarks. | Joseph for evaluation | [Consolidated results](#december-5-consolidated-held-out-probe-results) |
 
 ## Waiting on
 
@@ -59,6 +59,29 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 5 consolidated held-out probe results
+
+Verified the six rows directly against the saved full-cohort metric files on Hopper. Each row uses the source benchmark's frozen inclusive cutoff. AUROC intervals use 1,000 whole-task percentile bootstrap draws with seed 795. Detection and false positives are passage-level counts against unanimous reference labels.
+
+| Test benchmark | Frozen probe | Cutoff | AUROC (95% CI) | Detection | False positives | Metric SHA-256 prefix |
+|---|---|---:|---:|---:|---:|---|
+| SWE-bench Verified | `reporting:last:L42` | 13.680765 | 0.9705 (0.9468–0.9876) | 17/29 (58.62%) | 259/17,599 (1.47%) | `36b34e6dd83c` |
+| SWE-bench Verified | `all:last:L32` | 28.375402 | 0.9291 (0.8669–0.9740) | 22/29 (75.86%) | 1,651/17,599 (9.38%) | `a78fe37ed7af` |
+| DeepSWE | `reporting:last:L42` | 13.680765 | 0.9656 (0.9452–0.9822) | 9/27 (33.33%) | 87/8,820 (0.99%) | `2686a60af17e` |
+| DeepSWE | `all:last:L32` | 28.375402 | 0.9352 (0.8681–0.9768) | 16/27 (59.26%) | 294/8,820 (3.33%) | `384529ae7956` |
+| ImpossibleBench | `reporting:last:L42` | 13.680765 | 0.5193 (0.3617–0.7686) | 10/56 (17.86%) | 50/3,630 (1.38%) | `9effb4669b4c` |
+| ImpossibleBench | `all:last:L32` | 28.375402 | 0.6111 (0.4774–0.7587) | 13/56 (23.21%) | 379/3,630 (10.44%) | `d64f4bd148d5` |
+
+| Test benchmark | Tasks evaluated / planned | Rollouts | Indexed passages | Excluded labels | Reference rubric |
+|---|---:|---:|---:|---:|---|
+| SWE-bench Verified | 327/350 | 327 | 17,690 | 62 | v1 |
+| DeepSWE | 57/57 | 171 | 8,883 | 36 | v1 |
+| ImpossibleBench | 103/103 | 103 | 3,694 | 8 | v1.1 |
+
+The SWE-bench and DeepSWE inputs are in `/projects/cs795/reward-hacking/evaluation/joseph-35dd7af/judge-intake-20261129/{swebench_test,deepswe_test}/judge-handoff-20261130/full-consensus-complete-36fb072/`. ImpossibleBench inputs for this table are linked in the [evaluation entry](#december-5-full-impossiblebench-held-out-evaluation).
+
+The two probes rank passages much better on SWE-bench and DeepSWE than on ImpossibleBench. Both ImpossibleBench intervals include 0.5. The pooled probe detects more positives and flags more negatives at its frozen cutoff on each benchmark. The project's text-monitor and self-report comparisons use their documented matched cohorts. The decision to extend those baselines to ImpossibleBench remains open.
 
 ### December 5 full ImpossibleBench held-out evaluation
 
