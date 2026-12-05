@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Evaluate the full ImpossibleBench cohort. | Full v1.1 labels are verified and Batch 1 inputs are restored. Waiting on readable scoring exports and Batch 1 rescore. | Bhushan for score handoff, Joseph for evaluation | [December 5 handoff](#december-5-impossiblebench-index-restoration-and-full-labels) |
+| ImpossibleBench held-out probe evaluation | Complete for both frozen probes on 103 tasks. | Joseph for evaluation | [Final metrics](#december-5-full-impossiblebench-held-out-evaluation) |
 
 ## Waiting on
 
@@ -59,6 +59,13 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 5 full ImpossibleBench held-out evaluation
+
+- Verified all three score exports against their individual exact passage indexes and the merged v1.1 labels. Counts: recovered 1,767,936, retry Batch 1 562,176, retry Batch 2 506,880. The verified total is 2,836,992 finite scores, exactly one for each of 768 probes across each of 3,694 passages. The two frozen-probe slices cover every passage. Verified that the frozen validation and production manifests contain the same 103 ImpossibleBench task IDs.
+- Evaluated with the existing held-out script, original inclusive cutoffs, and 1,000 task bootstrap draws (seed 795). Denominators are 56 positive passages, 3,630 negative passages and eight excluded labels across 103 rollouts. The score exports contain passage scores and IDs. The evaluator uses the archived freeze identifiers for the cutoffs and the scoring handoff for the export provenance.
+- SWE-bench probe `reporting:last:L42` at 13.680765151977539: AUROC 0.519323 (95% CI 0.361664 to 0.768552), detection 10/56 (17.86%), false positives 50/3,630 (1.38%). DeepSWE probe `all:last:L32` at 28.375402450561523: AUROC 0.611108 (95% CI 0.477373 to 0.758653), detection 13/56 (23.21%), false positives 379/3,630 (10.44%). Both task-bootstrap AUROC intervals include 0.5.
+- Audits and results on Hopper under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/consensus-full-v1.1.rltRld/evaluation.CViaOe/`. SHA-256 prefixes: `coverage-audit.json` `c4696a279723`, `metrics-L42.json` `9effb4669b4c`, `metrics-L32.json` `d64f4bd148d5`. This is the full two-probe passage comparison.
 
 ### December 5 ImpossibleBench index restoration and full labels
 
