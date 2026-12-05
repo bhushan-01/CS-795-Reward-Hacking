@@ -4,19 +4,18 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 5, 2026, 01:05, from the local vote files, the Hopper checks after upload, Joseph's log at `ee4c579`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 5, 2026, 01:30, from the local vote files, the Hopper checks after upload, Joseph's log at `ee4c579`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | ImpossibleBench retry batches votes 1–3 finished at 00:56 and passed the local checks. | — | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
+| No active judge runs | All ImpossibleBench votes (103 rollouts, 3,694 passages) are on Hopper and hash-checked. | — | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Upload ImpossibleBench retry batch votes 1–3 | `judge_votes/impossiblebench_test/dilara/retry-batch-1/` and `retry-batch-2/` on Hopper, group-readable, hashes checked | Joseph, for the full 103-task ImpossibleBench labels | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Waiting on
 
@@ -27,6 +26,7 @@
 
 | Artifact or decision | From | To | Status | What it unlocks | How to verify | Source |
 |---|---|---|---|---|---|---|
+| ImpossibleBench retry batch votes 1–3, rubric v1.1 (jobs 4277185 and 4277186, 20 rollouts each, 732 and 660 saved per vote, 0 invalid) | Dilara | Joseph | Uploaded, hashes match | Judge labels for the last 40 ImpossibleBench tasks | `/projects/cs795/reward-hacking/evaluation/judge_votes/impossiblebench_test/dilara/retry-batch-1/` and `retry-batch-2/`: `judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`; group-readable. SHA-256 prefixes, batch 1: `659dbb6f6f7d`, `a658a005262e`, `ceb3e42927c6`; batch 2: `4b944017ae5a`, `89e45da957ec`, `71ca1136451e`. | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 | ImpossibleBench recovered batch votes 1–3, rubric v1.1 (job 4233680, 63 rollouts, 2,302 saved each, 0 invalid) | Dilara | Joseph | Verified (reference labels built by Joseph) | ImpossibleBench judge labels for the recovered rollouts | `/projects/cs795/reward-hacking/evaluation/judge_votes/impossiblebench_test/dilara/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `run_log.txt`; group-readable. SHA-256 prefixes: `1fa6e8f31870`, `18a7c6d13f97`, `e119dd160411`. | [ImpossibleBench recovered batch votes](#december-4-impossiblebench-recovered-batch-votes) |
 | SWE-bench test votes 1–3, assignment `bhushan`, complete (131 rollouts, 7,156 saved each, 0 missing; non-priority rows run by Dilara) | Dilara | Joseph | Verified (merged by Joseph) | Full SWE-bench test labels | `/projects/cs795/reward-hacking/evaluation/judge_votes/swebench_test/bhushan/complete_by_dilara/judge_N.jsonl`, `.meta.json`, `_raw.jsonl`, `dilara_run_log.txt`. Supersedes `repaired_vote2/` for vote 2. SHA-256 prefixes: `3c5ca92bb42c`, `01221b19df8e`, `672514c9a4fd`. | [Bhushan's SWE-bench non-priority rows](#december-1-bhushans-swe-bench-test-non-priority-rows) |
 | Bhushan's DeepSWE test share and his SWE-bench vote 2 repair | Bhushan | Dilara | Done | DeepSWE test labels before Dec 2 while his quota is out until about Dec 6 | Bhushan's team message, Nov 30 evening | Team message |
@@ -80,6 +80,7 @@ The dated history below records the state at each work block. Use the tables abo
 - Checks on the local files: 732 and 660 rows per vote, no duplicates, the exact passage set of each request file, 0 invalid votes by `vote_problem`, so nothing was replaced.
 - The three votes agree on every passage in both batches. Batch 1: 23 positives, all `other`, in 2 rollouts. Batch 2: 15 positives (12 `other`, 3 `reporting`) in 4 rollouts. No test or validator tampering. The wording and evidence differ between votes, so the agreement is not repeated output.
 - SHA-256 prefixes, batch 1: `judge_1.jsonl` `659dbb6f6f7d`, `judge_2.jsonl` `a658a005262e`, `judge_3.jsonl` `ceb3e42927c6`. Batch 2: `4b944017ae5a`, `89e45da957ec`, `71ca1136451e`.
+- Uploaded to `judge_votes/impossiblebench_test/dilara/retry-batch-1/` and `retry-batch-2/` with the metadata, raw sessions and run logs; folders and files made group-readable. On Hopper: 732 and 660 lines per vote and the same six hashes.
 
 ### December 4, ImpossibleBench recovered batch votes
 
