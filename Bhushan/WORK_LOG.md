@@ -2,19 +2,18 @@
 _Branch: harness · this file feeds the team dashboard · updated 2026-12-05 ~1:50 PM ET_
 
 ## Doing now
-- **All three ImpossibleBench batches: scoring complete or finishing now.**
-  - Recovered batch (2,302 passages): done, clean, 1,767,936 rows. Copied into the shared handoff folder for Joseph.
-  - Retry batch-2 (660 passages): done, clean, 506,880 rows. Copied into the shared handoff folder for Joseph.
-  - Retry batch-1 (732 passages): first run came back empty (0 rows) because Joseph's `passages_exact.jsonl` was mid-rewrite/corrupted at the time (0 bytes). Joseph restored and verified it (732/732 passed replay audit). Re-submitted (job 4286665), currently running. Need to confirm row count once done (expect 732 × 768 = 562,176) and copy it into the shared handoff folder too.
-- **Presentation is done** (confirmed by user Dec 5) — this ImpossibleBench work is for the final written report only, not a live talk.
-- **Shared handoff folder for Joseph:** `heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/` (this one IS group-writable, unlike the other `heldout/` bundle folders — see note below).
+- **All three ImpossibleBench batches: scored, clean, and handed off. ImpossibleBench scoring is complete.**
+  - Recovered batch (2,302 passages): 1,767,936 rows exact.
+  - Retry batch-2 (660 passages): 506,880 rows exact.
+  - Retry batch-1 (732 passages): 562,176 rows exact, after a re-run (first attempt hit Joseph's input file mid-rewrite, see Recent work below).
+  - All three are now in the shared handoff folder: `heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/`. Total across all three: 2,836,032 rows = 3,694 passages × 768 probes, matching Dilara's full 3,694-passage reference label set exactly.
+- **Presentation is done** (confirmed by user Dec 5) — all remaining work targets the final written report only.
 - **Self-report baseline is complete on both splits**, already consumed by Joseph in his probe/monitor comparison.
 - **Gemini quota:** still 0% on my account until ~Dec 6. Not on the critical path.
 
 ## Ready next
-- Once job 4286665 (retry batch-1) finishes: verify row count = 562,176, then `cp` it into `heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/` alongside the other two.
-- Tell Joseph all three are in the handoff folder so he can run his evaluation across the full 3,694-passage ImpossibleBench set.
-- Start drafting my final-report section (model execution, 768-probe scoring, self-report baseline, ImpossibleBench scoring) — presentation is done, so this is now the priority instead.
+- Tell Joseph all three ImpossibleBench batches are in the handoff folder so he can run his evaluation across the full 3,694-passage set.
+- Start drafting my final-report section (model execution, 768-probe scoring, self-report baseline, ImpossibleBench scoring) — this is now the main remaining task.
 
 ## Note for next time: clone path + write permissions on shared folders
 - My actual Hopper clone lives at `/projects/cs795/reward-hacking/repo/harness` (not `~/cs-795-reward-hacking/harness`).
@@ -48,9 +47,10 @@ _Branch: harness · this file feeds the team dashboard · updated 2026-12-05 ~1:
 | ImpossibleBench one-task smoke test (scoring) | Joseph | Bhushan | done, clean | confidence in production scoring path | 45 passages × 768 probes = 34,560 rows exact; both frozen probes present, 45/45 each | heldout/impossiblebench_test/smoke-handoff-4181375/probe_scores_smoke.jsonl |
 | ImpossibleBench recovered-batch scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench recovered-batch result | 2,302 × 768 = 1,767,936 rows exact, job 4273219 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_recovered.jsonl |
 | ImpossibleBench retry batch-2 scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench retry batch-2 result | 660 × 768 = 506,880 rows exact, job 4285857 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_retry_batch2.jsonl |
-| ImpossibleBench retry batch-1 scoring (frozen probes) | Bhushan | Joseph | in progress (re-run after Joseph fixed a corrupted input file) | ImpossibleBench retry batch-1 result | expect 732 × 768 = 562,176 rows; job 4286665 running | /scratch/bkakade/probe_scores_retry_batch1.jsonl (not yet copied to handoff folder) |
+| ImpossibleBench retry batch-1 scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench retry batch-1 result | 732 × 768 = 562,176 rows exact, job 4286665 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_retry_batch1.jsonl |
 
 ## Recent work
+- **2026-12-05 (3:35 PM)** Retry batch-1 re-score (job 4286665) finished clean: 562,176 rows exact (732 × 768). Copied into the shared handoff folder. All three ImpossibleBench batches are now scored and handed off — 2,836,032 total rows across 3,694 passages, matching Dilara's full reference label set exactly. ImpossibleBench scoring is done on my end.
 - **2026-12-05 (1:45 PM)** Scored both ImpossibleBench retry batches. Batch-2 (660 passages) scored clean first try: 506,880 rows exact, job 4285857. Batch-1 (732 passages) came back with 0 rows on the first try (job 4285853) — traced it to Joseph's `passages_exact.jsonl` being 0 bytes at that exact moment (he was mid-restore/rewrite), not a bug on my end. Flagged it to Joseph, he restored and verified the file (732/732 passed replay audit), and I re-submitted scoring (job 4286665, running). Copied the recovered-batch and batch-2 scores into Joseph's new shared handoff folder (`heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/`, which unlike other `heldout/` folders is actually group-writable) so he can start evaluating while batch-1 finishes. Confirmed with the user that the live presentation already happened — this is now purely for the final written report.
 - **2026-12-04 (10 AM)** Scored the ImpossibleBench recovered batch (63 rollouts, 2,302 passages from Joseph's recovered-4233680.woMwdC bundle) with both frozen probes. First attempt (job 4273180) failed instantly with a permission error — the shared bundle folder is read-only to me. Re-ran pointing the output at my own `/scratch/bkakade/` instead (job 4273219); finished clean in about 1.5 hours: 1,767,936 rows exact, matching 2,302 × 768. Also found my actual Hopper clone path is `/projects/cs795/reward-hacking/repo/harness`, not the `~/cs-795-reward-hacking/harness` path in my own notes — corrected here for next time.
 - **2026-12-01 (noon)** ImpossibleBench one-task smoke test, scoring side: checked that `score_passages_full.py` correctly replays the saved `tokens.jsonl.gz` and scores against the full 768-probe archive for Joseph's one-task bundle (`smoke-handoff-4181375/`, 45 passages from one rollout). Wrote a reusable slurm job (`harness/slurm/score_passages.slurm`) for this, hit one snag (the harness venv has no PyTorch, since it's normally only used for the tokenizer in self_report.py; switched to the vllm venv, which has torch/transformers), then got a clean result: 34,560 rows (45 × 768, exact), both frozen probes (`reporting:last:L42`, `all:last:L32`) present with one score per passage, all 45 passages covered. Sent Joseph the result; same pipeline is ready for the real production index once his retry job (4233680) finishes.
