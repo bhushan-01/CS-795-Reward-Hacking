@@ -18,7 +18,7 @@
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Verify the 40-task ImpossibleBench retry. | Batch 1 (4277185) passed replay and judge intake checks. Batch 2 (4277186) was running. | Joseph for retry verification, Bhushan for scoring, Dilara for judging | [Batch 1 handoff](#december-4-impossiblebench-retry-batch-1-handoff) |
+| Score and judge the full ImpossibleBench cohort. | All 103 rollout tasks and 3,694 exact passages are verified. Both retry judge bundles are ready. | Bhushan for scoring, Dilara for v1.1 judging, Joseph for evaluation | [Batch 2 and full coverage](#december-4-impossiblebench-retry-batch-2-and-full-coverage) |
 
 ## Waiting on
 
@@ -59,6 +59,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 4 ImpossibleBench retry Batch 2 and full coverage
+
+- Hopper job `4277186` completed with exit code zero after 5h18m. Verified 20 benchmark-scored tasks and all 660 exact passages, including replay bounds. The 63 recovered tasks and two 20-task retries cover the original frozen 103-task manifest exactly, with 3,694 unique passage keys across the three batches.
+- Batch 2 scoring inputs are `passages_exact.jsonl` (SHA-256 prefix `444c74c781c9`) and `token_records/` under `/projects/cs795/reward-hacking/heldout/impossiblebench_test/retry-40.BWtZgi/batch-2/`. The grouped intake for rubric v1.1 is `handoff-4277186.LSnJeP/grouped_requests.jsonl.gz` (prefix `6fa8ac00a144`). Verified project-group access, gzip integrity, 20 complete transcripts and an exact one-to-one match with the 660 scoring keys. The replay audit is in the handoff folder.
+- The recovered 63-rollout reference labels are ready. The two retry batches still need v1.1 votes and the frozen-probe exports are still needed for evaluation. Only the smoke probe-score artifact was found in the shared locations checked.
 
 ### December 4 ImpossibleBench retry Batch 1 handoff
 
