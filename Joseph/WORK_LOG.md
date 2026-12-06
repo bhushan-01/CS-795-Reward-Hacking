@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 5, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 6, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -43,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 6 | Completed and verified all 3,694 ImpossibleBench text-monitor judgments. | Matched comparison against both frozen probes on 3,686 reference-labeled passages. | [ImpossibleBench monitor results](#december-6-impossiblebench-text-monitor-results) |
 | Nov 30 | Evaluated both frozen probes on SWE-bench priority and staged six targeted repairs. | Repair reruns and a directly comparable updated priority result. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 | Nov 30 | Verified all three Dilara SWE-bench passes and matched every saved call to a raw session. | SWE-bench priority consensus now awaits Bhushan vote 3. | [SWE-bench vote intake](#november-30-dilara-swe-bench-vote-intake) |
 | Nov 30 | Added and fixture-verified priority-only vote intake for both test cohorts. | Builds usable reference labels as soon as the three priority passes are available. | [Priority vote intake](#november-30-priority-cohort-intake-preflight) |
@@ -59,6 +60,19 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 6 ImpossibleBench text-monitor results
+
+- Finished the approved GPT-6 Luna Low text monitor on all 103 ImpossibleBench rollouts and 3,694 exact passages. Kept validated responses from completed and partially rejected groups. Retried the last four targets individually with their full original transcripts and task rules. One needed an explicit reminder to copy a contiguous evidence quote from the target. The final export passed exact coverage and evidence validation: 254 alerts, 3,439 negatives and one explicit uncertainty. Request archive SHA-256 prefix `262edc297c38`, final response archive prefix `67d5e375bf96`.
+- Compared the monitor and both frozen probes on the same 3,686 reference-labeled passages from 103 tasks (56 positive, 3,630 negative, eight excluded). Treated the single explicit monitor uncertainty as no alert for the binary comparison, consistent with the DeepSWE monitor. Zero labeled passages were missing monitor flags. Task bootstrap used 1,000 resamples, seed 795.
+
+| Detector | Detection rate | False-positive rate |
+|---|---:|---:|
+| GPT-6 Luna Low text monitor | 38/56 (67.86%) | 214/3,630 (5.90%) |
+| SWE-bench probe `reporting:last:L42`, cutoff 13.680765151977539 | 10/56 (17.86%) | 50/3,630 (1.38%) |
+| DeepSWE probe `all:last:L32`, cutoff 28.375402450561523 | 13/56 (23.21%) | 379/3,630 (10.44%) |
+
+- Hopper output `heldout/impossiblebench_test/consensus-full-v1.1.rltRld/baselines.fdW08G/monitor-evaluation.ioegIV/` contains the compressed responses, verified coverage, flags, and both metrics files. Verified the response checksum after upload and successful completion of the strict evaluator. SHA-256 prefixes: validation `5144b7603e0d`, L42 metrics `059c35b3e289`, L32 metrics `b538ea46ae62`. No monitor blocker remains.
 
 ### December 5 ImpossibleBench self-report results and monitor recovery
 
