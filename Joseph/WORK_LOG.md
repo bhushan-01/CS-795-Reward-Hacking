@@ -60,6 +60,12 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 5 ImpossibleBench self-report results and monitor recovery
+
+- Hopper self-report job `4288455` and matched evaluation job `4288471` both completed successfully. Verified all 103 rollout IDs, with 98 binary responses (21 yes, 77 no) and five unparseable responses. The reference set has 13 positive, 89 negative and one unresolved rollout. The matched comparison uses 97 rollouts (13 positives and 84 negatives).
+- At rollout level Qwen self-report detected 5/13 (38.46%) with 16/84 false positives (19.05%). On the same rollouts, flagging any passage at the original probe cutoff gives L42 detection 7/13 (53.85%) and 23/84 false positives (27.38%), and L32 detection 13/13 (100%) and 69/84 false positives (82.14%). Saved metrics under `baselines.fdW08G/self-report-matched-metrics.json` (SHA-256 prefix `57dd7dd1f130`) and reports under `baselines.fdW08G/self_report.jsonl` (prefix `a88de5854f12`).
+- The Luna Low monitor paused at the 82% five-hour allowance guard with 2,400 validated passage judgments from 101 intact groups. Recovered 945 more from partially rejected groups by revalidating individual keys, flags and verbatim evidence. Verified 3,345 accepted judgments, with 349 remaining across 67 request groups. Queued the approved monitor process for 23:16 ET on December 5, after the quota window resets. It checks the allowance before sending remaining targets with their original transcript and task rules. Final text-monitor metrics are pending.
+
 ### December 5 ImpossibleBench baselines
 
 - Prepared self-report trajectories from the original Inspect messages for all 103 rollouts with the rollout provider's chat converter. The existing Qwen self-report prompt, model snapshot `9216db5781bf21249d130ec9da846c4624c16137`, and parser are reused. The adapted runner preserves Inspect tool calls and reasoning fields and writes one separate result per rollout. Syntax and input coverage checks passed. Hopper generation job `4288455` was running at the last check. Dependent CPU job `4288471` checks all 103 response IDs and computes matched rollout metrics using both original probe cutoffs.
