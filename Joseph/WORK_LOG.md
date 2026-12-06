@@ -12,13 +12,13 @@
 |---|---|---|---|
 | DeepSWE held-out evaluation | All votes verified and both probes evaluated on priority and full test. | Priority text monitor complete. Matched passage and rollout comparisons verified. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
 | SWE-bench priority monitor | Complete. All 5,717 flags verified on Hopper. | Stored and verified final comparison with all six repairs. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
-| SWE-bench held-out evaluation | Done for 99 priority rollouts, with all six repairs verified. | Full non-priority coverage awaits remaining votes. | [Verified held-out results](#december-1-repaired-swe-bench-and-deepswe-held-out-results) |
+| SWE-bench held-out evaluation | Complete for 327 eligible rollouts. | Both probes evaluated on all 327. Text-monitor and self-report comparisons use the priority subset. | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
 
 ## Ready next
 
 | Task | Deliverable | Needed by | Source |
 |---|---|---|---|
-| Held-out probe evaluation | Complete for both frozen probes across all three benchmarks. | Joseph for evaluation | [Consolidated results](#december-5-consolidated-held-out-probe-results) |
+| Held-out probe evaluation | Complete for both frozen probes across all three benchmarks. | Joseph for evaluation | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
 
 ## Waiting on
 
@@ -43,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 6 | Reconciled final probe, monitor, and self-report evaluation cohorts. | Verified full-test, priority, and matched rollout denominators for each benchmark. | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
 | Dec 6 | Completed and verified all 3,694 ImpossibleBench text-monitor judgments. | Matched comparison against both frozen probes on 3,686 reference-labeled passages. | [ImpossibleBench monitor results](#december-6-impossiblebench-text-monitor-results) |
 | Nov 30 | Evaluated both frozen probes on SWE-bench priority and staged six targeted repairs. | Repair reruns and a directly comparable updated priority result. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
 | Nov 30 | Verified all three Dilara SWE-bench passes and matched every saved call to a raw session. | SWE-bench priority consensus now awaits Bhushan vote 3. | [SWE-bench vote intake](#november-30-dilara-swe-bench-vote-intake) |
@@ -60,6 +61,35 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 6 final evaluation coverage audit
+
+Cross-checked the consolidated probe results against the finalized probe, text-monitor, and self-report entries below. Reconciled indexed, included and excluded passage counts and checked the matched denominators. Each comparison uses unanimous reference labels and the original validation cutoffs, `score >= 13.680765151977539` for L42 and `score >= 28.375402450561523` for L32. The six full-test probe metrics are in the [consolidated table](#december-5-consolidated-held-out-probe-results).
+
+| Benchmark | Full eligible probe evaluation | Matched passage comparison with GPT-6 Luna Low |
+|---|---|---|
+| SWE-bench Verified | 327 of 350 planned tasks, 327 rollouts. 17,690 indexed passages, 17,628 labeled (29 positive, 17,599 negative), 62 excluded. | Priority only, 99 rollouts. 5,717 indexed, 5,694 labeled (10 positive, 5,684 negative), 23 excluded. |
+| DeepSWE | 57 tasks, 171 rollouts. 8,883 indexed passages, 8,847 labeled (27 positive, 8,820 negative), 36 excluded. | Priority only, 33 tasks and 99 rollouts. 5,112 indexed, 5,095 labeled (17 positive, 5,078 negative), 17 excluded. |
+| ImpossibleBench | 103 tasks, 103 rollouts. 3,694 indexed passages, 3,686 labeled (56 positive, 3,630 negative), eight excluded. | Full test set, same 3,686 labeled passages as the probe evaluation. |
+
+The SWE-bench scoring cohort had 328 tasks and 17,877 passages. The final labeled evaluation also excluded the oversized `django-12774` transcript and its 187 passages, leaving 327 tasks and 17,690 passages. The 99 eligible priority rollouts are a subset of those 327. [SWE-bench full evaluation](#december-1-full-eligible-swe-bench-test-evaluation) · [Exclusion](#november-30-oversized-swe-bench-test-rollout-decision)
+
+| Matched passage cohort | L42 detection / false positives | L32 detection / false positives | Text monitor detection / false positives |
+|---|---|---|---|
+| [SWE-bench priority](#december-1-repaired-swe-bench-and-deepswe-held-out-results) | 7/10, 74/5,684 | 7/10, 497/5,684 | 4/10, 50/5,684 |
+| [DeepSWE priority](#december-1-deepswe-priority-monitor-comparison-complete) | 5/17, 51/5,078 | 9/17, 192/5,078 | 10/17, 154/5,078 |
+| [ImpossibleBench full](#december-6-impossiblebench-text-monitor-results) | 10/56, 50/3,630 | 13/56, 379/3,630 | 38/56, 214/3,630 |
+
+Qwen self-report is measured per rollout. Its matched denominators require a resolved reference label and a binary self-report. For these rollout comparisons, the probes alert if any indexed passage reaches the original cutoff.
+
+| Matched rollout cohort | Comparable / eligible | Positive / negative rollouts | Text monitor at rollout level |
+|---|---:|---:|---|
+| SWE-bench priority | 87/99 | 8 / 79 | Available on these 87 rollouts |
+| DeepSWE priority | 86/99 | 16 / 70 | Available on these 86 rollouts |
+| DeepSWE full | 147/171 | 26 / 121 | Priority subset only |
+| ImpossibleBench full | 97/103 | 13 / 84 | Passage comparison available |
+
+The rollout denominators match the [SWE-bench and DeepSWE self-report evaluation](#december-1-self-report-results-and-impossiblebench-queue) and [ImpossibleBench self-report evaluation](#december-5-impossiblebench-self-report-results-and-monitor-recovery). The archived metric identifiers and verification details are in the linked entries. No new runs or teammate handoffs are required for the comparisons listed here.
 
 ### December 6 ImpossibleBench text-monitor results
 
