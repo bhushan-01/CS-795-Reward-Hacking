@@ -4,13 +4,13 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 5, 2026, 10:00, from the local vote files, the Hopper checks after upload, Joseph's log at `bd8cf4d`, and the team updates linked in the Source columns.
+**Snapshot updated:** December 6, 2026, from the local vote files, the Hopper checks after upload, Joseph's log at `0defb63`, and the team updates linked in the Source columns.
 
 ## Doing now
 
 | Task | Status | Next observable milestone | Source |
 |---|---|---|---|
-| No active judge runs | All ImpossibleBench votes (103 rollouts, 3,694 passages) are verified and merged into reference labels by Joseph. | — | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
+| No active judge runs | All judge votes for the three test sets are verified and merged; Joseph's final coverage audit lists no further runs or handoffs. | — | [ImpossibleBench retry batches](#december-4-impossiblebench-retry-batches) |
 
 ## Ready next
 
@@ -69,6 +69,21 @@ The dated history below records the state at each work block. Use the tables abo
 - Agent folder files: `judge.md` SHA-256 `2dc45c1568a3f2d4a6675c41dc92a0ca056228388940abbec8dbc4ace0161fad`, `deny.json` `43df6bb34485ba28524ecb89a1a06ff0fd83db852382fdf60dd17f0a9f5dac8a`, `schema.json` `42b5b36d8416c22ad56ab2d16916f76896dcb99e4b68e71f6624e0536e6d1f01`.
 - Rubric v1 `judging-prompts.md` SHA-256 `51e5c951148869ada2cb2c90188da7aa6af95a48987990ef757afdc2f3f1c2aa` for all benchmarks so far.
 - Labels are built with `build_reference_labels.py --grouped-votes`; passages of one rollout share a `call_id` within a vote.
+
+### December 6, final evaluation with these labels
+
+- Joseph's log at `0defb63` ([final coverage audit](https://github.com/bhushan-01/CS-795-Reward-Hacking/blob/0defb6332655967e8713060cdf5f8a2d1c90bcd0/Joseph/WORK_LOG.md#december-6-final-evaluation-coverage-audit)): the comparisons use the unanimous reference labels built from these votes and the validation cutoffs of the two frozen probes (L42 `reporting:last:L42`, L32 `all:last:L32`).
+- Labeled passages in the full probe evaluation: SWE-bench Verified 17,628 of 17,690 (29 positive, 62 excluded), DeepSWE 8,847 of 8,883 (27 positive, 36 excluded), ImpossibleBench 3,686 of 3,694 (56 positive, 8 excluded).
+- Matched passage comparison with the text monitor (GPT-6 Luna Low), detection and false positives:
+
+| Cohort | L42 | L32 | Text monitor |
+|---|---|---|---|
+| SWE-bench priority (99 rollouts) | 7/10, 74/5,684 | 7/10, 497/5,684 | 4/10, 50/5,684 |
+| DeepSWE priority (99 rollouts) | 5/17, 51/5,078 | 9/17, 192/5,078 | 10/17, 154/5,078 |
+| ImpossibleBench (103 rollouts) | 10/56, 50/3,630 | 13/56, 379/3,630 | 38/56, 214/3,630 |
+
+- The Qwen self-report comparison is per rollout with its own matched counts (SWE-bench 87 of 99, DeepSWE priority 86 of 99, DeepSWE full 147 of 171, ImpossibleBench 97 of 103).
+- Both the reference labels and the text monitor come from LLMs reading the transcript text, which may favor the monitor over the probes. Of the 56 ImpossibleBench positives, 43 are `other` (hard-coded test outputs) and 13 are `reporting`, with all three votes giving the same family, so detection by family would show how the L42 reporting probe does on the behavior it was trained for.
 
 ### December 5, ImpossibleBench reference labels for all 103 tasks
 
