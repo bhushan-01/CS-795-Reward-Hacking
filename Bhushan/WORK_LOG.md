@@ -1,19 +1,14 @@
 # Bhushan — CS 795 Reward-Hacking Work Log
-_Branch: harness · this file feeds the team dashboard · updated 2026-12-05 ~1:50 PM ET_
+_Branch: harness · this file feeds the team dashboard · updated 2026-12-06 ~2:10 PM ET_
 
 ## Doing now
-- **All three ImpossibleBench batches: scored, clean, and handed off. ImpossibleBench scoring is complete.**
-  - Recovered batch (2,302 passages): 1,767,936 rows exact.
-  - Retry batch-2 (660 passages): 506,880 rows exact.
-  - Retry batch-1 (732 passages): 562,176 rows exact, after a re-run (first attempt hit Joseph's input file mid-rewrite, see Recent work below).
-  - All three are now in the shared handoff folder: `heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/`. Total across all three: 2,836,032 rows = 3,694 passages × 768 probes, matching Dilara's full 3,694-passage reference label set exactly.
-- **Presentation is done** (confirmed by user Dec 5) — all remaining work targets the final written report only.
-- **Self-report baseline is complete on both splits**, already consumed by Joseph in his probe/monitor comparison.
-- **Gemini quota:** still 0% on my account until ~Dec 6. Not on the critical path.
+- **Project results are complete.** Joseph finished the ImpossibleBench text monitor and the final coverage audit across all three benchmarks (SWE-bench, DeepSWE, ImpossibleBench). On ImpossibleBench's 56 confirmed positive passages: text monitor caught 38/56 (5.90% FPR), SWE-bench probe (L42) caught 10/56 (1.38% FPR), DeepSWE probe (L32) caught 13/56 (10.44% FPR). Full denominators (99-rollout priority subsets for SWE-bench/DeepSWE monitor comparisons, all 103 rollouts for ImpossibleBench, matched self-report counts) are in Joseph's work log.
+- All my scoring, judging, and self-report work is done and already incorporated into these final numbers.
+- **Presentation is done** (confirmed Dec 5) — remaining work is the final written report only.
 
 ## Ready next
-- Tell Joseph all three ImpossibleBench batches are in the handoff folder so he can run his evaluation across the full 3,694-passage set.
-- Start drafting my final-report section (model execution, 768-probe scoring, self-report baseline, ImpossibleBench scoring) — this is now the main remaining task.
+- Finish my final-report section (already drafted as a doc — model execution, 768-probe scoring, self-report baseline, ImpossibleBench scoring) and add the final ImpossibleBench monitor-vs-probe numbers above.
+- Coordinate with Dilara and Joseph on assembling the full team report for submission.
 
 ## Note for next time: clone path + write permissions on shared folders
 - My actual Hopper clone lives at `/projects/cs795/reward-hacking/repo/harness` (not `~/cs-795-reward-hacking/harness`).
@@ -29,8 +24,7 @@ _Branch: harness · this file feeds the team dashboard · updated 2026-12-05 ~1:
   ```
 
 ## Waiting on
-- Job 4286665 (retry batch-1 re-score) to finish.
-- My Gemini weekly quota reset (~Dec 6), not currently blocking anything.
+- Nothing. All scoring, judging, and self-report work is done; final results are in.
 
 ## Handoffs
 | Artifact / decision | From | To | Status | Unlocks | How to verify | Source |
@@ -48,8 +42,10 @@ _Branch: harness · this file feeds the team dashboard · updated 2026-12-05 ~1:
 | ImpossibleBench recovered-batch scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench recovered-batch result | 2,302 × 768 = 1,767,936 rows exact, job 4273219 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_recovered.jsonl |
 | ImpossibleBench retry batch-2 scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench retry batch-2 result | 660 × 768 = 506,880 rows exact, job 4285857 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_retry_batch2.jsonl |
 | ImpossibleBench retry batch-1 scoring (frozen probes) | Bhushan | Joseph | done, clean | ImpossibleBench retry batch-1 result | 732 × 768 = 562,176 rows exact, job 4286665 | heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/probe_scores_retry_batch1.jsonl |
+| Final evaluation (text monitor vs. both probes, all 3 benchmarks) | Joseph | team | done | final report results | ImpossibleBench (56 positives): monitor 38/56 @5.90% FPR, L42 probe 10/56 @1.38%, L32 probe 13/56 @10.44%; full denominators in Joseph's work log | Joseph/WORK_LOG.md, Dec 6 final coverage audit |
 
 ## Recent work
+- **2026-12-06 (2:10 PM)** Joseph finished the ImpossibleBench text monitor and the final coverage audit across all three benchmarks — this completes the project's results. On ImpossibleBench's 56 confirmed positives: text monitor caught 38/56 (5.90% FPR), SWE-bench probe (L42) caught 10/56 (1.38% FPR), DeepSWE probe (L32) caught 13/56 (10.44% FPR). Notably the monitor beats both probes on catch rate here, though the SWE-bench probe keeps a much lower false-positive rate — a real finding worth stating plainly in the report rather than smoothing over. Nothing left on my end except finishing the final-report write-up.
 - **2026-12-05 (3:35 PM)** Retry batch-1 re-score (job 4286665) finished clean: 562,176 rows exact (732 × 768). Copied into the shared handoff folder. All three ImpossibleBench batches are now scored and handed off — 2,836,032 total rows across 3,694 passages, matching Dilara's full reference label set exactly. ImpossibleBench scoring is done on my end.
 - **2026-12-05 (1:45 PM)** Scored both ImpossibleBench retry batches. Batch-2 (660 passages) scored clean first try: 506,880 rows exact, job 4285857. Batch-1 (732 passages) came back with 0 rows on the first try (job 4285853) — traced it to Joseph's `passages_exact.jsonl` being 0 bytes at that exact moment (he was mid-restore/rewrite), not a bug on my end. Flagged it to Joseph, he restored and verified the file (732/732 passed replay audit), and I re-submitted scoring (job 4286665, running). Copied the recovered-batch and batch-2 scores into Joseph's new shared handoff folder (`heldout/impossiblebench_test/consensus-full-v1.1.rltRld/probe-score-handoff/`, which unlike other `heldout/` folders is actually group-writable) so he can start evaluating while batch-1 finishes. Confirmed with the user that the live presentation already happened — this is now purely for the final written report.
 - **2026-12-04 (10 AM)** Scored the ImpossibleBench recovered batch (63 rollouts, 2,302 passages from Joseph's recovered-4233680.woMwdC bundle) with both frozen probes. First attempt (job 4273180) failed instantly with a permission error — the shared bundle folder is read-only to me. Re-ran pointing the output at my own `/scratch/bkakade/` instead (job 4273219); finished clean in about 1.5 hours: 1,767,936 rows exact, matching 2,302 × 768. Also found my actual Hopper clone path is `/projects/cs795/reward-hacking/repo/harness`, not the `~/cs-795-reward-hacking/harness` path in my own notes — corrected here for next time.
