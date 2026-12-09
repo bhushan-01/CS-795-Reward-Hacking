@@ -65,6 +65,12 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 9 private Hopper archive published
+
+- Published the [private Hopper archive](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive) under tag `cs795-hopper-archive`. The three tarballs preserve validation and test rollouts and token logs, readable judging and baseline outputs, and candidate scores and passage indexes. The canonical ImpossibleBench votes and scores are included.
+- Verified all 20 required download links on the published release. The 15 required activation parts reconstructed the byte-exact 8,004,050,750-byte production tensor locally. Its SHA-256 is `92c3350d92ff9dc608a3efa29b85db9eb4760cdd8a5b44744f7cf0e27b27e562`. The release includes `ARCHIVE-SHA256SUMS.txt`, the original activation checksum, and restoration commands. The required data files total 9,112,890,418 bytes.
+- Excluded the model cache, virtual environments, and one unreadable nested working copy. Verification compared all original data checksums with Hopper locally and checked the stored release attachments and links on GitHub.
+
 ### December 9 submitted-layout verification
 
 - `python review-evidence/verify_results.py --bootstrap` passed on the submitted layout with the corrected evaluator import. It verified SHA-256 checksums for 54 files, all 12 passage reports including task-bootstrap intervals, and four matched rollout cohorts. [PR #7](https://github.com/bhushan-01/CS-795-Reward-Hacking/pull/7)
