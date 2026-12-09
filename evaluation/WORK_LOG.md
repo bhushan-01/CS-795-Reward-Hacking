@@ -65,6 +65,10 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 9 submitted-layout verification
+
+- `python review-evidence/verify_results.py --bootstrap` passed on the submitted layout with the corrected evaluator import. It verified SHA-256 checksums for 54 files, all 12 passage reports including task-bootstrap intervals, and four matched rollout cohorts. [PR #7](https://github.com/bhushan-01/CS-795-Reward-Hacking/pull/7)
+
 ### December 9 archive and review checkpoint
 
 - The private release draft has the three raw tarballs, both checksum manifests, activation volumes 00 and 05, both verified halves of volume 01, and the first half of volume 02. Chrome remains open on the outstanding transfers. The complete Hopper download and original-volume checksums are preserved locally. Publication is pending the remaining activation coverage and a checksum manifest for the final attachment list.
