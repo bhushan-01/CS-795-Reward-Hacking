@@ -72,6 +72,11 @@ The dated history below records the state at each work block. Use the tables abo
 
 - The bundled transfer completed at 7,172,659,200 bytes (SHA-256 prefix `4fe79dddac69`). Verified each of the nine data assets against its Hopper checksum and verified that all six activation volumes concatenate to the original SHA-256 `92c3350d92ff9dc608a3efa29b85db9eb4760cdd8a5b44744f7cf0e27b27e562`. The GitHub draft shows the rollout, judge, score-grid, and first activation attachments. Five activation uploads are in progress.
 
+### December 9 release transfer and review verification
+
+- Confirmed the private release draft retains the rollout, judging, and score-grid archives, activation part 00, and both checksum manifests. GitHub's first batch upload failed at activation part 01. Retried parts 01–05 individually and checked the saved asset list. The activation archive requires all six parts before publication.
+- Verified a fallback split for activation parts 01–04 against their original SHA-256 digests. Reran `python review-evidence/verify_results.py --bootstrap` locally and verified 54 file checksums, 12 passage reports with task-bootstrap intervals, and four matched rollout cohorts.
+
 ### December 8 raw Hopper archive staging
 
 - Created the `cs795-hopper-archive` tag at `33bee88` and a private release draft. Staged three compressed archives and six activation volumes at `/scratch/jderoma/cs795-raw-backup.AQCvdn/` with SHA-256 manifests. Slurm jobs `4324771_0`, `4324771_2`, `4324776_1`, and `4324767_3` packaged the production rollouts and token logs, readable judge and baseline outputs, full candidate score exports, and the 8,004,050,750-byte production activation archive. The canonical ImpossibleBench retry votes are available. A nested working copy was unreadable and omitted.
