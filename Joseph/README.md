@@ -123,6 +123,17 @@ Use the strict option for a format check. An explicit `null` is valid. Without t
 
 For three grouped reference passes, save parsed votes as flat passage-level JSONL and invoke `build_reference_labels.py` with the grouped request file and `--grouped-votes`. Preserve the actual provider call ID on each row. A call ID can be shared within one rollout and vote pass. Reusing it across passes or rollouts is rejected. Check coverage and positive evidence on known-answer cases before freezing any grouped prompting procedure.
 
+Use this command to audit the three vote passes for a held-out priority cohort. Supply the original archive, assignment and rubric so the metadata hashes match the judging sessions.
+
+```bash
+python Joseph/merge_judge_votes.py --priority-only \
+  --requests "$REQUESTS" --assignment "$ASSIGNMENT" --prompts "$PROMPTS" \
+  --dilara "$DILARA_VOTES" --bhushan "$BHUSHAN_VOTES" \
+  --out "$PRIORITY_CONSENSUS" --report "$NEW_COVERAGE_REPORT"
+```
+
+For SWE-bench test, also pass `--exclusions "$JUDGING_EXCLUSIONS"` with the published `judging-exclusions-20261130.json`. The report lists missing votes, votes from assigned rollouts outside the cohort, and exact passage IDs with vote problems. It writes consensus only after all three passes cover the cohort. The existing label rules record invalid, uncertain or split votes as unscorable. Join the resulting labels to the audited score exports using the four-part passage key.
+
 For held-out SWE-bench Verified or DeepSWE, use the same command with `--split test` and the frozen test passage index. The default split is validation. Both modes reject task IDs outside the selected split.
 
 ### Evaluate a frozen probe on held-out passages
