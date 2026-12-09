@@ -65,6 +65,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 9 raw backup transfer resumed
+
+- Verified that the private GitHub release draft retains both `rollouts.tar.gz` and `judgments-readable.tar.gz`. Locally verified `dataset_activations.npz.part-00` (1,468,006,400 bytes, SHA-256 prefix `812b8f2ec0de`) and started its upload.
+- Slurm job `4331116` completed in 31 seconds and staged `remaining-hopper-bundle.tar` (7,172,659,200 bytes) with the score grids, activation parts 01–05, and checksum manifests. The browser automation stalled on that download. Direct SSH verified the host identity using the OnDemand session, but the account requires interactive credentials. Awaiting the bundle download to verify all six parts against the original activation checksum and publish the release.
+
 ### December 8 raw Hopper archive staging
 
 - Created the `cs795-hopper-archive` tag at `33bee88` and a private release draft. Staged three compressed archives and six activation volumes at `/scratch/jderoma/cs795-raw-backup.AQCvdn/` with SHA-256 manifests. Slurm jobs `4324771_0`, `4324771_2`, `4324776_1`, and `4324767_3` packaged the production rollouts and token logs, readable judge and baseline outputs, full candidate score exports, and the 8,004,050,750-byte production activation archive. The canonical ImpossibleBench retry votes are available. A nested working copy was unreadable and omitted.
