@@ -43,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 8 | Preserved verified Hopper results in GitHub. | Course staff can review the pipeline and recompute the recorded metrics without Hopper. | [Review evidence](../review-evidence/README.md) |
 | Dec 8 | Passed all three offline harness tests on Hopper. | Verified the merged rollout and passage plumbing with the cached Qwen tokenizer. | [Hopper verification](#december-8-hopper-offline-harness-verification) |
 | Dec 8 | Integrated the three completed project branches and checked the merged code. | One GitHub source for the full project and verified results. | [Repository integration](#december-8-final-repository-integration) |
 | Dec 6 | Reconciled final probe, monitor, and self-report evaluation cohorts. | Verified full-test, priority, and matched rollout denominators for each benchmark. | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
@@ -63,6 +64,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 8 durable course review evidence
+
+- Exported the fitted archive of 768 probe directions, both frozen settings, validation rankings and coverage audits, test exclusions and assignments, final passage metric JSONs, and matched self-report and monitor results from Hopper. Preserved 30,267 indexed held-out passages as ID-keyed scores, reference labels and monitor flags. The review bundle includes 54 SHA-256-verified Hopper files plus the export and verification code.
+- Independently recomputed AUROC, detection and false-positive rates for all 12 passage reports, the original task-bootstrap intervals, and the confusion counts for four matched rollout cohorts. The final Hopper transfer archive checksum is `4c465f1ae8cb2624ae5eb3b5c640c7897d6bf9aa463360b41318d9440364bacd`. [Reviewer entry point](../review-evidence/README.md)
+- Raw trajectories, judge and monitor transcripts, all-candidate score grids, model weights, and activation tensors remain in their existing project storage. The archived package supports review of the recorded results and methodology from GitHub. A raw end-to-end replay still requires access to the original project storage or a separately approved archive.
 
 ### December 8 Hopper offline harness verification
 

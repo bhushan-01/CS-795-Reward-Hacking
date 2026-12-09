@@ -2,7 +2,7 @@
 
 Start with the [three-week team guide](guides/three-week-experiment-guide.md) for assignments and handoffs. Read the [experiment context guide](guides/full-experiment-context.md) for the research question and methods.
 
-For the completed experiment, see the [team dashboard](TEAM_DASHBOARD.md) and [final evaluation coverage audit](Joseph/WORK_LOG.md#december-6-final-evaluation-coverage-audit).
+For the completed experiment, start with the [review evidence and verification instructions](review-evidence/README.md), then see the [team dashboard](TEAM_DASHBOARD.md) and [final evaluation coverage audit](Joseph/WORK_LOG.md#december-6-final-evaluation-coverage-audit).
 
 | Folder | Purpose |
 | --- | --- |
