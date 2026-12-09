@@ -6,3 +6,11 @@ Keep the work log dashboard sections `Doing now`, `Ready next`, `Waiting on`, `H
 
 ## Bhushan — CS 795
 For Bhushan CS 795 benchmark and scoring tasks, follow Bhushan/AGENTS.md and update Bhushan/WORK_LOG.md after every substantive work block.
+
+## Dilara's CS 795 tasks
+
+For Dilara's CS 795 work (reference judge runs and vote handoffs), update [Dilara/WORK_LOG.md](Dilara/WORK_LOG.md) on the `judge` branch after each substantive work block. Update both the snapshot at the top (`Doing now`, `Ready next`, `Waiting on`, `Handoffs`, `Done recently`) and the dated `Recent work` history, and preserve the existing history. Use December 2, 2026 as the team deadline.
+
+For each vote handoff, record the benchmark, split, assignment group, vote number, saved and missing counts, and the Hopper paths of the vote JSONL, its `.meta.json` and its raw log. Record the request archive, assignment CSV, rubric and judge settings used, and note any interrupted or resumed run whose metadata is incomplete. Mark an uploaded vote `available for verification` until the intake checks pass. When a handoff completes a dependency, update the handoff and the matching task in the same work block. If a status cannot be verified, record the last verified state and what needs checking.
+
+Keep raw transcripts, model responses and bulk exports on Hopper, not in the repository. Commit and push to `judge`, then verify that the updated log is visible on the remote branch.
