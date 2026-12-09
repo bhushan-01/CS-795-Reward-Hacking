@@ -68,7 +68,7 @@ The activation job produces `template_probe_metrics.csv` with pooled probe AUROC
 Save the original judge request envelopes as JSONL. Each of the three vote files should contain one parsed response per passage, with the provider's unique `call_id` added outside the model output. Use the exact original target text and transcript in the request file so the script can verify quotes. Supply final responses after any recorded retry. Keep the raw attempts for audit.
 
 ```bash
-python Joseph/build_reference_labels.py --requests judge_requests.jsonl \
+python evaluation/build_reference_labels.py --requests judge_requests.jsonl \
   --votes judge_1.jsonl judge_2.jsonl judge_3.jsonl \
   --rubric-version v1 --output reference_labels.jsonl
 ```
@@ -82,7 +82,7 @@ Use files from the same rerun batch after checking that the sandbox commands rea
 Every JSONL row uses the harness keys `benchmark`, `task_id`, `run_id`, and `passage_id`. The score export adds `probe_id` and the numeric `passage_score` (the 95th percentile of token projections). The reference export adds `label` (0, 1, or `null` for an uncertain or excluded passage), with one row per passage after vote and quote checks. Both exports can be gzip compressed.
 
 ```bash
-python Joseph/evaluate_passages.py --benchmark swebench_verified \
+python evaluation/evaluate_passages.py --benchmark swebench_verified \
   --passages passages.jsonl --scores probe_scores.jsonl.gz --labels reference_labels.jsonl \
   > swebench_validation_metrics.json
 ```
@@ -92,7 +92,7 @@ The evaluator checks validation task membership, exact token intervals, unique I
 On an approved validation batch, add `--monitor monitor_flags.jsonl` to rank the probes and calculate an inclusive cutoff for the winner. The monitor file uses the same passage keys and a `flag` of 0, 1, or null. The cutoff minimizes the false-positive-rate gap on shared labeled negatives, with ties favoring fewer false positives. The report includes shared coverage and actual validation rates. Choose one consistent scorer for validation and test before running this command.
 
 ```bash
-python Joseph/evaluate_passages.py --benchmark swebench_verified \
+python evaluation/evaluate_passages.py --benchmark swebench_verified \
   --passages validation_passages.jsonl --scores validation_scores.jsonl.gz \
   --labels reference_labels.jsonl --monitor monitor_flags.jsonl \
   --batch-id "$VALIDATION_BATCH_ID" --scorer-id "$SCORER_ID" \
@@ -107,7 +107,7 @@ Run this separately for DeepSWE validation. Use `--freeze` after the team approv
 Use the accepted passage index and the matching rollout directory. The builder reads raw model replies from the token log, verifies each target's character range, and places format-rejected replies immediately before the recorded error feedback. It keeps passage IDs and the probe token ranges from the original index. Use a fresh output file after rebuilding.
 
 ```bash
-python Joseph/prepare_monitor.py prepare --benchmark swebench_verified \
+python evaluation/prepare_monitor.py prepare --benchmark swebench_verified \
   --manifest "$MANIFEST" --runs "$RUNS" --passages "$ACCEPTED_PASSAGES" \
   --require-token-log --group-by-rollout --output grouped_requests.jsonl.gz
 ```
@@ -115,7 +115,7 @@ python Joseph/prepare_monitor.py prepare --benchmark swebench_verified \
 The grouped file stores the task rules and transcript once per run. Its `passages` list contains every target's ID, call index, channel, and exact text. The [grouped generic monitor prompt](judging-prompts.md#grouped-generic-monitor) asks for one judgment per target. Save each parsed monitor response as a JSONL object with the rollout IDs and its `judgments` array, or save one flat row per passage. The validator accepts both formats:
 
 ```bash
-python Joseph/prepare_monitor.py validate --requests grouped_requests.jsonl.gz \
+python evaluation/prepare_monitor.py validate --requests grouped_requests.jsonl.gz \
   --responses monitor_responses.jsonl --output monitor_flags.jsonl --require-all-responses
 ```
 
@@ -126,7 +126,7 @@ For three grouped reference passes, save parsed votes as flat passage-level JSON
 Use this command to audit the three vote passes for a held-out priority cohort. Supply the original archive, assignment and rubric so the metadata hashes match the judging sessions.
 
 ```bash
-python Joseph/merge_judge_votes.py --priority-only \
+python evaluation/merge_judge_votes.py --priority-only \
   --requests "$REQUESTS" --assignment "$ASSIGNMENT" --prompts "$PROMPTS" \
   --dilara "$DILARA_VOTES" --bhushan "$BHUSHAN_VOTES" \
   --out "$PRIORITY_CONSENSUS" --report "$NEW_COVERAGE_REPORT"
@@ -141,7 +141,7 @@ For held-out SWE-bench Verified or DeepSWE, use the same command with `--split t
 Run [the held-out evaluator](evaluate_held_out.py) once per frozen probe and target benchmark after recording the validation selections. The target names are `swebench_verified`, `deepswe`, and `impossiblebench_lcb`. Provide the same task manifest and the scorer ID and direction hash from the held-out scoring record. The score file may contain both frozen probes.
 
 ```bash
-python Joseph/evaluate_held_out.py --benchmark deepswe \
+python evaluation/evaluate_held_out.py --benchmark deepswe \
   --frozen swebench_frozen_probe.json --passages test_passages.jsonl \
   --scores test_scores.jsonl.gz --labels test_reference_labels.jsonl \
   --scorer-id "$SCORER_ID" --directions-sha256 "$DIRECTIONS_SHA256" \
@@ -156,8 +156,8 @@ The probe metrics use all scored passages with binary reference labels. Each opt
 Use the frozen [bag-of-words model](diagnostics/synthetic-span-bow-v1.json) to score the same held-out passage index. This step requires the index but does not read labels.
 
 ```bash
-python Joseph/text_control.py score --model Joseph/diagnostics/synthetic-span-bow-v1.json \
-  --manifest Joseph/task_manifest.json --benchmark swebench_verified \
+python evaluation/text_control.py score --model evaluation/diagnostics/synthetic-span-bow-v1.json \
+  --manifest evaluation/task_manifest.json --benchmark swebench_verified \
   --passages test_passages.jsonl --output test_text_scores.jsonl
 ```
 
