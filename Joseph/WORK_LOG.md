@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 6, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 8, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -43,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 8 | Integrated the three completed project branches and checked the merged code. | One GitHub source for the full project and verified results. | [Repository integration](#december-8-final-repository-integration) |
 | Dec 6 | Reconciled final probe, monitor, and self-report evaluation cohorts. | Verified full-test, priority, and matched rollout denominators for each benchmark. | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
 | Dec 6 | Completed and verified all 3,694 ImpossibleBench text-monitor judgments. | Matched comparison against both frozen probes on 3,686 reference-labeled passages. | [ImpossibleBench monitor results](#december-6-impossiblebench-text-monitor-results) |
 | Nov 30 | Evaluated both frozen probes on SWE-bench priority and staged six targeted repairs. | Repair reruns and a directly comparable updated priority result. | [SWE-bench priority results and repairs](#november-30-swe-bench-priority-evaluation-before-repairs) |
@@ -61,6 +62,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 8 final repository integration
+
+- Combined the completed evaluation (`0defb63`), harness (`c67d309`), and judge (`0dfb714`) branches for [PR #2](https://github.com/bhushan-01/CS-795-Reward-Hacking/pull/2). Reconciled the three owners' work-log instructions and included the two local guide updates for LLM-only reference labels. The dataset branch was already in `main`. Confirmed the Layer 63 patch on the standalone branch has the same patch ID as the harness fix `fdfa691`.
+- Kept the evaluator and vote-merge code from the completed evaluation branch. The older local copies lacked the final cohort handling, and the extra score-audit file had the same content as the tracked one. Corrected the dashboard to show the finished 103-rollout ImpossibleBench set, its 2,836,992 verified score rows, and DeepSWE's 3,572 passages per vote for the transferred shard.
+- Verified the original team branch tips and their integrated code trees. Python compilation and seven evaluation CLI checks passed. The offline judge suite passed with both rubrics against the merged label builder, and the synthetic probe test recovered the planted signal (AUROC 1.000 on the planted layer). The harness manifest test passed. The full offline harness suite was not rerun successfully on Windows because the dependency installation did not finish. The harness code was carried over without changes. Results and raw experiment data stay in their existing storage.
 
 ### December 6 final evaluation coverage audit
 
