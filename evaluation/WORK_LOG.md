@@ -4,7 +4,7 @@
 
 **Team deadline:** December 2, 2026
 
-**Snapshot updated:** December 8, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
+**Snapshot updated:** December 9, 2026, from the verified records below. Job states reflect the last recorded Hopper check.
 
 ## Doing now
 
@@ -64,6 +64,27 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 9 raw backup transfer resumed
+
+- Verified that the private GitHub release draft retains both `rollouts.tar.gz` and `judgments-readable.tar.gz`. Locally verified `dataset_activations.npz.part-00` (1,468,006,400 bytes, SHA-256 prefix `812b8f2ec0de`) and started its upload.
+- Slurm job `4331116` completed in 31 seconds and staged `remaining-hopper-bundle.tar` (7,172,659,200 bytes) with the score grids, activation parts 01–05, and checksum manifests. The browser automation stalled on that download. Direct SSH verified the host identity using the OnDemand session, but the account requires interactive credentials. Awaiting the bundle download to verify all six parts against the original activation checksum and publish the release.
+
+- The bundled transfer completed at 7,172,659,200 bytes (SHA-256 prefix `4fe79dddac69`). Verified each of the nine data assets against its Hopper checksum and verified that all six activation volumes concatenate to the original SHA-256 `92c3350d92ff9dc608a3efa29b85db9eb4760cdd8a5b44744f7cf0e27b27e562`. The GitHub draft shows the rollout, judge, score-grid, and first activation attachments. Five activation uploads are in progress.
+
+### December 9 release transfer and review verification
+
+- Confirmed the private release draft retains the rollout, judging, and score-grid archives, activation part 00, and both checksum manifests. GitHub's first batch upload failed at activation part 01. Retried parts 01–05 individually and checked the saved asset list. The activation archive requires all six parts before publication. Rechecked the release draft separately from the live transfers. The published archive link remains pending.
+- Verified a fallback split for activation parts 01–04 against their original SHA-256 digests. Reran `python review-evidence/verify_results.py --bootstrap` locally and verified 54 file checksums, 12 passage reports with task-bootstrap intervals, and four matched rollout cohorts.
+
+- GitHub's current submission branch uses `evaluation/WORK_LOG.md`. Carried forward these entries from the staging branch while preserving the rewritten history and the team’s repository layout.
+
+### December 8 raw Hopper archive staging
+
+- Created the `cs795-hopper-archive` tag at `33bee88` and a private release draft. Staged three compressed archives and six activation volumes at `/scratch/jderoma/cs795-raw-backup.AQCvdn/` with SHA-256 manifests. Slurm jobs `4324771_0`, `4324771_2`, `4324776_1`, and `4324767_3` packaged the production rollouts and token logs, readable judge and baseline outputs, full candidate score exports, and the 8,004,050,750-byte production activation archive. The canonical ImpossibleBench retry votes are available. A nested working copy was unreadable and omitted.
+- Verified the downloaded rollout archive against Hopper (`1e8e8767f9718f5d6deba25366a5ef0982e099f7706b89a2742ab2d0b9ea2007`) and started the private release upload. The other volumes are staged on Hopper. Browser transfers stalled and the SSH client could not verify the Hopper host key, so the complete GitHub backup remains pending.
+
+- Confirmed the rollout archive is attached to the private release draft. Verified the 201,407,979-byte judge and evaluation archive from the manual OnDemand download against SHA-256 `3dc5ad184f42322ef54f6eec568a83e8407642567cf3900afb073266c68513f6` and started its upload. The score grid and six activation volumes still require transfer.
 
 ### December 8 durable course review evidence
 
