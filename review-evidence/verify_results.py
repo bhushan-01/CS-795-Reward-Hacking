@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / "Joseph"))
+sys.path.insert(0, str(ROOT.parent / "evaluation"))
 from evaluate_held_out import detector_metrics, task_bootstrap, with_intervals
 
 KEYS = ("benchmark", "task_id", "run_id", "passage_id")
