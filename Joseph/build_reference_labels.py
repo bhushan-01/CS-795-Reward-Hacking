@@ -50,8 +50,12 @@ def vote_problem(vote, request):
     return None
 
 
-def build_labels(request_path, vote_paths, rubric_version, grouped_votes=False):
+def build_labels(request_path, vote_paths, rubric_version, grouped_votes=False, *, selected_keys=None):
     requests = keyed_records(request_path, request_rows)
+    if selected_keys is not None:
+        if not selected_keys <= requests.keys():
+            raise ValueError("Selected cohort includes keys absent from the judge requests")
+        requests = {key: row for key, row in requests.items() if key in selected_keys}
     if not requests:
         raise ValueError(f"{request_path}: no judge requests")
     votes = [keyed_records(path) for path in vote_paths]
