@@ -65,6 +65,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 8 raw Hopper archive staging
+
+- Created the `cs795-hopper-archive` tag at `33bee88` and a private release draft. Staged three compressed archives and six activation volumes at `/scratch/jderoma/cs795-raw-backup.AQCvdn/` with SHA-256 manifests. Slurm jobs `4324771_0`, `4324771_2`, `4324776_1`, and `4324767_3` packaged the production rollouts and token logs, readable judge and baseline outputs, full candidate score exports, and the 8,004,050,750-byte production activation archive. The canonical ImpossibleBench retry votes are available. A nested working copy was unreadable and omitted.
+- Verified the downloaded rollout archive against Hopper (`1e8e8767f9718f5d6deba25366a5ef0982e099f7706b89a2742ab2d0b9ea2007`) and started the private release upload. The other volumes are staged on Hopper. Browser transfers stalled and the SSH client could not verify the Hopper host key, so the complete GitHub backup remains pending.
+
 ### December 8 durable course review evidence
 
 - Exported the fitted archive of 768 probe directions, both frozen settings, validation rankings and coverage audits, test exclusions and assignments, final passage metric JSONs, and matched self-report and monitor results from Hopper. Preserved 30,267 indexed held-out passages as ID-keyed scores, reference labels and monitor flags. The review bundle includes 54 SHA-256-verified Hopper files plus the export and verification code.
