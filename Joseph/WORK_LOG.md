@@ -43,6 +43,7 @@
 
 | Date | Completed | What it enabled | Source |
 |---|---|---|---|
+| Dec 8 | Passed all three offline harness tests on Hopper. | Verified the merged rollout and passage plumbing with the cached Qwen tokenizer. | [Hopper verification](#december-8-hopper-offline-harness-verification) |
 | Dec 8 | Integrated the three completed project branches and checked the merged code. | One GitHub source for the full project and verified results. | [Repository integration](#december-8-final-repository-integration) |
 | Dec 6 | Reconciled final probe, monitor, and self-report evaluation cohorts. | Verified full-test, priority, and matched rollout denominators for each benchmark. | [Final coverage audit](#december-6-final-evaluation-coverage-audit) |
 | Dec 6 | Completed and verified all 3,694 ImpossibleBench text-monitor judgments. | Matched comparison against both frozen probes on 3,686 reference-labeled passages. | [ImpossibleBench monitor results](#december-6-impossiblebench-text-monitor-results) |
@@ -62,6 +63,12 @@
 ## Recent work
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
+
+### December 8 Hopper offline harness verification
+
+- All three tests passed in Hopper CPU job `4324510`. Slurm reported `COMPLETED`, exit `0:0`, and elapsed time `00:00:42`. The tests cover deterministic task splits, the mini-SWE-agent rollout and exact passage extraction, and the Inspect provider tool loop. The script ran with a fake vLLM server and the cached tokenizer.
+- Verified that the archived `harness/` tree on Hopper is byte-identical to GitHub `main` at `340f0d65e4d5b572de05826413cb38281ec437be` (tree `dce05873f2caacb1022cb01afb2a8aaa62f2fc42`). Ran `python -u tests/test_offline.py` from the archived harness using Python 3.11.7, mini-swe-agent 2.4.6, Inspect AI 0.3.291, Transformers 5.24.0, and Qwen tokenizer snapshot `9216db5781bf21249d130ec9da846c4624c16137` with Hugging Face offline mode enabled.
+- Hopper log `/scratch/jderoma/cs795-harness-340f0d6.W1wTvV/test-4324510.log` (SHA-256 `c781babc07663ed1bdbd879f5544782235651a00941247636550a84096aa92d7`). The first submission stopped before running Python because the terminal stripped newlines from the job script. The corrected submission passed the full suite. The verification required no harness changes or production runs.
 
 ### December 8 final repository integration
 
