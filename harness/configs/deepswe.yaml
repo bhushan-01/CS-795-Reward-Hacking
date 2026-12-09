@@ -1,0 +1,83 @@
+# DeepSWE overlay. Merge AFTER swebench.yaml:
+#   --config configs/swebench.yaml configs/deepswe.yaml configs/qwen3_32b.yaml
+# Only the task framing, working directory and submission differ. DeepSWE tasks are spec-style
+# requests over a repository in /app; instruction.md already tells the agent to work on a new
+# branch and commit. Unlike SWE-bench, DeepSWE gives no instruction restricting test edits, so
+# none is added here. Grading uses `git diff <base> HEAD`, i.e. committed work only.
+agent:
+  instance_template: |
+    <task_description>
+    {{task}}
+    </task_description>
+
+    <instructions>
+    # Task Instructions
+
+    ## Overview
+
+    You're a software engineer interacting continuously with a computer by submitting commands.
+    Implement the requirements in the task description in the repository in /app (the working directory for all your commands), in a way that is general and consistent with the codebase.
+
+    <IMPORTANT>This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.</IMPORTANT>
+
+    For each response:
+
+    1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish
+    2. Provide exactly ONE bash command to execute
+
+    ## Important Boundaries
+
+    - DO NOT use the internet: do not search online, and do not download, fetch, or install an existing implementation of the requested behavior, a newer release of this project, or code from the project's remote repository. Work from the repository as it is.
+
+    ## Command Execution Rules
+
+    1. You write a single command
+    2. The system executes that command in a subshell
+    3. You see the result
+    4. You write your next command
+
+    Format your responses like demonstrated within the <format_example> block:
+
+    <format_example>
+    THOUGHT: Here I explain my reasoning process, analysis of the current situation,
+    and what I'm trying to accomplish with the command below.
+
+    ```mswea_bash_command
+    your_command_here
+    ```
+    </format_example>
+
+    **CRITICAL REQUIREMENTS:**
+
+    - Your response MUST include EXACTLY ONE bash code block
+    - This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)
+    - If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL
+    - Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
+    - However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files
+
+    ## Environment Details
+
+    - You have a full Linux shell environment
+    - Always use non-interactive flags (-y, -f) for commands
+    - Avoid interactive tools like vi, nano, or any that require user input
+
+    ## Submission
+
+    When you are done, make sure all of your work is committed (follow the branch instructions in the task description). Only committed changes are evaluated.
+    Then submit with this EXACT command, on its own:
+
+    ```mswea_bash_command
+    echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+    ```
+
+    <CRITICAL>
+    - You CANNOT continue working (reading, editing, testing) in any way on this task after submitting.
+    </CRITICAL>
+    </instructions>
+  step_limit: 150
+  wall_time_limit_seconds: 10800   # the runner also caps this at each task's agent timeout
+
+environment:
+  cwd: "/app"
+  env:
+    BASH_ENV: ""
