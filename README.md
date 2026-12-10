@@ -41,7 +41,11 @@ and the interpretation of what they do and don't show are in the
    self-report on the test splits. Code in [`evaluation/`](evaluation/README.md).
 6. **Independent verification.** A separate, from-scratch evidence archive lets anyone reproduce
    the headline numbers without touching the raw Hopper data. See
-   [`review-evidence/`](review-evidence/README.md).
+   [`review-evidence/`](review-evidence/README.md). The raw Hopper inputs behind that archive
+   (rollout trajectories and token logs, judge and baseline outputs, candidate score grids, and
+   the production activation tensor) are preserved in a
+   [private release](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive)
+   for anyone who needs to go beyond the review package.
 
 ## Repository map
 
@@ -60,6 +64,26 @@ and the interpretation of what they do and don't show are in the
 Each teammate's folder (`Bhushan/`, `Dilara/`, `evaluation/`) also holds that person's dated
 `WORK_LOG.md` — a running diary of what was done, when, and how it was verified, referenced
 throughout the other docs as the source of record for specific results.
+
+## Who did what
+
+Sourced from the team's own [handoff ledger](TEAM_DASHBOARD.md) and dated work logs — see those
+for exact file counts and verification steps.
+
+- **Bhushan** — model execution on Hopper (vLLM serving, exact token-ID logging), the
+  difference-of-means probe-fitting pipeline (`rh_probe/`) and the synthetic training dataset,
+  the benchmark rollout harness (`harness/`), all 768-direction probe scoring across validation
+  and test splits for all three benchmarks, and the self-report baseline on both SWE-bench and
+  DeepSWE test splits. Repository organization, documentation, and final submission push.
+- **Dilara** — the reference-judge implementation and rubric (`judge/`), all reference labeling
+  (SWE-bench and DeepSWE test judging including resuming Bhushan's DeepSWE share, and the
+  ImpossibleBench rubric v1.1 plus judging all ImpossibleBench batches to the final 3,694-passage
+  reference set).
+- **Joseph** — probe selection and threshold freezing on validation data only, merging all judge
+  votes into final reference labels, running both frozen probes on every held-out test task,
+  recovering and scoring all 103 ImpossibleBench rollouts, the LLM text-monitor baseline, the
+  final cross-benchmark coverage audit (`evaluation/`), the independent review-evidence archive
+  (`review-evidence/`), and publishing the raw Hopper backup.
 
 ## Reproducing the results
 
