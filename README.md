@@ -7,6 +7,13 @@ dataset of honest/reward-hacking transcript pairs — generalizes to detect rewa
 real agent rollouts on held-out coding benchmarks, and how it compares to a generic LLM text
 monitor and to the model's own self-report.
 
+**For the instructor and TA:** the fastest way to check this project's results against the
+report is [Reproducing the results](#reproducing-the-results) below — two commands, no GPU or
+raw data needed, that recompute every headline number from saved evidence. [Who did
+what](#who-did-what) maps each teammate's report sections to the code and dated work log behind
+them. This repository is private — the TA (`drai2@gmu.edu`) needs collaborator access added
+before submission if that hasn't been done yet.
+
 ## Headline results
 
 All results are final; only the written report remains outside this repository.
