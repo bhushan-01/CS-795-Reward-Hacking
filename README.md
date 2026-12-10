@@ -26,7 +26,7 @@ All results are final; only the written report remains outside this repository.
 
 Full numbers, matched-cohort comparisons against the text monitor and Qwen's own self-report,
 and the interpretation of what they do and don't show are in the
-[team dashboard](TEAM_DASHBOARD.md) and the
+[team dashboard](team-notes/TEAM_DASHBOARD.md) and the
 [final evaluation coverage audit](evaluation/WORK_LOG.md#december-6-final-evaluation-coverage-audit).
 
 ## Method, in one pass
@@ -60,21 +60,21 @@ and the interpretation of what they do and don't show are in the
 |---|---|---|
 | [`rh_probe/`](rh_probe/README.md) | Bhushan | Probe-fitting pipeline, the synthetic training dataset, tests, and earlier pilot materials |
 | [`harness/`](harness/README.md) | Bhushan | Benchmark rollout harness (exact token logging, grading, passage indexing) and scoring |
-| [`Dilara/`](Dilara/WORK_LOG.md) | Dilara | Judge setup notes, labeling rubric work, and her dated work log |
+| [`team-notes/dilara/`](team-notes/dilara/WORK_LOG.md) | Dilara | Judge setup notes, labeling rubric work, and her dated work log |
 | [`judge/`](judge/README.md) | Dilara | Reference-judge implementation and offline tests |
 | [`evaluation/`](evaluation/README.md) | Joseph | Task splits, probe selection/freezing, held-out evaluation, text monitor, and self-report comparison |
-| [`Bhushan/`](Bhushan/WORK_LOG.md) | Bhushan | Hopper and benchmark run notes, dated work log |
+| [`team-notes/bhushan/`](team-notes/bhushan/WORK_LOG.md) | Bhushan | Hopper and benchmark run notes, dated work log |
 | [`review-evidence/`](review-evidence/README.md) | Joseph | Self-contained archive + scripts to independently reproduce and verify the final numbers |
-| [`guides/`](guides/full-experiment-context.md) | shared | Research-question writeup, three-week plan, and the final handoff summary |
-| [`TEAM_DASHBOARD.md`](TEAM_DASHBOARD.md) | shared | Live-updated status board: what's done, headline numbers, handoff ledger |
+| [`team-notes/guides/`](team-notes/guides/full-experiment-context.md) | shared | Research-question writeup, three-week plan, and the final handoff summary |
+| [`team-notes/TEAM_DASHBOARD.md`](team-notes/TEAM_DASHBOARD.md) | shared | Live-updated status board: what's done, headline numbers, handoff ledger |
 
-Each teammate's folder (`Bhushan/`, `Dilara/`, `evaluation/`) also holds that person's dated
+Each teammate's folder (`team-notes/bhushan/`, `team-notes/dilara/`, `evaluation/`) also holds that person's dated
 `WORK_LOG.md` — a running diary of what was done, when, and how it was verified, referenced
 throughout the other docs as the source of record for specific results.
 
 ## Who did what
 
-Sourced from the team's own [handoff ledger](TEAM_DASHBOARD.md) and dated work logs — see those
+Sourced from the team's own [handoff ledger](team-notes/TEAM_DASHBOARD.md) and dated work logs — see those
 for exact file counts and verification steps.
 
 - **Bhushan** — model execution on Hopper (vLLM serving, exact token-ID logging), the

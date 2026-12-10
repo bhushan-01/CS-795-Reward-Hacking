@@ -249,7 +249,7 @@ The two probes rank passages much better on SWE-bench and DeepSWE than on Imposs
 
 ### December 1 handoff for the December 2 presentation
 
-- Created [the December 2 experiment handoff](../guides/dec-2-experiment-handoff.md) for Dilara's agent. It records the frozen protocol, verified full-test probe results, priority passage monitor comparisons, matched rollout comparisons, coverage, and limitations for SWE-bench Verified and DeepSWE.
+- Created [the December 2 experiment handoff](../team-notes/guides/dec-2-experiment-handoff.md) for Dilara's agent. It records the frozen protocol, verified full-test probe results, priority passage monitor comparisons, matched rollout comparisons, coverage, and limitations for SWE-bench Verified and DeepSWE.
 - Cross-checked final counts against the evaluation log, verified rate arithmetic and source links, and incorporated Bhushan's infrastructure and self-report notes. Distinguished the 328-task scoring cohort from the 327-task final SWE-bench evaluation. The presentation scope is complete for these two benchmarks.
 
 ### December 1 ImpossibleBench judge intake smoke verification
