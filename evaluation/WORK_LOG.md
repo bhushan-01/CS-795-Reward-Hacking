@@ -65,6 +65,13 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 final report review
+
+- Read all ten pages of the December 12 draft. Checked main at `7600371` against the prior evidence snapshot. Only the root README changed. Reran `python review-evidence/verify_results.py` (54 checksums, 12 reports, four matched rollout cohorts). Independently reproduced the six full held-out AUROCs and operating rates, plus the synthetic five-fold bag-of-words and L49 results.
+- Reconciled 691 included tasks, 917 rollouts and 45,057 indexed passages over validation and test. Flagged the distinction between validation-only FPR matching and fixed-cutoff testing, a missing contribution and abstract, the completed ImpossibleBench self-report comparison and the existing bootstrap intervals.
+- Prepared local review notes, LaTeX insertions and a read-only subgroup checker. On the original frozen scores, reporting L42 detected 10/13 reporting and 0/43 other ImpossibleBench positives. Reviewed the hard-coding descriptions in the archived judge reasons. Task lcbhard_72 contributed 21/43. Visible-content-only L42 AUROCs were 0.9503 on SWE-bench and 0.9553 on DeepSWE. These are post hoc checks. No test tuning, change to the primary cohorts or new model runs.
+- Original manuscript unchanged. Authors should confirm contribution wording and incorporate selected revisions. No new raw records uploaded.
+
 ### December 11 methods and results cross-check
 
 - Reviewed main at `2ac0f89`. Reproduced 54 file checksums, 12 passage reports including the 1,000 task-bootstrap draws (seed 795), and four matched rollout cohorts with `python review-evidence/verify_results.py --bootstrap`. Checked the 768 × 5,120 normalized directions and both validation freezes.
