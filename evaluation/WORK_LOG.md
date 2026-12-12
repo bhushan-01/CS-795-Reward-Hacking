@@ -65,6 +65,13 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 11 methods and results cross-check
+
+- Reviewed main at `2ac0f89`. Reproduced 54 file checksums, 12 passage reports including the 1,000 task-bootstrap draws (seed 795), and four matched rollout cohorts with `python review-evidence/verify_results.py --bootstrap`. Checked the 768 × 5,120 normalized directions and both validation freezes.
+- Joined the canonical held-out votes from `judgments-readable.tar.gz` using benchmark, task, run and passage. All 30,267 keys had three distinct session IDs. Unanimity reproduced 30,161 binary labels (112 positive) and 106 exclusions. No label or cutoff changes.
+- Prepared a local methods and results guide with cohort denominators, precision, and exploratory breakdowns. Reporting made up 55/56 SWE-bench and DeepSWE positives. On ImpossibleBench, L42 detected 10/13 reporting and 0/43 other positives. Also computed any-alert counts on the 97 comparable ImpossibleBench self-report runs. These additional comparisons are descriptive.
+- No execution blocker. The check cannot establish independent human label validity or causal mechanisms. No raw records were added to Git.
+
 ### December 9 private Hopper archive published
 
 - Published the [private Hopper archive](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive) under tag `cs795-hopper-archive`. The three tarballs preserve validation and test rollouts and token logs, readable judging and baseline outputs, and candidate scores and passage indexes. The canonical ImpossibleBench votes and scores are included.
