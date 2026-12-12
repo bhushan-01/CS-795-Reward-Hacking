@@ -62,6 +62,13 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 report table verification
+
+- Prepared a local two-table LaTeX insert (`results-tables.tex`, SHA-256 prefix `9b8260b2f452`) for the full held-out probe results and the matched text-monitor comparison. The submission and live manuscript were left untouched.
+- Recomputed all six point AUROCs and checked each table's counts and rates against `cs795-review-evidence-final.tar.gz`. The full cohorts contain 17,628 / 8,847 / 3,686 labeled passages and the monitored cohorts contain 5,694 / 5,095 / 3,686 for SWE-bench, DeepSWE and ImpossibleBench, respectively. Matched the archived 95% percentile intervals and settings (1,000 whole-task resamples, seed 795).
+- Confirmed the ImpossibleBench positive stages (26 contemplated, 6 attempted, 24 performed) and five-fold synthetic control means (0.9463 bag of words, 0.8528 pooled last-token L49). Checked the generation setting and the separate roles of the judge and text monitor.
+- A temporary compile placed both tables together on page 7. No experimental blocker remains. Final pagination depends on the authors' edits in Overleaf.
+
 ### December 6 final evaluation coverage audit
 
 Cross-checked the consolidated probe results against the finalized probe, text-monitor, and self-report entries below. Reconciled indexed, included and excluded passage counts and checked the matched denominators. Each comparison uses unanimous reference labels and the original validation cutoffs, `score >= 13.680765151977539` for L42 and `score >= 28.375402450561523` for L32. The six full-test probe metrics are in the [consolidated table](#december-5-consolidated-held-out-probe-results).
