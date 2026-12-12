@@ -65,6 +65,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 report calibration clarification
+
+- Revised the local LaTeX report's monitor comparison. The validation targets were 104/6,900 negatives (SWE-bench) and 281/7,747 (DeepSWE). Test comparisons retain the frozen cutoffs and use the same passages across detectors.
+- Checked the SWE-bench priority differences against the recorded false alarms (74 and 497 versus 50). No probe, threshold, label or source result changed. Other manuscript review items remain separate.
+
 ### December 12 final report review
 
 - Read all ten pages of the December 12 draft. Checked main at `7600371` against the prior evidence snapshot. Only the root README changed. Reran `python review-evidence/verify_results.py` (54 checksums, 12 reports, four matched rollout cohorts). Independently reproduced the six full held-out AUROCs and operating rates, plus the synthetic five-fold bag-of-words and L49 results.
