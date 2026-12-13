@@ -62,6 +62,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 results-section markup
+
+- Prepared local marked and clean copies of the downloaded LaTeX report plus a diff for the authors. Condensed repeated table values in four blocks within original lines 563–617 and clarified monitor coverage and the synthetic control.
+- Verified both table labels, identical active text in both copies and unchanged self-report and subsequent sections. The source and Overleaf project were untouched. Final placement is pending the authors' recompile.
+
 ### December 12 report table verification
 
 - Prepared a local two-table LaTeX insert (`results-tables.tex`, SHA-256 prefix `9b8260b2f452`) for the full held-out probe results and the matched text-monitor comparison. The submission and live manuscript were left untouched.
