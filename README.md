@@ -14,23 +14,21 @@ monitor and to the model's own self-report.
 - **Full repository layout:** [Repository map](#repository-map).
 - **Every result number, in full:** [Full results](#full-results) — validation, held-out test, the text-monitor-matched comparison, self-report, and ImpossibleBench, all in one place.
 - **Getting access, if anything looks locked:** [Getting access](#getting-access) below.
-- This repository is private. The TA (`drai2@gmu.edu`) needs collaborator access added before submission if that hasn't been done yet.
+- This repository is **public** — no GitHub account, invite, or collaborator access is needed to view, clone, or check anything in it.
 
 ## Getting access
 
-Everything needed to check the headline results is already **in this repository** — no request,
-account, or download is required for that. Specifically:
+Everything needed to check the headline results is already **in this public repository** — no
+request, account, or download is required for that. Specifically:
 
-- **This GitHub repository** is the only thing you need to run [Reproducing the
-  results](#reproducing-the-results). It needs only Python 3.11+ and the standard library.
-- If the repository itself isn't visible to you, it's private; the TA (`drai2@gmu.edu`) should
-  already have collaborator access — if not, that's the one thing to request from us directly.
+- **This GitHub repository** is public and is the only thing you need to run [Reproducing the
+  results](#reproducing-the-results). It needs only Python 3.11+ and the standard library — no
+  GitHub sign-in required even to clone it.
 - **The raw Hopper archive** (rollout trajectories, token logs, judge/monitor outputs, the
-  production activation tensor) is a [GitHub Release on this same
-  repository](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive).
-  It is **only needed if you want to go beyond the saved evidence** — for example, to re-run the
-  judge or re-fit probes from scratch — and it's reachable with the same repository access above,
-  no separate request needed.
+  production activation tensor) is a [public GitHub Release on this same
+  repository](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive),
+  downloadable directly with no sign-in. It is **only needed if you want to go beyond the saved
+  evidence** — for example, to re-run the judge or re-fit probes from scratch.
 - **Nothing in this project needs a paid API key to verify.** Re-running the LLM judge (Gemini) or
   text monitor (GPT) from scratch would need their respective API keys, but that is not required
   to check any reported number — [Reproducing the results](#reproducing-the-results) recomputes
@@ -101,7 +99,7 @@ frontier models).
    [`review-evidence/`](review-evidence/README.md). The raw Hopper inputs behind that archive
    (rollout trajectories and token logs, judge and baseline outputs, candidate score grids, and
    the production activation tensor) are preserved in a
-   [private release](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive)
+   [public release](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive)
    for anyone who needs to go beyond the review package.
 
 ## Example pairs from the synthetic dataset
