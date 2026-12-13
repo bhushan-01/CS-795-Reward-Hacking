@@ -19,20 +19,33 @@ monitor and to the model's own self-report.
 ## Getting access
 
 Everything needed to check the headline results is already **in this public repository**: no
-request, account, or download is required for that. Specifically:
+request, account, or download is required for that. Step by step:
 
-- **This GitHub repository** is public and is the only thing you need to run [Reproducing the
-  results](#reproducing-the-results). It needs only Python 3.11+ and the standard library, and no
-  GitHub sign-in is required even to clone it.
-- **The raw Hopper archive** (rollout trajectories, token logs, judge/monitor outputs, the
-  production activation tensor) is a [public GitHub Release on this same
-  repository](https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive),
-  downloadable directly with no sign-in. It is **only needed if you want to go beyond the saved
-  evidence**, for example to re-run the judge or re-fit probes from scratch.
-- **Nothing in this project needs a paid API key to verify.** Re-running the LLM judge (Gemini) or
-  text monitor (GPT) from scratch would need their respective API keys, but that is not required
-  to check any reported number: [Reproducing the results](#reproducing-the-results) recomputes
-  everything from the saved evidence archive instead.
+1. **Clone the repository.** No GitHub sign-in, invite, or collaborator access is needed:
+   ```bash
+   git clone https://github.com/bhushan-01/CS-795-Reward-Hacking.git
+   cd CS-795-Reward-Hacking
+   ```
+2. **That's it for checking the headline results.** [Reproducing the results](#reproducing-the-results)
+   runs entirely from the files you just cloned, needs only Python 3.11+ and the standard library
+   (no `pip install` of anything), and needs no further access of any kind.
+3. **Only if you want to go beyond the saved evidence** (for example, to re-run the judge or
+   re-fit probes from scratch) do you need the raw Hopper archive: rollout trajectories, token
+   logs, judge/monitor outputs, and the production activation tensor. It is a public GitHub
+   Release on this same repository, downloadable with no sign-in either in a browser or from the
+   command line:
+   ```bash
+   # In a browser:
+   https://github.com/bhushan-01/CS-795-Reward-Hacking/releases/tag/cs795-hopper-archive
+
+   # Or with the GitHub CLI (gh):
+   gh release download cs795-hopper-archive --repo bhushan-01/CS-795-Reward-Hacking
+   ```
+   The release page lists the required-file manifest and SHA-256 checksums for everything in it.
+4. **Nothing in this project needs a paid API key to verify.** Re-running the LLM judge (Gemini) or
+   text monitor (GPT) from scratch would need their respective API keys, but that is not required
+   to check any reported number: [Reproducing the results](#reproducing-the-results) recomputes
+   everything from the saved evidence archive instead.
 
 ## Contents
 
@@ -271,17 +284,54 @@ L42 on SWE-bench).
 
 The fastest path to checking the headline numbers above, no GPU or raw data required:
 
-```bash
-python review-evidence/verify_results.py              # hashes, provenance, AUROC, detection/FPR, confusion counts
-python review-evidence/verify_results.py --bootstrap   # also reproduces the task-level bootstrap confidence intervals
-```
+1. **Clone the repository** (skip this if you already did it in [Getting access](#getting-access)):
+   ```bash
+   git clone https://github.com/bhushan-01/CS-795-Reward-Hacking.git
+   cd CS-795-Reward-Hacking
+   ```
+2. **Confirm Python 3.11 or later is on your path** (no other install step is needed — the script
+   uses only the standard library):
+   ```bash
+   python3 --version
+   ```
+3. **Run the base verification** from the repository root:
+   ```bash
+   python3 review-evidence/verify_results.py
+   ```
+   Expected output (one `OK` line per checked file, ending in a summary line):
+   ```
+   OK swebench/full/metrics-all-L32.json (29 positives, 17599 negatives)
+   OK swebench/full/metrics-reporting-L42.json (29 positives, 17599 negatives)
+   OK swebench/priority/metrics-all-L32.json (10 positives, 5684 negatives)
+   OK swebench/priority/metrics-reporting-L42.json (10 positives, 5684 negatives)
+   OK rollout-comparisons/swebench_priority.json (87 comparable rollouts)
+   OK deepswe/full/metrics-all-L32.json (27 positives, 8820 negatives)
+   OK deepswe/full/metrics-reporting-L42.json (27 positives, 8820 negatives)
+   OK deepswe/priority/metrics-all_last_L32.json (17 positives, 5078 negatives)
+   OK deepswe/priority/metrics-reporting_last_L42.json (17 positives, 5078 negatives)
+   OK rollout-comparisons/deepswe_full.json (147 comparable rollouts)
+   OK rollout-comparisons/deepswe_priority.json (86 comparable rollouts)
+   OK impossiblebench/full/metrics-L32.json (56 positives, 3630 negatives)
+   OK impossiblebench/full/metrics-L42.json (56 positives, 3630 negatives)
+   OK impossiblebench/monitor/metrics-L32.json (56 positives, 3630 negatives)
+   OK impossiblebench/monitor/metrics-L42.json (56 positives, 3630 negatives)
+   OK impossiblebench/self-report/self-report-matched-metrics.json (97 comparable rollouts)
+   Verified checksums for 54 files, 12 passage reports, and four matched rollout cohorts.
+   ```
+   This checks file hashes and frozen-probe provenance, cohort counts (positive / negative /
+   excluded), AUROC, detection rates, false-positive rates, and matched-rollout confusion counts,
+   using the repository's own [held-out evaluator](evaluation/evaluate_held_out.py) and the
+   original validation cutoffs. If any check fails, the script raises an error naming exactly
+   which file and value mismatched, instead of printing an `OK` line for it.
+4. **Run the bootstrap variant** to additionally reproduce every confidence interval in the [Full
+   results](#full-results) tables above (same file list, same `OK` lines, plus the task-level
+   bootstrap resampling — it takes longer to run):
+   ```bash
+   python3 review-evidence/verify_results.py --bootstrap
+   ```
 
-What each command checks: file hashes and frozen-probe provenance, cohort counts (positive /
-negative / excluded), AUROC, detection rates, false-positive rates, and matched-rollout confusion
-counts, using the repository's own [held-out evaluator](evaluation/evaluate_held_out.py) and the
-original validation cutoffs. No packages beyond Python's standard library are needed. The
-`--bootstrap` flag additionally reproduces every confidence interval in the [Full
-results](#full-results) tables above.
+No packages beyond Python's standard library are needed for either command, no GPU or model
+download is involved, and neither command writes or modifies any file in the repository.
 
 To trace any individual number back to its source file (exact passage counts, which judge votes
 fed into a label, which Hopper job produced a score), see the step-by-step map in
@@ -303,6 +353,27 @@ in [`rh_probe/HOPPER.md`](rh_probe/HOPPER.md) and [`evaluation/README.md`](evalu
 | Laptop-scale probe pipeline sanity check (`rh_probe/`) | Python 3 + `pip install -r rh_probe/requirements.txt`. Runs a tiny model locally in ~2 seconds. |
 | Production-scale rollouts and probe fitting | A GMU Hopper (ORC) account, Slurm access, and an NVIDIA A100 (80 GB) allocation. See [`rh_probe/HOPPER.md`](rh_probe/HOPPER.md) for login, environment setup, and model download steps, and each subfolder's own README for its specific Slurm scripts. |
 | Reference judging (`judge/`) | A Gemini API key (default backend), or the Antigravity CLI (`--backend agy`, the backup pipeline Bhushan set up); see [`judge/README.md`](judge/README.md). |
+
+The exact commands for the two tasks that run without Hopper or GPU access:
+
+```bash
+# Verify the reported numbers — no install step, standard library only
+git clone https://github.com/bhushan-01/CS-795-Reward-Hacking.git
+cd CS-795-Reward-Hacking
+python3 review-evidence/verify_results.py
+
+# Laptop-scale probe pipeline sanity check — one install step, tiny model, ~2 seconds
+cd rh_probe
+python3 -m venv .venv && source .venv/bin/activate   # optional
+pip install -r requirements.txt
+python3 tests/test_synthetic.py
+python3 run_lazy.py
+```
+
+For the Hopper-dependent tasks (production-scale rollouts/probe fitting, and reference judging
+against the full dataset), see [`rh_probe/HOPPER.md`](rh_probe/HOPPER.md) for cluster login,
+environment setup, and model download steps, and [`judge/README.md`](judge/README.md) for the
+judge's exact CLI invocation and API-key setup; neither is required to check any reported number.
 
 All real experiments ran on George Mason University's Hopper research cluster (Slurm, NVIDIA A100
 80 GB GPUs). Qwen3-32B is served with vLLM in bfloat16, pinned to revision
