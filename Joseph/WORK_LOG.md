@@ -62,6 +62,11 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 held-out figures
+
+- Prepared local vector PDFs, PNGs, LaTeX inserts and the plotting script in cs795-figures.zip using cs795-review-evidence-final.tar.gz. No changes to the manuscript or the frozen settings.
+- Verified ROC areas from passage scores against all six archived AUROCs, plotted the archived whole-task bootstrap intervals and checked the exploratory ImpossibleBench breakdown. Reporting L42, Pooled L32 and the monitor detected 10/13, 11/13 and 11/13 reporting positives and 0/43, 2/43 and 27/43 other positives respectively. Rendered the PDFs and verified ZIP integrity. Figure choice and placement remain with the authors.
+
 ### December 12 final draft review
 
 - Reviewed the 11-page PDF and companion source ZIP without changing either. Confirmed both tables on page 7 match the checked LaTeX insert and reviewed the monitor and self-report denominators. Flagged the dataset generation description against the dataset README and identified remaining header, methodology and disclosure corrections for the authors.
