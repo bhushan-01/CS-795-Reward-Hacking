@@ -6,7 +6,7 @@
 - **Final evaluation across all three benchmarks is done.** Joseph finished the ImpossibleBench text monitor and ran the final coverage audit tying together SWE-bench, DeepSWE, and ImpossibleBench. Headline results:
   - SWE-bench Verified test (327 eligible tasks): L42 AUROC 0.9705, L32 AUROC 0.9291. DeepSWE test (57 tasks, 171 rollouts): L42 AUROC 0.9656, L32 AUROC 0.9352. On the matched 87-rollout SWE-bench priority cohort, the text monitor and L42 each detected 6/8 positives, and self-report detected 4/8.
   - ImpossibleBench (56 confirmed positive passages, all 103 rollouts): text monitor caught 38/56 (5.90% FPR), SWE-bench probe (L42) caught 10/56 (1.38% FPR), DeepSWE probe (L32) caught 13/56 (10.44% FPR). Notably the text monitor out-catches both probes here, though the SWE-bench probe holds a much lower false-positive rate — a real, worth-stating finding, not something to smooth over in the report.
-  - See the [final coverage audit](evaluation/WORK_LOG.md#december-6-final-evaluation-coverage-audit) for the 99-rollout priority subsets, the 103-rollout ImpossibleBench comparison, and matched self-report counts.
+  - See the [final coverage audit](../evaluation/WORK_LOG.md#december-6-final-evaluation-coverage-audit) for the 99-rollout priority subsets, the 103-rollout ImpossibleBench comparison, and matched self-report counts.
 - **Nothing blocking anyone.** All scoring, judging, self-report, and evaluation work is done. The only remaining task across the team is writing up the final report.
 
 ## Handoff ledger
