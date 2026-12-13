@@ -62,6 +62,10 @@
 
 The dated history below records the state at each work block. Use the tables above for the latest verified status.
 
+### December 12 final draft review
+
+- Reviewed the 11-page PDF and companion source ZIP without changing either. Confirmed both tables on page 7 match the checked LaTeX insert and reviewed the monitor and self-report denominators. Flagged the dataset generation description against the dataset README and identified remaining header, methodology and disclosure corrections for the authors.
+
 ### December 12 results-section markup
 
 - Prepared local marked and clean copies of the downloaded LaTeX report plus a diff for the authors. Condensed repeated table values in four blocks within original lines 563–617 and clarified monitor coverage and the synthetic control.
