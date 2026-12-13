@@ -1,6 +1,6 @@
 # rhprobe — reward-hacking probe starter kit (Bhushan's part)
 
-Run the commands below from this folder (`rh_probe/` in the GitHub checkout). For the full study, see the [team guides](../guides/).
+Run the commands below from this folder (`rh_probe/` in the GitHub checkout). For the full study, see the [team guides](../team-notes/guides/).
 
 The "lazy version" of the pipeline, end to end:
 **conversation pairs -> model activations -> difference-of-means probe -> AUROC by layer.**

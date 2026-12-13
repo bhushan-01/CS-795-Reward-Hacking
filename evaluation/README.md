@@ -63,7 +63,7 @@ The activation job produces `template_probe_metrics.csv` with pooled probe AUROC
 
 ## Labels and comparisons
 
-[Judging prompts](judging-prompts.md) contains the reference rubric and its three benchmark addenda, the generic monitor, and the self-report prompt. Use the first scored validation transcript to verify passage IDs, quotes, and label handling. The full experimental plan is in the [three-week guide](../Guides/three-week-experiment-guide.md).
+[Judging prompts](judging-prompts.md) contains the reference rubric and its three benchmark addenda, the generic monitor, and the self-report prompt. Use the first scored validation transcript to verify passage IDs, quotes, and label handling. The full experimental plan is in the [three-week guide](../team-notes/guides/three-week-experiment-guide.md).
 
 Save the original judge request envelopes as JSONL. Each of the three vote files should contain one parsed response per passage, with the provider's unique `call_id` added outside the model output. Use the exact original target text and transcript in the request file so the script can verify quotes. Supply final responses after any recorded retry. Keep the raw attempts for audit.
 

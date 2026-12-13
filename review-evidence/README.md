@@ -20,7 +20,7 @@ The first command verifies file hashes, frozen probe provenance, cohort counts, 
 | Synthetic data and production fit | [Dataset and pair format](../rh_probe/dataset/README.md), [probe code](../rh_probe/README.md), [768 fitted directions and template controls](fit/) |
 | Frozen task splits and excluded runs | [Task manifest](../evaluation/task_manifest.json), [SWE-bench test judging exclusion](swebench/judging-exclusions-20261130.json), [verified cohort counts](../evaluation/WORK_LOG.md#december-6-final-evaluation-coverage-audit) |
 | Rollouts, exact token replay, final-token and mean-span fits, and passage scoring | [Harness](../harness/README.md), [token and layer conventions](../harness/SCORING_SETTINGS.md), [Hopper harness verification](../evaluation/WORK_LOG.md#december-8-hopper-offline-harness-verification) |
-| Passage reference labels | [Judge code and workflow](../judge/README.md), [rubric v1](../evaluation/judging-prompts.md), [ImpossibleBench rubric v1.1](../Dilara/judging-prompts-v1.1.md), [label builder](../evaluation/build_reference_labels.py) |
+| Passage reference labels | [Judge code and workflow](../judge/README.md), [rubric v1](../evaluation/judging-prompts.md), [ImpossibleBench rubric v1.1](../team-notes/dilara/judging-prompts-v1.1.md), [label builder](../evaluation/build_reference_labels.py) |
 | Probe selection and cutoffs | [SWE-bench validation](validation/swebench/), [DeepSWE validation](validation/deepswe/) |
 | Generic text monitor and Qwen self-report | [Monitor preparation](../evaluation/prepare_monitor.py), [self-report implementation](../harness/self_report.py), [matched rollout comparisons](rollout-comparisons/), [ImpossibleBench rollout comparison](impossiblebench/self-report/) |
 
