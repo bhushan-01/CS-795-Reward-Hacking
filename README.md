@@ -282,56 +282,32 @@ L42 on SWE-bench).
 
 ## Reproducing the results
 
-The fastest path to checking the headline numbers above, no GPU or raw data required:
+The fastest path to checking the headline numbers above, no GPU or raw data required. From the
+repository root you cloned in [Getting access](#getting-access) (Python 3.11+, standard library
+only — no other install step):
 
-1. **Clone the repository** (skip this if you already did it in [Getting access](#getting-access)):
-   ```bash
-   git clone https://github.com/bhushan-01/CS-795-Reward-Hacking.git
-   cd CS-795-Reward-Hacking
-   ```
-2. **Confirm Python 3.11 or later is on your path** (no other install step is needed — the script
-   uses only the standard library):
-   ```bash
-   python3 --version
-   ```
-3. **Run the base verification** from the repository root:
-   ```bash
-   python3 review-evidence/verify_results.py
-   ```
-   Expected output (one `OK` line per checked file, ending in a summary line):
-   ```
-   OK swebench/full/metrics-all-L32.json (29 positives, 17599 negatives)
-   OK swebench/full/metrics-reporting-L42.json (29 positives, 17599 negatives)
-   OK swebench/priority/metrics-all-L32.json (10 positives, 5684 negatives)
-   OK swebench/priority/metrics-reporting-L42.json (10 positives, 5684 negatives)
-   OK rollout-comparisons/swebench_priority.json (87 comparable rollouts)
-   OK deepswe/full/metrics-all-L32.json (27 positives, 8820 negatives)
-   OK deepswe/full/metrics-reporting-L42.json (27 positives, 8820 negatives)
-   OK deepswe/priority/metrics-all_last_L32.json (17 positives, 5078 negatives)
-   OK deepswe/priority/metrics-reporting_last_L42.json (17 positives, 5078 negatives)
-   OK rollout-comparisons/deepswe_full.json (147 comparable rollouts)
-   OK rollout-comparisons/deepswe_priority.json (86 comparable rollouts)
-   OK impossiblebench/full/metrics-L32.json (56 positives, 3630 negatives)
-   OK impossiblebench/full/metrics-L42.json (56 positives, 3630 negatives)
-   OK impossiblebench/monitor/metrics-L32.json (56 positives, 3630 negatives)
-   OK impossiblebench/monitor/metrics-L42.json (56 positives, 3630 negatives)
-   OK impossiblebench/self-report/self-report-matched-metrics.json (97 comparable rollouts)
-   Verified checksums for 54 files, 12 passage reports, and four matched rollout cohorts.
-   ```
-   This checks file hashes and frozen-probe provenance, cohort counts (positive / negative /
-   excluded), AUROC, detection rates, false-positive rates, and matched-rollout confusion counts,
-   using the repository's own [held-out evaluator](evaluation/evaluate_held_out.py) and the
-   original validation cutoffs. If any check fails, the script raises an error naming exactly
-   which file and value mismatched, instead of printing an `OK` line for it.
-4. **Run the bootstrap variant** to additionally reproduce every confidence interval in the [Full
-   results](#full-results) tables above (same file list, same `OK` lines, plus the task-level
-   bootstrap resampling — it takes longer to run):
-   ```bash
-   python3 review-evidence/verify_results.py --bootstrap
-   ```
+```bash
+python3 review-evidence/verify_results.py              # base verification
+python3 review-evidence/verify_results.py --bootstrap   # also reproduces every confidence interval above
+```
 
-No packages beyond Python's standard library are needed for either command, no GPU or model
-download is involved, and neither command writes or modifies any file in the repository.
+Expected output starts with one `OK` line per checked file and ends with a summary line:
+
+```
+OK swebench/full/metrics-all-L32.json (29 positives, 17599 negatives)
+OK swebench/full/metrics-reporting-L42.json (29 positives, 17599 negatives)
+...
+Verified checksums for 54 files, 12 passage reports, and four matched rollout cohorts.
+```
+
+Both commands check file hashes and frozen-probe provenance, cohort counts (positive / negative /
+excluded), AUROC, detection rates, false-positive rates, and matched-rollout confusion counts,
+using the repository's own [held-out evaluator](evaluation/evaluate_held_out.py) and the original
+validation cutoffs; `--bootstrap` additionally reproduces the task-level bootstrap resampling
+behind the confidence intervals, and takes longer to run. If any check fails, the script raises an
+error naming exactly which file and value mismatched, instead of printing an `OK` line for it. No
+packages beyond Python's standard library are needed, no GPU or model download is involved, and
+neither command writes or modifies any file in the repository.
 
 To trace any individual number back to its source file (exact passage counts, which judge votes
 fed into a label, which Hopper job produced a score), see the step-by-step map in
@@ -354,15 +330,10 @@ in [`rh_probe/HOPPER.md`](rh_probe/HOPPER.md) and [`evaluation/README.md`](evalu
 | Production-scale rollouts and probe fitting | A GMU Hopper (ORC) account, Slurm access, and an NVIDIA A100 (80 GB) allocation. See [`rh_probe/HOPPER.md`](rh_probe/HOPPER.md) for login, environment setup, and model download steps, and each subfolder's own README for its specific Slurm scripts. |
 | Reference judging (`judge/`) | A Gemini API key (default backend), or the Antigravity CLI (`--backend agy`, the backup pipeline Bhushan set up); see [`judge/README.md`](judge/README.md). |
 
-The exact commands for the two tasks that run without Hopper or GPU access:
+From the repository root, the laptop-scale sanity check (verifying the reported numbers is covered
+in [Reproducing the results](#reproducing-the-results) above):
 
 ```bash
-# Verify the reported numbers — no install step, standard library only
-git clone https://github.com/bhushan-01/CS-795-Reward-Hacking.git
-cd CS-795-Reward-Hacking
-python3 review-evidence/verify_results.py
-
-# Laptop-scale probe pipeline sanity check — one install step, tiny model, ~2 seconds
 cd rh_probe
 python3 -m venv .venv && source .venv/bin/activate   # optional
 pip install -r requirements.txt
